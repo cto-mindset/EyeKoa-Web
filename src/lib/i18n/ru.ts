@@ -1,6 +1,7 @@
 // Russian UI dictionary for EyeKoa-Web shared layout, metadata, and bootstrap shell.
 import type { Dictionary } from "@/lib/i18n/types";
 import { landingRu } from "@/lib/i18n/landing.ru";
+import { pagesRu } from "@/lib/i18n/pages.ru";
 
 export const ru: Dictionary = {
   meta: {
@@ -79,4 +80,5 @@ export const ru: Dictionary = {
     skipToContent: "Перейти к основному содержимому",
   },
   landing: landingRu,
+  pages: pagesRu,
 };
