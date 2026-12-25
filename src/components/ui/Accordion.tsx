@@ -1,9 +1,9 @@
-// Accessible FAQ/detail accordion with calm Motion transitions and Lucide chevron.
+// Open hairline-ruled accordion component without boxed card chrome.
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export interface AccordionItem {
@@ -13,58 +13,55 @@ export interface AccordionItem {
 }
 
 export interface AccordionProps {
-  items: AccordionItem[];
+  items: readonly AccordionItem[];
   defaultOpenId?: string | null;
   className?: string;
 }
 
 export function Accordion({ items, defaultOpenId = null, className }: AccordionProps) {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId);
-  const groupId = useId();
 
   return (
-    <div className={cn("divide-y divide-[var(--ek-divider)] rounded-2xl ek-glass-soft", className)}>
+    <div className={cn("divide-y divide-[var(--ek-divider)] border-y border-[var(--ek-divider)]", className)}>
       {items.map((item) => {
         const isOpen = openId === item.id;
-        const triggerId = `${groupId}-trigger-${item.id}`;
-        const panelId = `${groupId}-panel-${item.id}`;
+        const triggerId = `accordion-trigger-${item.id}`;
+        const panelId = `accordion-panel-${item.id}`;
 
         return (
-          <div key={item.id} className="px-5 py-1 sm:px-6">
-            <button
-              id={triggerId}
-              type="button"
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              onClick={() => setOpenId(isOpen ? null : item.id)}
-              className={cn(
-                "flex w-full items-center justify-between gap-4 py-4 text-left text-base font-medium",
-                "text-[var(--ek-text)] hover:text-[var(--ek-sprout)] transition-colors duration-150 cursor-pointer",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)] rounded-lg",
-              )}
-            >
-              <span>{item.question}</span>
-              <ChevronDown
-                aria-hidden="true"
-                className={cn(
-                  "h-4 w-4 shrink-0 text-[var(--ek-text-muted)] transition-transform duration-200",
-                  isOpen && "rotate-180 text-[var(--ek-mint)]",
+          <div key={item.id}>
+            <h3>
+              <button
+                id={triggerId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpenId(isOpen ? null : item.id)}
+                className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-display text-lg font-medium leading-snug tracking-[-0.015em] text-[var(--ek-text)] transition-colors hover:text-[var(--ek-mint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)] sm:text-xl"
+              >
+                <span>{item.question}</span>
+                {isOpen ? (
+                  <Minus className="h-5 w-5 shrink-0 text-[var(--ek-mint)]" aria-hidden="true" />
+                ) : (
+                  <Plus className="h-5 w-5 shrink-0 text-[var(--ek-text-muted)]" aria-hidden="true" />
                 )}
-              />
-            </button>
+              </button>
+            </h3>
             <AnimatePresence initial={false}>
               {isOpen ? (
                 <motion.div
                   id={panelId}
                   role="region"
                   aria-labelledby={triggerId}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden pb-5 pr-6 text-sm leading-relaxed text-[var(--ek-text-secondary)]"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
                 >
-                  {item.answer}
+                  <p className="max-w-[65ch] pb-6 text-[15px] leading-relaxed text-[var(--ek-text-secondary)]">
+                    {item.answer}
+                  </p>
                 </motion.div>
               ) : null}
             </AnimatePresence>

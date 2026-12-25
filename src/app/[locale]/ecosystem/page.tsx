@@ -9,7 +9,6 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/siteConfig";
 import { SyncArchitectureDiagram } from "@/components/sections/SyncArchitectureDiagram";
-import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 
@@ -46,15 +45,14 @@ export default async function EcosystemPage({
   ];
 
   return (
-    <div className="bg-[var(--ek-void)]">
-      <section className="border-b border-[var(--ek-divider)] px-4 pb-16 pt-16 sm:px-6 lg:px-8 lg:pb-20 lg:pt-24">
-        <div className="mx-auto max-w-6xl space-y-10">
-          <div className="max-w-3xl space-y-4">
-            <Badge tone="default">{copy.eyebrow}</Badge>
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-5xl">
+    <div>
+      <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] pb-20 pt-20 lg:pb-24 lg:pt-28">
+        <div className="mx-auto max-w-[1440px] space-y-12 px-5 sm:px-8 lg:px-14">
+          <div className="max-w-3xl space-y-5">
+            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[#eef4f0] sm:text-5xl lg:text-6xl">
               {copy.title}
             </h1>
-            <p className="text-base leading-relaxed text-[var(--ek-text-secondary)] sm:text-lg">
+            <p className="max-w-[56ch] text-lg leading-relaxed text-[#a8c4b6]">
               {copy.subtitle}
             </p>
           </div>
@@ -75,9 +73,9 @@ export default async function EcosystemPage({
 
       <section
         aria-labelledby="comparison-heading"
-        className="border-b border-[var(--ek-divider)] bg-[var(--ek-window)] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+        className="ek-plate-paper border-b border-[var(--ek-divider)] py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl space-y-8">
+        <div className="mx-auto max-w-[1440px] space-y-8 px-5 sm:px-8 lg:px-14">
           <div className="max-w-2xl space-y-2">
             <h2
               id="comparison-heading"

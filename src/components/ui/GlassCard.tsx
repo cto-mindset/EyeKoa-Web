@@ -10,11 +10,11 @@ export function GlassCard({ variant = "default", className, ...props }: GlassCar
   return (
     <div
       className={cn(
-        "rounded-2xl transition-colors duration-200",
+        "rounded-sm transition-colors duration-200",
         variant === "default" && "ek-glass",
         variant === "soft" && "ek-glass-soft",
         variant === "chamber" &&
-          "bg-[#0a1410] border border-[rgba(158,240,200,0.2)] text-[#def2e7] shadow-2xl",
+          "bg-[#060f0c] border border-[rgba(158,240,200,0.2)] text-[#eef4f0] shadow-2xl",
         className,
       )}
       {...props}

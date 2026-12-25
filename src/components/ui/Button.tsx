@@ -15,9 +15,9 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-3.5 py-1.5 text-sm gap-1.5 rounded-full",
-  md: "min-h-11 px-5 py-2.5 text-sm gap-2 rounded-full",
-  lg: "min-h-12 px-6 py-3 text-base gap-2.5 rounded-full",
+  sm: "min-h-9 px-3.5 py-1.5 text-sm gap-1.5 rounded-none",
+  md: "min-h-11 px-5 py-2.5 text-sm gap-2 rounded-none",
+  lg: "min-h-12 px-6 py-3 text-base gap-2.5 rounded-none",
 };
 
 export function buttonClasses(

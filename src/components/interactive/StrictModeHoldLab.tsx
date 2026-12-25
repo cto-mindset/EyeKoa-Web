@@ -144,7 +144,8 @@ export function StrictModeHoldLab({ copy = landingEn.featureLab.strict }: Strict
               alt=""
               width={56}
               height={56}
-              className="h-14 w-14 rounded-2xl border border-[var(--ek-card-border)] object-cover"
+              loading="lazy"
+              className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_8px_14px_rgba(13,31,24,0.18)]"
             />
             <div className="space-y-1">
               <div

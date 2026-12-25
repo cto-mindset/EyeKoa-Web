@@ -73,13 +73,13 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
                 data-testid={`platform-card-${platformKey}`}
                 data-detected-os={isDetected ? "true" : "false"}
                 className={cn(
-                  "flex h-full flex-col gap-5 p-6",
-                  isDetected && "border-[var(--ek-mint)] ring-1 ring-[var(--ek-mint)]",
+                  "flex h-full flex-col gap-6 border-0 border-t border-[var(--ek-divider)] bg-transparent p-0 pt-7 shadow-none",
+                  isDetected && "border-t-2 border-t-[var(--ek-mint)]",
                 )}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-forest)] text-[var(--ek-sprout)]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[var(--ek-forest)] text-[var(--ek-sprout)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
@@ -101,7 +101,7 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
 
                 <dl
                   className={cn(
-                    "grid grid-cols-2 gap-4 rounded-xl border border-[var(--ek-divider)] bg-[var(--ek-window)] p-4 text-sm",
+                    "grid grid-cols-2 gap-6 border-y border-[var(--ek-divider)] py-4 text-sm",
                     release.ramLabel ? "sm:grid-cols-3" : "sm:grid-cols-2",
                   )}
                 >

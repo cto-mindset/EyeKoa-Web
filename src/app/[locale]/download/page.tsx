@@ -39,25 +39,29 @@ export default async function DownloadPage({
   const copy = getDictionary(locale).pages.download;
 
   return (
-    <div className="bg-[var(--ek-void)] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div>
       <JsonLd data={buildSoftwareAppJsonLd(locale)} />
-      <div className="mx-auto max-w-6xl space-y-16">
-        <header className="max-w-3xl space-y-4">
-          <Badge tone="default">{copy.eyebrow}</Badge>
-          <h1 className="text-4xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-5xl">
-            {copy.title}
-          </h1>
-          <p className="text-base leading-relaxed text-[var(--ek-text-secondary)] sm:text-lg">
-            {copy.subtitle}
-          </p>
-        </header>
+      <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+          <header className="max-w-3xl space-y-5">
+            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[#eef4f0] sm:text-5xl lg:text-6xl">
+              {copy.title}
+            </h1>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-[#a8c4b6]">
+              {copy.subtitle}
+            </p>
+          </header>
+        </div>
+      </section>
 
-        <DownloadHubClient locale={locale} copy={copy} />
+      <div className="ek-plate-paper py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] space-y-20 px-5 sm:px-8 lg:px-14">
+          <DownloadHubClient locale={locale} copy={copy} />
 
-        <section aria-labelledby="changelog-heading" className="space-y-6">
-          <div className="space-y-2">
-            <h2
-              id="changelog-heading"
+          <section aria-labelledby="changelog-heading" className="space-y-8 border-t border-[var(--ek-divider)] pt-14">
+            <div className="space-y-2">
+              <h2
+                id="changelog-heading"
               className="text-3xl font-semibold tracking-tight text-[var(--ek-text)]"
             >
               {copy.changelogHeading}
@@ -97,6 +101,7 @@ export default async function DownloadPage({
             ))}
           </div>
         </section>
+        </div>
       </div>
     </div>
   );

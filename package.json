@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0",
+    "@fontsource-variable/bricolage-grotesque": "6.0.0",
     "@fontsource-variable/figtree": "6.0.0",
     "@fontsource-variable/ibm-plex-sans": "6.0.0",
     "@fontsource-variable/manrope": "6.0.0",
     "@fontsource-variable/nunito-sans": "6.0.0",
+    "@fontsource-variable/onest": "6.0.0",
     "@paddle/paddle-js": "1.6.6",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",

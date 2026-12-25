@@ -127,9 +127,10 @@ export function SyncDeviceStage({ copy = landingEn.sync, className }: SyncDevice
                 <Image
                   src="/images/koala/REST.webp"
                   alt=""
-                  width={76}
-                  height={76}
-                  className="h-16 w-16 rounded-2xl border border-[rgba(158,240,200,0.2)] object-cover sm:h-[76px] sm:w-[76px]"
+                  width={84}
+                  height={84}
+                  loading="lazy"
+                  className="h-20 w-20 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]"
                 />
                 <div
                   data-testid="sync-laptop-timer"
@@ -180,9 +181,10 @@ export function SyncDeviceStage({ copy = landingEn.sync, className }: SyncDevice
                   <Image
                     src="/images/koala/PHONE_REST.webp"
                     alt=""
-                    width={44}
-                    height={44}
-                    className="h-11 w-11 rounded-xl border border-[rgba(158,240,200,0.2)] object-cover"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    className="h-12 w-12 object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.55)]"
                   />
                   <div className="text-left">
                     <div

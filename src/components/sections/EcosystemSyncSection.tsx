@@ -1,11 +1,10 @@
-// Competitive moat section pairing real UI mockup imagery with the live SyncDeviceStage.
+// Deep Obsidian return plate showcasing the synchronized desktop+mobile mockup and live stage.
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { LandingSyncCopy } from "@/lib/i18n/landingTypes";
 import { SyncDeviceStage } from "@/components/interactive/SyncDeviceStage";
-import { buttonClasses } from "@/components/ui/Button";
 
 export interface EcosystemSyncSectionProps {
   locale: Locale;
@@ -16,35 +15,39 @@ export function EcosystemSyncSection({ locale, copy }: EcosystemSyncSectionProps
   return (
     <section
       aria-labelledby="sync-heading"
-      className="border-b border-[var(--ek-divider)] bg-[var(--ek-void)] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="ek-plate-obsidian border-b border-[var(--ek-divider)] py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl space-y-12">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl space-y-3">
+      <div className="mx-auto max-w-[1440px] space-y-14 px-5 sm:px-8 lg:px-14">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl space-y-4">
             <h2
               id="sync-heading"
-              className="text-3xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-4xl"
+              className="font-display text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-[var(--ek-text)] sm:text-5xl"
             >
               {copy.title}
             </h2>
-            <p className="text-base leading-relaxed text-[var(--ek-text-secondary)]">
+            <p className="max-w-[58ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
               {copy.subtitle}
             </p>
           </div>
-          <Link href={`/${locale}/ecosystem`} className={buttonClasses("secondary", "md", "shrink-0 self-start md:self-auto")}>
+          <Link
+            href={`/${locale}/ecosystem`}
+            className="inline-flex shrink-0 items-center gap-2 self-start border-b border-[#98e0bc] pb-1 text-sm font-semibold text-[#98e0bc] transition-colors hover:border-[#eef4f0] hover:text-[#eef4f0] md:self-auto"
+          >
             <span>{copy.cta}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Real desktop mockup frame */}
-        <div className="overflow-hidden rounded-3xl border border-[var(--ek-card-border-strong)] bg-[#07100c] shadow-2xl">
+        {/* Full-width cinema desktop + phone visual frame */}
+        <div className="overflow-hidden rounded-xl shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
           <Image
             src="/images/screens/ui-mockup.webp"
             alt={copy.mockupAlt}
             width={1600}
             height={900}
-            sizes="(min-width: 1152px) 1152px, 100vw"
+            loading="lazy"
+            sizes="(min-width: 1440px) 1328px, 100vw"
             className="aspect-[16/9] w-full object-cover"
           />
         </div>

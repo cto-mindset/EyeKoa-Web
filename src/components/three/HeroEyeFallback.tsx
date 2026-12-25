@@ -29,7 +29,9 @@ const FIBER_COUNT = 72;
 const CENTER_X = 240;
 const CENTER_Y = 160;
 
-// Deterministic radial stroma fiber geometry so SSR and client hydration match byte-for-byte.
+const round2 = (value: number): number => Math.round(value * 100) / 100;
+
+// Deterministic rounded radial stroma fiber geometry so SSR and client hydration match byte-for-byte.
 const STROMA_RAYS: readonly StromaRay[] = Array.from({ length: FIBER_COUNT }, (_, index) => {
   const angle = (index / FIBER_COUNT) * Math.PI * 2;
   const wave = Math.sin(index * 1.7) * 0.5 + 0.5;
@@ -38,13 +40,13 @@ const STROMA_RAYS: readonly StromaRay[] = Array.from({ length: FIBER_COUNT }, (_
   const isAmber = index % 5 === 0;
   const isSeafoam = index % 4 === 1;
   return {
-    x1: CENTER_X + Math.cos(angle) * innerR,
-    y1: CENTER_Y + Math.sin(angle) * innerR,
-    x2: CENTER_X + Math.cos(angle + Math.sin(index) * 0.03) * outerR,
-    y2: CENTER_Y + Math.sin(angle + Math.sin(index) * 0.03) * outerR,
+    x1: round2(CENTER_X + Math.cos(angle) * innerR),
+    y1: round2(CENTER_Y + Math.sin(angle) * innerR),
+    x2: round2(CENTER_X + Math.cos(angle + Math.sin(index) * 0.03) * outerR),
+    y2: round2(CENTER_Y + Math.sin(angle + Math.sin(index) * 0.03) * outerR),
     color: isAmber ? "#d9b574" : isSeafoam ? "#9ef0c8" : "#3fa67c",
-    opacity: isAmber ? 0.36 : isSeafoam ? 0.3 + wave * 0.2 : 0.28 + wave * 0.24,
-    width: isAmber ? 1.15 : 0.85 + wave * 0.6,
+    opacity: round2(isAmber ? 0.36 : isSeafoam ? 0.3 + wave * 0.2 : 0.28 + wave * 0.24),
+    width: round2(isAmber ? 1.15 : 0.85 + wave * 0.6),
   };
 });
 
@@ -92,7 +94,7 @@ export function HeroEyeFallback({
       onClick={decorative ? undefined : () => onBlink?.()}
       onKeyDown={decorative ? undefined : handleKeyDown}
       className={cn(
-        "group relative flex h-full w-full select-none items-center justify-center overflow-hidden bg-[#0a1410] outline-none",
+        "group relative flex h-full w-full select-none items-center justify-center overflow-hidden bg-transparent outline-none",
         !decorative &&
           "cursor-pointer focus-visible:ring-2 focus-visible:ring-[#9ef0c8]/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1410]",
         className,
@@ -100,7 +102,7 @@ export function HeroEyeFallback({
     >
       <svg
         viewBox="0 0 480 320"
-        className="h-full w-full max-w-[680px]"
+        className="h-full w-full"
         aria-hidden="true"
         focusable="false"
       >
@@ -108,7 +110,7 @@ export function HeroEyeFallback({
           <radialGradient id={ids.bloom} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor={isSanctuary ? "#d9b574" : "#3fa67c"} stopOpacity={isReset ? "0.28" : "0.18"} />
             <stop offset="52%" stopColor="#3fa67c" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#0a1410" stopOpacity="0" />
+            <stop offset="100%" stopColor="#060f0c" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={ids.iris} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#050c09" />
@@ -125,13 +127,13 @@ export function HeroEyeFallback({
             <stop offset="100%" stopColor="#050c09" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={ids.lidTop} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="164">
-            <stop offset="0%" stopColor="#0a1410" />
-            <stop offset="76%" stopColor="#08110d" />
+            <stop offset="0%" stopColor="#060f0c" stopOpacity="0" />
+            <stop offset="48%" stopColor="#060f0c" stopOpacity="0.92" />
             <stop offset="100%" stopColor="#050c09" />
           </linearGradient>
           <linearGradient id={ids.lidBot} gradientUnits="userSpaceOnUse" x1="0" y1="320" x2="0" y2="164">
-            <stop offset="0%" stopColor="#0a1410" />
-            <stop offset="76%" stopColor="#08110d" />
+            <stop offset="0%" stopColor="#060f0c" stopOpacity="0" />
+            <stop offset="48%" stopColor="#060f0c" stopOpacity="0.92" />
             <stop offset="100%" stopColor="#050c09" />
           </linearGradient>
           <clipPath id={ids.aperture}>

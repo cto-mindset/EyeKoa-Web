@@ -81,9 +81,9 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid divide-y divide-[var(--ek-divider)] border-y border-[var(--ek-divider)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
         {/* EyeKoa Desktop Free Tier */}
-        <GlassCard variant="soft" className="flex h-full flex-col gap-6 p-6 sm:p-8">
+        <GlassCard variant="soft" className="flex h-full flex-col gap-7 border-0 bg-transparent px-0 py-10 shadow-none lg:pr-14">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-2xl font-semibold text-[var(--ek-text)]">{copy.free.name}</h2>
@@ -128,7 +128,7 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
         </GlassCard>
 
         {/* Companion Pro Early Bird Tier */}
-        <GlassCard className="flex h-full flex-col gap-6 border-[var(--ek-mint)] p-6 ring-1 ring-[var(--ek-mint)] sm:p-8">
+        <GlassCard className="flex h-full flex-col gap-7 border-0 bg-transparent px-0 py-10 shadow-none lg:pl-14">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-2xl font-semibold text-[var(--ek-text)]">{copy.pro.name}</h2>

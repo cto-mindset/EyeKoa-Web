@@ -1,27 +1,12 @@
-// Centerpiece narrative bridge connecting the human eye motif to Koa's 3D studio gallery.
+// Botanical Mist monograph connecting the human eye motif to borderless 3D matte Koa sculptures.
 import Image from "next/image";
 import { Eye, Leaf } from "lucide-react";
-import { cn } from "@/lib/cn";
 import type { KoaPoseId, LandingBridgeCopy } from "@/lib/i18n/landingTypes";
 
 type GalleryPoseId = Exclude<KoaPoseId, "FOCUS">;
 
-interface GallerySlot {
-  id: GalleryPoseId;
-  span: string;
-  horizontal?: boolean;
-}
-
-// Balanced 12-column asymmetric gallery showcasing all 7 story poses without orphan slots.
-const GALLERY_SLOTS: readonly GallerySlot[] = [
-  { id: "REST", span: "sm:col-span-12 md:col-span-7", horizontal: true },
-  { id: "PEEK", span: "sm:col-span-12 md:col-span-5" },
-  { id: "LOOK_FAR", span: "sm:col-span-6 lg:col-span-4" },
-  { id: "PAUSE", span: "sm:col-span-6 lg:col-span-4" },
-  { id: "PHONE_REST", span: "sm:col-span-12 lg:col-span-4" },
-  { id: "STRICT_BLOCK", span: "sm:col-span-12 md:col-span-6", horizontal: true },
-  { id: "REWARD", span: "sm:col-span-12 md:col-span-6", horizontal: true },
-];
+const PRIMARY_POSES: readonly GalleryPoseId[] = ["REST", "PEEK", "PHONE_REST"];
+const SECONDARY_POSES: readonly GalleryPoseId[] = ["LOOK_FAR", "PAUSE", "STRICT_BLOCK", "REWARD"];
 
 export interface EyeKoaBridgeSectionProps {
   copy: LandingBridgeCopy;
@@ -31,109 +16,119 @@ export function EyeKoaBridgeSection({ copy }: EyeKoaBridgeSectionProps) {
   return (
     <section
       aria-labelledby="bridge-heading"
-      className="border-b border-[var(--ek-divider)] bg-[var(--ek-window)] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="ek-plate-mist border-b border-[var(--ek-divider)] py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl space-y-14">
-        {/* Thesis linking Human Eye biology with Koa's eucalyptus sanctuary */}
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          <div className="space-y-6">
-            <div className="space-y-3">
+      <div className="mx-auto max-w-[1440px] space-y-20 px-5 sm:px-8 lg:px-14">
+        {/* Hero thesis pairing unboxed Koa FOCUS sculpture beside editorial typography */}
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+          <div className="space-y-8">
+            <div className="space-y-4">
               <h2
                 id="bridge-heading"
-                className="text-3xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-4xl lg:text-[2.6rem]"
+                className="font-display text-4xl font-medium leading-[1.03] tracking-[-0.03em] text-[var(--ek-text)] sm:text-5xl lg:text-6xl"
               >
                 {copy.title}
               </h2>
-              <p className="max-w-xl text-base leading-relaxed text-[var(--ek-text-secondary)]">
+              <p className="max-w-[54ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
                 {copy.subtitle}
               </p>
             </div>
 
-            <div className="grid gap-6 border-t border-[var(--ek-divider)] pt-6 sm:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid gap-8 border-t border-[var(--ek-divider)] pt-8 sm:grid-cols-2">
+              <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ek-text)]">
                   <Eye className="h-4 w-4 text-[var(--ek-mint)]" aria-hidden="true" />
                   <span>{copy.eyePillarTitle}</span>
                 </div>
-                <p className="text-sm leading-relaxed text-[var(--ek-text-secondary)]">
+                <p className="text-[15px] leading-relaxed text-[var(--ek-text-secondary)]">
                   {copy.eyePillarBody}
                 </p>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ek-text)]">
                   <Leaf className="h-4 w-4 text-[var(--ek-mint)]" aria-hidden="true" />
                   <span>{copy.koaPillarTitle}</span>
                 </div>
-                <p className="text-sm leading-relaxed text-[var(--ek-text-secondary)]">
+                <p className="text-[15px] leading-relaxed text-[var(--ek-text-secondary)]">
                   {copy.koaPillarBody}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Companion studio pedestal featuring Koa FOCUS + optical link ring */}
-          <div className="relative mx-auto w-full max-w-md">
+          {/* Transparent studio-lit Koa FOCUS sculpture floating borderlessly */}
+          <div className="relative mx-auto flex w-full max-w-[460px] items-center justify-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,var(--ek-ambient-glow),transparent_70%)]"
+              className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(30,92,66,0.14)_0%,transparent_70%)]"
             />
-            <div className="relative overflow-hidden rounded-[2rem] border border-[var(--ek-card-border-strong)] bg-[#0c1914] p-4 shadow-2xl">
-              <div className="overflow-hidden rounded-[1.5rem] bg-[#10241c]">
-                <Image
-                  src="/images/koala/FOCUS.webp"
-                  alt={copy.focusAlt}
-                  width={1024}
-                  height={1024}
-                  sizes="(min-width: 1024px) 380px, 90vw"
-                  className="aspect-square w-full object-cover"
-                />
-              </div>
-            </div>
+            <Image
+              src="/images/koala/FOCUS.webp"
+              alt={copy.focusAlt}
+              width={1024}
+              height={1024}
+              loading="lazy"
+              sizes="(min-width: 1024px) 460px, 88vw"
+              className="relative aspect-square w-full object-contain drop-shadow-[0_32px_44px_rgba(13,31,24,0.22)]"
+            />
           </div>
         </div>
 
-        {/* Asymmetric 7-pose Koa studio gallery */}
-        <div className="space-y-6">
-          <h3 className="text-xl font-semibold tracking-tight text-[var(--ek-text)]">
+        {/* Unboxed 3-figure spotlight strip (REST, PEEK, PHONE_REST) */}
+        <div className="space-y-10 border-t border-[var(--ek-divider)] pt-14">
+          <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ek-text)] sm:text-3xl">
             {copy.galleryHeading}
           </h3>
 
-          <div className="grid gap-4 sm:grid-cols-12">
-            {GALLERY_SLOTS.map(({ id, span, horizontal }) => {
+          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {PRIMARY_POSES.map((id) => {
               const pose = copy.poses[id];
               return (
-                <article
-                  key={id}
-                  className={cn(
-                    "ek-glass-soft flex overflow-hidden rounded-3xl border border-[var(--ek-card-border)] p-4 sm:p-5",
-                    horizontal ? "flex-col gap-5 sm:flex-row sm:items-center" : "flex-col gap-4",
-                    span,
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "shrink-0 overflow-hidden rounded-2xl border border-[var(--ek-card-border)] bg-[#0c1914]",
-                      horizontal
-                        ? "aspect-square w-full sm:h-40 sm:w-40"
-                        : "aspect-square w-full max-w-[240px] self-center sm:max-w-none",
-                    )}
-                  >
+                <article key={id} className="flex flex-col">
+                  <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-[#e7efe9] p-6">
                     <Image
                       src={`/images/koala/${id}.webp`}
                       alt={pose.alt}
                       width={1024}
                       height={1024}
-                      sizes={
-                        horizontal
-                          ? "(min-width: 640px) 160px, 90vw"
-                          : "(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
-                      }
-                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      sizes="(min-width: 768px) 380px, 90vw"
+                      className="h-full max-h-[260px] w-full object-contain drop-shadow-[0_20px_28px_rgba(13,31,24,0.18)] transition-transform duration-500 hover:-translate-y-1"
                     />
                   </div>
-                  <div className="space-y-1.5">
-                    <h4 className="text-base font-semibold text-[var(--ek-text)]">{pose.title}</h4>
-                    <p className="text-sm leading-relaxed text-[var(--ek-text-secondary)]">
+                  <div className="mt-5 space-y-1.5 border-t border-[var(--ek-divider)] pt-4">
+                    <h4 className="font-display text-xl font-medium text-[var(--ek-text)]">
+                      {pose.title}
+                    </h4>
+                    <p className="text-[14.5px] leading-relaxed text-[var(--ek-text-secondary)]">
+                      {pose.trigger}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Quiet 4-column hairline ledger for supporting Koa states */}
+          <div className="grid gap-8 border-t border-[var(--ek-divider)] pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {SECONDARY_POSES.map((id) => {
+              const pose = copy.poses[id];
+              return (
+                <article key={id} className="flex items-start gap-4">
+                  <Image
+                    src={`/images/koala/${id}.webp`}
+                    alt={pose.alt}
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    sizes="80px"
+                    className="h-20 w-20 shrink-0 object-contain drop-shadow-[0_12px_18px_rgba(13,31,24,0.18)]"
+                  />
+                  <div className="space-y-1">
+                    <h4 className="font-display text-base font-medium text-[var(--ek-text)]">
+                      {pose.title}
+                    </h4>
+                    <p className="text-[13.5px] leading-relaxed text-[var(--ek-text-secondary)]">
                       {pose.trigger}
                     </p>
                   </div>

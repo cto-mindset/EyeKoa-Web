@@ -199,7 +199,7 @@ export function WaitlistForm({
             aria-invalid={feedback?.kind === "validation"}
             aria-describedby={feedback ? errorId : undefined}
             className={cn(
-              "min-h-11 w-full rounded-xl border bg-[var(--ek-window)] px-3.5 text-sm text-[var(--ek-text)] placeholder:text-[var(--ek-text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
+              "min-h-11 w-full rounded-none border bg-[var(--ek-window)] px-3.5 text-sm text-[var(--ek-text)] placeholder:text-[var(--ek-text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
               feedback?.kind === "validation" ? "border-amber-400/70" : "border-[var(--ek-card-border-strong)]",
             )}
           />
@@ -215,7 +215,7 @@ export function WaitlistForm({
               name="platformInterest"
               value={activePlatform}
               onChange={(event) => updatePlatform(event.target.value as WaitlistPlatform)}
-              className="min-h-11 w-full rounded-xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] px-3 text-sm text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
+              className="min-h-11 w-full rounded-none border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] px-3 text-sm text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
             >
               {PLATFORM_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -231,7 +231,7 @@ export function WaitlistForm({
         <div
           id={errorId}
           role="alert"
-          className="space-y-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--ek-text)]"
+          className="space-y-2 rounded-sm border border-amber-400/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--ek-text)]"
         >
           <p className="flex items-start gap-2">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
@@ -253,7 +253,7 @@ export function WaitlistForm({
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start gap-2.5 rounded-xl border border-[var(--ek-mint)]/50 bg-[var(--ek-forest)]/60 p-3 text-xs leading-relaxed text-[var(--ek-text)]"
+          className="flex items-start gap-2.5 rounded-sm border border-[var(--ek-mint)]/50 bg-[var(--ek-forest)]/60 p-3 text-xs leading-relaxed text-[var(--ek-text)]"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ek-mint)]" aria-hidden="true" />
           <div>

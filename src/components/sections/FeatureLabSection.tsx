@@ -1,4 +1,4 @@
-// Tabbed Feature Lab hosting DynamicIslandLab, StrictModeHoldLab, and FontThemeLab.
+// Mineral Eucalyptus Daylight Feature Lab with clean underline tabs and open bench.
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
@@ -48,68 +48,70 @@ export function FeatureLabSection({ copy }: FeatureLabSectionProps) {
     <section
       id="labs"
       aria-labelledby="feature-lab-heading"
-      className="border-b border-[var(--ek-divider)] bg-[var(--ek-window)] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="ek-plate-paper border-b border-[var(--ek-divider)] py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl space-y-10">
-        <div className="max-w-2xl space-y-3">
-          <h2
-            id="feature-lab-heading"
-            className="text-3xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-4xl"
+      <div className="mx-auto max-w-[1440px] space-y-12 px-5 sm:px-8 lg:px-14">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-4">
+            <h2
+              id="feature-lab-heading"
+              className="font-display text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-[var(--ek-text)] sm:text-5xl"
+            >
+              {copy.title}
+            </h2>
+            <p className="text-lg leading-relaxed text-[var(--ek-text-secondary)]">
+              {copy.subtitle}
+            </p>
+          </div>
+
+          {/* Crisp underline tablist (single rail on mobile via horizontal scroll) */}
+          <div
+            role="tablist"
+            aria-label={copy.title}
+            className="flex flex-nowrap gap-6 overflow-x-auto border-b border-[var(--ek-divider)] lg:gap-8"
           >
-            {copy.title}
-          </h2>
-          <p className="text-base leading-relaxed text-[var(--ek-text-secondary)]">
-            {copy.subtitle}
-          </p>
+            {LAB_TABS.map(({ id, icon: Icon }, index) => {
+              const selected = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  ref={(node) => {
+                    tabRefs.current[id] = node;
+                  }}
+                  id={`lab-tab-${id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`lab-panel-${id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveTab(id)}
+                  onKeyDown={(event) => handleKeyDown(event, index)}
+                  className={cn(
+                    "relative inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap pb-3.5 text-sm font-semibold transition-colors",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
+                    selected
+                      ? "text-[var(--ek-text)]"
+                      : "text-[var(--ek-text-muted)] hover:text-[var(--ek-text)]",
+                  )}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{copy.tabs[id]}</span>
+                  {selected ? (
+                    <motion.span
+                      layoutId="ek-feature-lab-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[var(--ek-mint)]"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Accessible segmented tablist */}
-        <div
-          role="tablist"
-          aria-label={copy.title}
-          className="inline-flex max-w-full flex-wrap gap-1.5 rounded-3xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-card)] p-1.5 sm:rounded-full"
-        >
-          {LAB_TABS.map(({ id, icon: Icon }, index) => {
-            const selected = activeTab === id;
-            return (
-              <button
-                key={id}
-                ref={(node) => {
-                  tabRefs.current[id] = node;
-                }}
-                id={`lab-tab-${id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`lab-panel-${id}`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setActiveTab(id)}
-                onKeyDown={(event) => handleKeyDown(event, index)}
-                className={cn(
-                  "relative inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
-                  selected
-                    ? "text-[var(--ek-btn-text)]"
-                    : "text-[var(--ek-text-secondary)] hover:text-[var(--ek-text)]",
-                )}
-              >
-                {selected ? (
-                  <motion.span
-                    layoutId="ek-feature-lab-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-[var(--ek-mint)]"
-                  />
-                ) : null}
-                <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />
-                <span className="relative z-10">{copy.tabs[id]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active interactive sandbox panel */}
-        <div className="ek-glass rounded-3xl p-5 sm:p-8">
+        {/* Clean elevated daylight bench */}
+        <div className="rounded-2xl bg-[#f7faf8] p-6 shadow-[0_24px_64px_rgba(13,31,24,0.1)] ring-1 ring-[rgba(13,31,24,0.08)] sm:p-10">
           <div
             id="lab-panel-island"
             role="tabpanel"

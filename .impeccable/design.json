@@ -1,0 +1,55 @@
+{
+  "name": "EyeKoa-Web",
+  "world": "Optical Atlas x Cinema Iris",
+  "mode": "persuade",
+  "fonts": {
+    "display": "Bricolage Grotesque Variable",
+    "sans": "Onest Variable",
+    "comfortLab": [
+      "Figtree Variable",
+      "Atkinson Hyperlegible Next Variable",
+      "IBM Plex Sans Variable",
+      "Nunito Sans Variable",
+      "Manrope Variable",
+      "system-ui"
+    ]
+  },
+  "plates": {
+    "obsidian": {
+      "bg": "#060f0c",
+      "surface": "#0b1813",
+      "text": "#eef4f0",
+      "textSecondary": "#a8c4b6",
+      "textMuted": "#84a495",
+      "accent": "#98e0bc",
+      "onAccent": "#05100c",
+      "divider": "rgba(238, 244, 240, 0.13)"
+    },
+    "paper": {
+      "bg": "#edf3ee",
+      "surface": "#e4ede6",
+      "text": "#0d1f18",
+      "textSecondary": "#2e4b3f",
+      "textMuted": "#4a6659",
+      "accent": "#1b5a40",
+      "onAccent": "#f4f9f6",
+      "divider": "rgba(13, 31, 24, 0.13)"
+    },
+    "mist": {
+      "bg": "#f7faf8",
+      "surface": "#edf3ee",
+      "text": "#0d1f18",
+      "textSecondary": "#2e4b3f",
+      "textMuted": "#4a6659",
+      "accent": "#1b5a40",
+      "onAccent": "#f4f9f6",
+      "divider": "rgba(13, 31, 24, 0.12)"
+    }
+  },
+  "irisAccents": {
+    "abyss": "#050c09",
+    "emerald": "#3fa67c",
+    "seafoam": "#9ef0c8",
+    "amber": "#d9b574"
+  }
+}

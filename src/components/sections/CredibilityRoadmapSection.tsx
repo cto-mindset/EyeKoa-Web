@@ -1,10 +1,9 @@
-// Startup credibility section presenting verified metrics, clinical references, and 4-phase roadmap.
+// Obsidian ruled specification ledger presenting verified metrics, clinical refs, and roadmap.
 import { ArrowUpRight, BookOpenCheck } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/siteConfig";
 import type { Dictionary } from "@/lib/i18n/types";
 import type { LandingCredibilityCopy } from "@/lib/i18n/landingTypes";
-import { Badge } from "@/components/ui/Badge";
 
 export interface CredibilityRoadmapSectionProps {
   copy: LandingCredibilityCopy;
@@ -34,105 +33,107 @@ export function CredibilityRoadmapSection({
   return (
     <section
       aria-labelledby="credibility-heading"
-      className="border-b border-[var(--ek-divider)] bg-[var(--ek-void)] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="ek-plate-obsidian border-b border-[var(--ek-divider)] py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl space-y-16">
-        <div className="max-w-2xl space-y-3">
+      <div className="mx-auto max-w-[1440px] space-y-20 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-3xl space-y-4">
           <h2
             id="credibility-heading"
-            className="text-3xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-4xl"
+            className="font-display text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-[var(--ek-text)] sm:text-5xl"
           >
             {copy.title}
           </h2>
-          <p className="text-base leading-relaxed text-[var(--ek-text-secondary)]">
+          <p className="max-w-[58ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
             {copy.subtitle}
           </p>
         </div>
 
-        {/* Verified engineering metrics strip */}
-        <div className="grid gap-8 border-y border-[var(--ek-divider)] py-10 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Open hairline-ruled engineering specification ledger (zero boxed tiles) */}
+        <div className="grid divide-y divide-[var(--ek-divider)] border-y border-[var(--ek-divider)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x">
           {copy.metrics.map((metric) => (
-            <div key={metric.label} className="space-y-1.5">
-              <div className="tabular-nums text-3xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-4xl">
+            <div key={metric.label} className="space-y-2 py-8 sm:px-6 lg:first:pl-0 lg:last:pr-0">
+              <div className="font-display tabular-nums text-4xl font-medium tracking-[-0.035em] text-[#eef4f0] sm:text-5xl">
                 {metric.value}
               </div>
-              <div className="text-sm font-medium text-[var(--ek-sprout)]">{metric.label}</div>
-              <p className="text-xs leading-relaxed text-[var(--ek-text-muted)]">{metric.detail}</p>
+              <div className="text-sm font-semibold text-[#98e0bc]">{metric.label}</div>
+              <p className="text-xs leading-relaxed text-[#84a495]">{metric.detail}</p>
             </div>
           ))}
         </div>
 
         {/* Clinical grounding */}
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ek-text)]">
-              <BookOpenCheck className="h-4 w-4 text-[var(--ek-mint)]" aria-hidden="true" />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#98e0bc]">
+              <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
               <span>{copy.scienceHeading}</span>
             </div>
-            <p className="max-w-prose text-sm leading-relaxed text-[var(--ek-text-secondary)] sm:text-base">
+            <p className="max-w-[60ch] text-base leading-relaxed text-[#a8c4b6]">
               {copy.scienceBody}
             </p>
           </div>
 
-          <ul className="divide-y divide-[var(--ek-divider)] rounded-2xl border border-[var(--ek-card-border)] bg-[var(--ek-card)]">
+          <ul className="divide-y divide-[var(--ek-divider)] border-y border-[var(--ek-divider)]">
             {scientificLinks.map((source) => (
               <li key={source.href}>
                 <a
                   href={source.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 px-5 py-3.5 text-sm text-[var(--ek-text-secondary)] transition-colors hover:text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
+                  className="flex items-center justify-between gap-4 py-4 text-sm text-[#eef4f0] transition-colors hover:text-[#98e0bc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#98e0bc]"
                 >
                   <span>{source.label}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ek-mint)]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#98e0bc]" aria-hidden="true" />
                 </a>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* 4-phase Grant & Product Roadmap */}
-        <div className="space-y-6">
+        {/* Ruled horizontal 4-phase architectural roadmap */}
+        <div className="space-y-10">
           <div className="space-y-2">
-            <h3 className="text-2xl font-semibold tracking-tight text-[var(--ek-text)]">
+            <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#eef4f0] sm:text-3xl">
               {copy.roadmapHeading}
             </h3>
-            <p className="text-sm text-[var(--ek-text-secondary)]">{copy.roadmapSubtitle}</p>
+            <p className="text-sm text-[#a8c4b6]">{copy.roadmapSubtitle}</p>
           </div>
 
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-10 border-t border-[var(--ek-divider)] pt-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {roadmapEntries.map((phase) => (
-              <li
-                key={phase.phase}
-                className={cn(
-                  "flex flex-col gap-3 rounded-2xl border p-5",
-                  phase.status === "live"
-                    ? "border-[var(--ek-mint)] bg-[var(--ek-forest)]"
-                    : "border-[var(--ek-card-border)] bg-[var(--ek-card)]",
-                )}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="tabular-nums text-xs font-semibold text-[var(--ek-text-muted)]">
+              <li key={phase.phase} className="relative flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="tabular-nums font-semibold tracking-wide text-[#84a495]">
                     {phase.phase} · {phase.target}
                   </span>
-                  <Badge
-                    tone={
+                  <span
+                    className={cn(
+                      "font-semibold",
                       phase.status === "live"
-                        ? "accent"
+                        ? "text-[#98e0bc]"
                         : phase.status === "next"
-                          ? "amber"
-                          : "muted"
-                    }
+                          ? "text-[#d9b574]"
+                          : "text-[#84a495]",
+                    )}
                   >
                     {copy.statusLabels[phase.status]}
-                  </Badge>
+                  </span>
                 </div>
-                <h4 className="text-base font-semibold leading-snug text-[var(--ek-text)]">
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "h-[2px] w-12",
+                    phase.status === "live"
+                      ? "bg-[#98e0bc]"
+                      : phase.status === "next"
+                        ? "bg-[#d9b574]"
+                        : "bg-[rgba(238,244,240,0.2)]",
+                  )}
+                />
+                <h4 className="font-display text-lg font-medium leading-snug text-[#eef4f0]">
                   {phase.title}
                 </h4>
-                <p className="text-sm leading-relaxed text-[var(--ek-text-secondary)]">
-                  {phase.summary}
-                </p>
+                <p className="text-sm leading-relaxed text-[#a8c4b6]">{phase.summary}</p>
               </li>
             ))}
           </ol>

@@ -1,4 +1,4 @@
-// Multi-column site footer with legal links, contact email, scientific refs, and optional account link.
+// Obsidian architectural footer with oversized sign-off wordmark, legal links, and scientific references.
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
@@ -20,19 +20,22 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
   ].filter((item): item is { label: string; href: string } => item !== null);
 
   return (
-    <footer className="border-t border-[var(--ek-divider)] bg-[var(--ek-window)]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="ek-plate-obsidian border-t border-[var(--ek-divider)]">
+      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 lg:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div className="space-y-4">
-            <Link href={`/${locale}`} className="inline-flex items-center gap-2.5 text-[var(--ek-text)]">
+            <Link href={`/${locale}`} className="inline-flex items-center gap-3 text-[var(--ek-text)]">
               <Image
                 src="/images/app-icon.png"
                 alt=""
-                width={28}
-                height={28}
-                className="h-7 w-7 rounded-lg border border-[var(--ek-card-border)]"
+                width={32}
+                height={32}
+                loading="eager"
+                className="h-8 w-8 rounded-md"
               />
-              <span className="text-base font-semibold tracking-tight">{siteConfig.brand.name}</span>
+              <span className="font-display text-2xl font-semibold tracking-[-0.03em]">
+                {siteConfig.brand.name}
+              </span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-[var(--ek-text-secondary)]">
               {dict.footer.tagline}
@@ -40,8 +43,8 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             <p className="text-xs text-[var(--ek-text-muted)]">{dict.footer.operatorLine}</p>
           </div>
 
-          <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ek-text-muted)]">
+          <div className="space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ek-text-muted)]">
               {dict.footer.productHeading}
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -85,8 +88,8 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ek-text-muted)]">
+          <div className="space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ek-text-muted)]">
               {dict.footer.legalHeading}
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -112,8 +115,8 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             </p>
           </div>
 
-          <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ek-text-muted)]">
+          <div className="space-y-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ek-text-muted)]">
               {dict.footer.contactHeading}
             </h2>
             <a
@@ -140,12 +143,12 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                 ))}
               </ul>
             ) : null}
-            <div className="flex flex-wrap gap-x-3 gap-y-1 pt-2 text-xs text-[var(--ek-text-muted)]">
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-xs text-[var(--ek-text-muted)]">
               <a
                 href={siteConfig.urls.aao202020}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-[var(--ek-card-border-strong)] underline-offset-2 hover:text-[var(--ek-text-secondary)]"
+                className="underline decoration-[var(--ek-card-border-strong)] underline-offset-4 hover:text-[var(--ek-text-secondary)]"
               >
                 AAO 20-20-20
               </a>
@@ -153,7 +156,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                 href={siteConfig.urls.blinkRateStudy}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-[var(--ek-card-border-strong)] underline-offset-2 hover:text-[var(--ek-text-secondary)]"
+                className="underline decoration-[var(--ek-card-border-strong)] underline-offset-4 hover:text-[var(--ek-text-secondary)]"
               >
                 Patel et al. (1991)
               </a>
@@ -161,7 +164,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                 href={siteConfig.urls.incompleteBlinksStudy}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-[var(--ek-card-border-strong)] underline-offset-2 hover:text-[var(--ek-text-secondary)]"
+                className="underline decoration-[var(--ek-card-border-strong)] underline-offset-4 hover:text-[var(--ek-text-secondary)]"
               >
                 Portello et al. (2013)
               </a>
@@ -169,7 +172,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-[var(--ek-divider)] pt-6 text-xs text-[var(--ek-text-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[var(--ek-divider)] pt-6 text-xs text-[var(--ek-text-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p>{dict.footer.rights}</p>
           <p>{dict.footer.scienceNote}</p>
         </div>

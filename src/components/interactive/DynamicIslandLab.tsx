@@ -80,6 +80,7 @@ export function DynamicIslandLab({ copy = landingEn.featureLab.island }: Dynamic
                     alt=""
                     width={28}
                     height={28}
+                    loading="lazy"
                     className="h-7 w-7 rounded-full border border-[rgba(158,240,200,0.26)] object-cover"
                   />
                   <div className="flex items-center gap-2 text-xs text-[#def2e7]">
@@ -122,6 +123,7 @@ export function DynamicIslandLab({ copy = landingEn.featureLab.island }: Dynamic
                   alt=""
                   width={36}
                   height={36}
+                  loading="lazy"
                   className="h-9 w-9 rounded-xl border border-[rgba(217,181,116,0.3)] object-cover"
                 />
               ) : (
@@ -140,16 +142,16 @@ export function DynamicIslandLab({ copy = landingEn.featureLab.island }: Dynamic
         aria-live="polite"
         data-island-mode={isSilent ? "silent" : "pill"}
         className={cn(
-          "flex flex-col gap-1 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between",
+          "flex flex-col gap-1 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between",
           isSilent
-            ? "border-[rgba(217,181,116,0.36)] bg-[rgba(42,34,20,0.28)] text-[var(--ek-text)]"
-            : "border-[var(--ek-card-border-strong)] bg-[var(--ek-card)] text-[var(--ek-text)]",
+            ? "border-[rgba(185,127,52,0.38)] bg-[#fbf5e8] text-[#3a290b]"
+            : "border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] text-[var(--ek-text)]",
         )}
       >
         <span className="text-sm font-semibold">
           {isSilent ? copy.silentModeLabel : copy.pillModeLabel}
         </span>
-        <span className="text-xs text-[var(--ek-text-secondary)] sm:text-right">
+        <span className={cn("text-xs sm:text-right", isSilent ? "text-[#5c4318]" : "text-[var(--ek-text-secondary)]")}>
           {isSilent ? copy.silentModeSummary : copy.pillModeSummary}
         </span>
       </div>
