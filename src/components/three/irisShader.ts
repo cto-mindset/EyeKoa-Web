@@ -113,7 +113,7 @@ void main() {
   vec2 refractOffset = uPointer * 0.072 * (0.35 + 0.65 * domeCurve);
   vec2 irisPos = uv - refractOffset * 0.85;
   float r = length(irisPos);
-  float angle = atan(irisPos.y, irisPos.x);
+  float angle = r > 0.0001 ? atan(irisPos.y, irisPos.x) : 0.0;
 
   // Narrative state weights from uAtmosphereMix (0 = strain, 1 = reset, 2 = sanctuary).
   float resetWeight = 1.0 - clamp(abs(uAtmosphereMix - 1.0), 0.0, 1.0);
@@ -134,14 +134,14 @@ void main() {
 
   // Subtle concentric contraction furrows and organic stroma crypts.
   float furrow = 0.5 + 0.5 * sin(r * 34.0 + fiberCoarse * 4.2);
-  float furrowMask = smoothstep(0.46, 0.84, r) * smoothstep(0.89, 0.72, r);
+  float furrowMask = smoothstep(0.46, 0.84, r) * (1.0 - smoothstep(0.72, 0.89, r));
   float cryptNoise = polarFbm(angle - warp * 0.2, r * 1.4, 7.2, 4.1);
   float crypts = smoothstep(0.62, 0.82, cryptNoise) * smoothstep(pupilRadius + 0.06, 0.64, r);
 
   // Scalloped collarette dividing inner pupillary zone and outer ciliary zone.
   float collaretteCenter = pupilRadius + 0.165 + (fiberCoarse - 0.5) * 0.055;
   float collaretteDist = abs(r - collaretteCenter);
-  float collaretteRing = smoothstep(0.115, 0.0, collaretteDist);
+  float collaretteRing = 1.0 - smoothstep(0.0, 0.115, collaretteDist);
   float innerZoneMask = 1.0 - smoothstep(collaretteCenter - 0.04, collaretteCenter + 0.06, r);
 
   // Blend pigment layers matching calibrated optical iris palette.
@@ -199,7 +199,7 @@ void main() {
   // Curved dual studio softbox corneal highlights shifting naturally with pointer gaze.
   vec2 light1Pos = vec2(-0.27, 0.29) + uPointer * 0.11;
   float softboxDist = length((uv - light1Pos) * vec2(0.88, 1.48));
-  float softbox = smoothstep(0.24, 0.04, softboxDist) * smoothstep(0.9, 0.45, baseR);
+  float softbox = (1.0 - smoothstep(0.04, 0.24, softboxDist)) * (1.0 - smoothstep(0.45, 0.9, baseR));
   vec2 glintPos = vec2(0.32, -0.22) + uPointer * 0.07;
   float glint = exp(-dot(uv - glintPos, uv - glintPos) * 68.0);
   color += vec3(0.86, 0.98, 0.93) * (softbox * 0.28 + glint * 0.48);
@@ -212,11 +212,12 @@ void main() {
 
   // Soft obsidian lid occlusion shadow descending smoothly as eyelids blink shut.
   float lidShadow = 1.0 - uBlinkProgress * 0.65;
-  float verticalVignette = smoothstep(0.95 - uBlinkProgress * 0.55, 0.18, abs(uv.y));
+  float verticalVignette = 1.0 - smoothstep(0.18, max(0.95 - uBlinkProgress * 0.55, 0.22), abs(uv.y));
   color *= mix(0.22, 1.0, verticalVignette) * lidShadow;
 
   // Seamless vignette into the #0a1410 obsidian chamber (no hard floating sphere border).
   float alpha = (1.0 - smoothstep(0.84, 0.99, baseR));
+  if (alpha < 0.004) discard;
   vec3 finalColor = mix(COL_VOID, color, alpha);
 
   gl_FragColor = vec4(finalColor, alpha * 0.98);

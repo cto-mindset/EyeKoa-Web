@@ -131,7 +131,7 @@ export function EucalyptusSpores({
     return { geometry, material, uniforms };
   }, [count]);
 
-  const uniformsRef = useRef(resources.uniforms);
+  const pointsRef = useRef<THREE.Points | null>(null);
 
   useEffect(() => {
     return () => {
@@ -141,11 +141,14 @@ export function EucalyptusSpores({
   }, [resources]);
 
   useFrame((state) => {
-    uniformsRef.current.uTime.value = state.clock.elapsedTime;
-    uniformsRef.current.uRipplePhase.value = frameStateRef.current.ripplePhase;
+    const mat = pointsRef.current?.material;
+    if (!(mat instanceof THREE.ShaderMaterial)) return;
+    mat.uniforms.uTime.value = state.clock.elapsedTime;
+    mat.uniforms.uRipplePhase.value = frameStateRef.current.ripplePhase;
+    mat.uniforms.uPixelRatio.value = state.gl.getPixelRatio();
   });
 
   if (count <= 0) return null;
 
-  return <points geometry={resources.geometry} material={resources.material} renderOrder={2} />;
+  return <points ref={pointsRef} geometry={resources.geometry} material={resources.material} renderOrder={2} />;
 }

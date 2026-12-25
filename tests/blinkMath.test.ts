@@ -1,5 +1,5 @@
 // Unit tests for natural asymmetric blink curve, ripple phase, atmosphere cycling, and particle caps.
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   clampParticleCount,
   computeBlinkAmount,
@@ -72,6 +72,16 @@ describe("blinkMath", () => {
 });
 
 describe("useEyeBlinkStore", () => {
+  afterEach(() => {
+    useEyeBlinkStore.setState({
+      mode: "strain",
+      blinkCount: 0,
+      isBlinking: false,
+      autoBlinkEnabled: true,
+      lastBlinkAt: 0,
+    });
+  });
+
   it("initializes with SSR-safe zero timestamp and advances mode on blink completion", () => {
     const initial = useEyeBlinkStore.getState();
     expect(initial.mode).toBe("strain");
@@ -92,14 +102,5 @@ describe("useEyeBlinkStore", () => {
 
     useEyeBlinkStore.getState().setAutoBlinkEnabled(false);
     expect(useEyeBlinkStore.getState().autoBlinkEnabled).toBe(false);
-
-    // Reset global store cleanly for subsequent tests.
-    useEyeBlinkStore.setState({
-      mode: "strain",
-      blinkCount: 0,
-      isBlinking: false,
-      autoBlinkEnabled: true,
-      lastBlinkAt: 0,
-    });
   });
 });

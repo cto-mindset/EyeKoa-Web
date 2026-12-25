@@ -137,8 +137,17 @@ export function EyeSceneCanvas({
 
   const canRender3D = webglStatus === "available" && !contextLost && !reducedMotion;
 
+  // Cancel any pending SVG fallback timer whenever the WebGL scene becomes active.
+  useEffect(() => {
+    if (canRender3D && fallbackBlinkTimerRef.current !== null) {
+      window.clearTimeout(fallbackBlinkTimerRef.current);
+      fallbackBlinkTimerRef.current = null;
+    }
+  }, [canRender3D]);
+
   const fireBlink = useCallback(
     (source: BlinkTriggerSource) => {
+      if (useEyeBlinkStore.getState().isBlinking) return;
       triggerBlink(source);
       onBlink?.();
       if (!canRender3D && !reducedMotion) {
@@ -188,6 +197,13 @@ export function EyeSceneCanvas({
     if (event.touches[0]) updatePointer(event.touches[0].clientX, event.touches[0].clientY);
   };
   const handleContextLost = useCallback(() => {
+    if (fallbackBlinkTimerRef.current !== null) {
+      window.clearTimeout(fallbackBlinkTimerRef.current);
+      fallbackBlinkTimerRef.current = null;
+    }
+    if (useEyeBlinkStore.getState().isBlinking) {
+      useEyeBlinkStore.setState({ isBlinking: false });
+    }
     setContextLost(true);
     setSceneReady(false);
     handleWaveChange(0);

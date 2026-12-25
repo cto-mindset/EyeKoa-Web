@@ -40,12 +40,13 @@ void main() {
   // Normalized almond horizontal aperture span (corners converge around |x| = 1.44).
   float nx = p.x / 1.44;
   float archBase = max(1.0 - nx * nx, 0.0);
-  float upperArch = pow(max(archBase, 0.0001), 0.72) * step(0.0, archBase);
-  float lowerArch = pow(max(archBase, 0.0001), 0.78) * step(0.0, archBase);
+  float insideArch = step(0.0001, archBase);
+  float upperArch = pow(max(archBase, 0.0001), 0.72) * insideArch;
+  float lowerArch = pow(max(archBase, 0.0001), 0.78) * insideArch;
 
-  // Rested human almond contour; upper lid drops ~80% while lower rises ~20% into a serene seam.
-  float openUpperY = -0.02 + gazeShift + 0.84 * upperArch;
-  float openLowerY = -0.02 + gazeShift * 0.5 - 0.69 * lowerArch;
+  // Rested human almond contour; gaze shift tapers to zero at corners so lids stay pinned shut.
+  float openUpperY = -0.02 + gazeShift * archBase + 0.84 * upperArch;
+  float openLowerY = -0.02 + gazeShift * 0.5 * archBase - 0.69 * lowerArch;
   float closedSeamY = -0.055 - 0.05 * upperArch;
 
   float upperEdge = mix(openUpperY, closedSeamY, blink);
@@ -86,7 +87,7 @@ void main() {
   float alpha = clamp(lidMask + aoAlpha, 0.0, 1.0);
 
   // Fade outer plane boundaries gently so eyelids emerge seamlessly from #0a1410.
-  float outerBlend = smoothstep(2.45, 1.65, abs(p.x)) * smoothstep(1.95, 1.25, abs(p.y));
+  float outerBlend = (1.0 - smoothstep(1.65, 2.45, abs(p.x))) * (1.0 - smoothstep(1.25, 1.95, abs(p.y)));
   vec3 finalColor = mix(COL_VOID, color, outerBlend);
 
   gl_FragColor = vec4(finalColor, alpha);
@@ -111,7 +112,7 @@ export function EyelidRig({ frameStateRef }: EyelidRigProps) {
     return { geometry, material, uniforms };
   }, []);
 
-  const uniformsRef = useRef(resources.uniforms);
+  const meshRef = useRef<THREE.Mesh | null>(null);
   const smoothedPointerRef = useRef(new THREE.Vector2(0, 0));
 
   useEffect(() => {
@@ -122,6 +123,8 @@ export function EyelidRig({ frameStateRef }: EyelidRigProps) {
   }, [resources]);
 
   useFrame((_, rawDelta) => {
+    const mat = meshRef.current?.material;
+    if (!(mat instanceof THREE.ShaderMaterial)) return;
     const delta = Math.min(rawDelta, 0.05);
     const lerpFactor = 1 - Math.exp(-delta * 6.5);
     const frame = frameStateRef.current;
@@ -137,13 +140,14 @@ export function EyelidRig({ frameStateRef }: EyelidRigProps) {
       lerpFactor,
     );
 
-    uniformsRef.current.uBlinkProgress.value = frame.blinkAmount;
-    uniformsRef.current.uRipplePhase.value = frame.ripplePhase;
-    uniformsRef.current.uPointer.value.copy(smoothedPointerRef.current);
+    mat.uniforms.uBlinkProgress.value = frame.blinkAmount;
+    mat.uniforms.uRipplePhase.value = frame.ripplePhase;
+    mat.uniforms.uPointer.value.copy(smoothedPointerRef.current);
   });
 
   return (
     <mesh
+      ref={meshRef}
       geometry={resources.geometry}
       material={resources.material}
       position={[0, 0, 0.34]}

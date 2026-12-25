@@ -122,6 +122,8 @@ export function OpticalIrisMesh({ mode, frameStateRef }: OpticalIrisMeshProps) {
 
     return () => {
       active = false;
+      resources.uniforms.uKoaTexture.value = resources.fallbackTex;
+      resources.uniforms.uKoaReady.value = 0;
       if (loadedTexture) {
         loadedTexture.dispose();
       }
@@ -181,12 +183,12 @@ export function OpticalIrisMesh({ mode, frameStateRef }: OpticalIrisMeshProps) {
       <mesh
         geometry={resources.barrelGeometry}
         material={resources.barrelMaterial}
-        position={[0, 0, 0.02]}
+        position={[0, 0, 0.036]}
       />
       <mesh
         geometry={resources.meniscusGeometry}
         material={resources.meniscusMaterial}
-        position={[0, 0, 0.045]}
+        position={[0, 0, 0.072]}
       />
     </group>
   );

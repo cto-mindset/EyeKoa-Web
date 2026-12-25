@@ -1,7 +1,7 @@
 // Internal client-only R3F v9 Canvas scene hosting the optical iris, eyelid rig, and spores.
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import {
@@ -57,7 +57,7 @@ function EyeRigController({
   const blinkElapsedRef = useRef(0);
   const waveActiveRef = useRef(false);
   const waveElapsedRef = useRef(0);
-  const lastReportedWaveRef = useRef(-1);
+  const lastReportedWaveRef = useRef(0);
   const prevIsBlinkingRef = useRef(false);
 
   useFrame((_, rawDelta) => {
@@ -93,7 +93,11 @@ function EyeRigController({
     }
 
     const waveIntensity = ripplePhase > 0 ? Math.sin(ripplePhase * Math.PI) : 0;
-    if (onWaveChange && Math.abs(waveIntensity - lastReportedWaveRef.current) > 0.015) {
+    if (
+      onWaveChange &&
+      (Math.abs(waveIntensity - lastReportedWaveRef.current) > 0.015 ||
+        (waveIntensity === 0 && lastReportedWaveRef.current !== 0))
+    ) {
       lastReportedWaveRef.current = waveIntensity;
       onWaveChange(waveIntensity);
     }
@@ -132,16 +136,25 @@ export default function EyeSceneInner({
   onContextLost,
   onReady,
 }: EyeSceneInnerProps) {
-  const canvasElRef = useRef<HTMLCanvasElement | null>(null);
-  const cleanupListenerRef = useRef<(() => void) | null>(null);
+  const [canvasEl, setCanvasEl] = useState<HTMLCanvasElement | null>(null);
+  const onContextLostRef = useRef(onContextLost);
 
   useEffect(() => {
-    return () => {
-      cleanupListenerRef.current?.();
-      cleanupListenerRef.current = null;
-      canvasElRef.current = null;
+    onContextLostRef.current = onContextLost;
+  }, [onContextLost]);
+
+  // Attach/detach symmetrically so React 19 StrictMode remounts keep context-loss protection active.
+  useEffect(() => {
+    if (!canvasEl) return;
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      onContextLostRef.current();
     };
-  }, []);
+    canvasEl.addEventListener("webglcontextlost", handleContextLost, false);
+    return () => {
+      canvasEl.removeEventListener("webglcontextlost", handleContextLost, false);
+    };
+  }, [canvasEl]);
 
   return (
     <Canvas
@@ -157,21 +170,7 @@ export default function EyeSceneInner({
         gl.outputColorSpace = THREE.SRGBColorSpace;
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.06;
-
-        cleanupListenerRef.current?.();
-        const domElement = gl.domElement;
-        canvasElRef.current = domElement;
-
-        const handleContextLost = (event: Event) => {
-          event.preventDefault();
-          onContextLost();
-        };
-
-        domElement.addEventListener("webglcontextlost", handleContextLost, false);
-        cleanupListenerRef.current = () => {
-          domElement.removeEventListener("webglcontextlost", handleContextLost, false);
-        };
-
+        setCanvasEl(gl.domElement);
         onReady?.();
       }}
       className="h-full w-full"

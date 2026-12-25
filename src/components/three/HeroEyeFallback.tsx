@@ -124,12 +124,12 @@ export function HeroEyeFallback({
             <stop offset="82%" stopColor="#9ef0c8" stopOpacity={isReset ? "0.4" : "0.14"} />
             <stop offset="100%" stopColor="#050c09" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id={ids.lidTop} x1="0%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id={ids.lidTop} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="164">
             <stop offset="0%" stopColor="#0a1410" />
             <stop offset="76%" stopColor="#08110d" />
             <stop offset="100%" stopColor="#050c09" />
           </linearGradient>
-          <linearGradient id={ids.lidBot} x1="0%" y1="100%" x2="0%" y2="0%">
+          <linearGradient id={ids.lidBot} gradientUnits="userSpaceOnUse" x1="0" y1="320" x2="0" y2="164">
             <stop offset="0%" stopColor="#0a1410" />
             <stop offset="76%" stopColor="#08110d" />
             <stop offset="100%" stopColor="#050c09" />
@@ -214,20 +214,20 @@ export function HeroEyeFallback({
           className={transitionClass}
           style={{
             transformOrigin: "240px 58px",
-            transform: isBlinking ? "translateY(76px) scaleY(1.24)" : "translateY(0px) scaleY(1)",
+            transform: isBlinking ? "translateY(76px) scaleY(1.18)" : "translateY(0px) scaleY(1)",
           }}
         >
-          <path d="M 0 0 L 480 0 L 480 164 L 416 160 C 350 56, 130 56, 64 160 L 0 164 Z" fill={`url(#${ids.lidTop})`} />
+          <path d="M -20 -180 L 500 -180 L 500 164 L 416 160 C 350 56, 130 56, 64 160 L -20 164 Z" fill={`url(#${ids.lidTop})`} />
           <path d="M 64 160 C 130 56, 350 56, 416 160" fill="none" stroke="#9ef0c8" strokeWidth="1.4" strokeOpacity={isBlinking ? 0.62 : 0.3} />
         </g>
         <g
           className={transitionClass}
           style={{
             transformOrigin: "240px 258px",
-            transform: isBlinking ? "translateY(-44px) scaleY(1.16)" : "translateY(0px) scaleY(1)",
+            transform: isBlinking ? "translateY(-62px) scaleY(1.16)" : "translateY(0px) scaleY(1)",
           }}
         >
-          <path d="M 0 320 L 480 320 L 480 164 L 416 160 C 350 252, 130 252, 64 160 L 0 164 Z" fill={`url(#${ids.lidBot})`} />
+          <path d="M -20 500 L 500 500 L 500 164 L 416 160 C 350 252, 130 252, 64 160 L -20 164 Z" fill={`url(#${ids.lidBot})`} />
           <path d="M 64 160 C 130 252, 350 252, 416 160" fill="none" stroke="#3fa67c" strokeWidth="1.2" strokeOpacity={isBlinking ? 0.52 : 0.24} />
         </g>
       </svg>
