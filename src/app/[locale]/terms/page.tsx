@@ -1,12 +1,25 @@
 // Localized /terms page rendering Terms of Service and Paddle-compliant 14-day refund policy.
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/siteConfig";
 import { LegalDocumentView } from "@/components/sections/LegalDocumentView";
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const copy = getDictionary(resolvedLocale).pages.terms;
+  return buildPageMetadata(resolvedLocale, "/terms", copy.title, copy.subtitle);
 }
 
 export default async function TermsPage({

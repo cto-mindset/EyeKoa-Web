@@ -13,8 +13,10 @@ import {
 } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { buildOrganizationJsonLd } from "@/lib/seo/structuredData";
 
 export const dynamicParams = false;
 
@@ -58,6 +60,7 @@ export default async function LocaleLayout({
   return (
     <html data-scroll-behavior="smooth" lang={LOCALE_HTML_LANG[locale]} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-[var(--ek-void)] text-[var(--ek-text)]">
+        <JsonLd data={buildOrganizationJsonLd()} />
         <ThemeProvider>
           <a
             href="#main-content"

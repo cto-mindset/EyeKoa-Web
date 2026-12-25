@@ -1,14 +1,29 @@
 // Localized /download hub page with OS-aware installer cards and structured release notes.
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
-import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSoftwareAppJsonLd } from "@/lib/seo/structuredData";
 import { DownloadHubClient } from "@/components/interactive/DownloadHubClient";
 import { Badge } from "@/components/ui/Badge";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const copy = getDictionary(resolvedLocale).pages.download;
+  return buildPageMetadata(resolvedLocale, "/download", copy.title, copy.subtitle);
 }
 
 export default async function DownloadPage({
@@ -25,6 +40,7 @@ export default async function DownloadPage({
 
   return (
     <div className="bg-[var(--ek-void)] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <JsonLd data={buildSoftwareAppJsonLd(locale)} />
       <div className="mx-auto max-w-6xl space-y-16">
         <header className="max-w-3xl space-y-4">
           <Badge tone="default">{copy.eyebrow}</Badge>

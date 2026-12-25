@@ -1,10 +1,12 @@
 // Localized /ecosystem deep dive: Wi-Fi sync architecture, competitor matrix, science, and gallery.
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, BookOpenCheck, Check, Minus } from "lucide-react";
-import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/siteConfig";
 import { SyncArchitectureDiagram } from "@/components/sections/SyncArchitectureDiagram";
 import { Badge } from "@/components/ui/Badge";
@@ -13,6 +15,17 @@ import { GlassCard } from "@/components/ui/GlassCard";
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
   return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const copy = getDictionary(resolvedLocale).pages.ecosystem;
+  return buildPageMetadata(resolvedLocale, "/ecosystem", copy.title, copy.subtitle);
 }
 
 export default async function EcosystemPage({
