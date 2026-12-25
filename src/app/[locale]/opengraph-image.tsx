@@ -1,6 +1,6 @@
 // Generates localized 1200x630 Eucalyptus Dark Open Graph preview cards using Satori flexbox.
 import { ImageResponse } from "next/og";
-import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -124,6 +124,10 @@ function OpticalIrisBackdrop() {
   );
 }
 
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
 export default async function Image({
   params,
 }: {
@@ -134,7 +138,7 @@ export default async function Image({
   const dict = getDictionary(resolvedLocale);
   const { windows } = siteConfig.releases;
   const ramText = windows.ramLabel ? ` · ${windows.ramLabel} RAM` : "";
-  const metricsLine = `${windows.sizeLabel}${ramText} · 100% Local · EN / UZ / RU`;
+  const metricsLine = `${windows.sizeLabel}${ramText} · ${dict.common.localLabel} · EN / UZ / RU`;
 
   return new ImageResponse(
     (

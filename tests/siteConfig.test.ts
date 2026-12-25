@@ -1,6 +1,7 @@
 // Tests default siteConfig values and environment variable override behavior.
-import { describe, expect, it } from "vitest";
-import { buildSiteConfig, siteConfig } from "@/lib/siteConfig";
+import { describe, expect, it, vi } from "vitest";
+import { getPublicRuntimeConfig } from "@/lib/config";
+import { buildSiteConfig, readOptionalUrl, siteConfig } from "@/lib/siteConfig";
 
 describe("siteConfig", () => {
   it("exposes verified EyeKoa defaults independently of ambient env", () => {
@@ -49,12 +50,54 @@ describe("siteConfig", () => {
   });
 
   it("falls back safely on malformed or non-http(s) URL overrides", () => {
-    const safe = buildSiteConfig({
-      NEXT_PUBLIC_SITE_URL: "not-a-valid-url",
-      NEXT_PUBLIC_ACCOUNT_URL: "javascript:alert(1)",
-    });
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const safe = buildSiteConfig({
+        NEXT_PUBLIC_SITE_URL: "not-a-valid-url",
+        NEXT_PUBLIC_ACCOUNT_URL: "javascript:alert(1)",
+        NEXT_PUBLIC_RELEASE_WINDOWS_URL: "javascript:alert(1)",
+        NEXT_PUBLIC_GITHUB_URL: "javascript:alert(1)",
+        NEXT_PUBLIC_TWITTER_URL: "not-a-valid-url",
+        NEXT_PUBLIC_TELEGRAM_URL: "https://t.me/eyekoa/",
+      });
 
-    expect(safe.urls.site).toBe("https://eyekoa.com");
-    expect(safe.urls.account).toBe("https://account.eyekoa.com");
+      expect(safe.urls.site).toBe("https://eyekoa.com");
+      expect(safe.urls.account).toBe("https://account.eyekoa.com");
+      expect(safe.releases.windows.url).toBe(
+        "https://releases.eyekoa.com/EyeKoa_0.1.0_x64-setup.exe",
+      );
+      expect(safe.urls.github).toBeNull();
+      expect(safe.urls.twitter).toBeNull();
+      expect(safe.urls.telegram).toBe("https://t.me/eyekoa");
+
+      const malformedRelease = buildSiteConfig({
+        NEXT_PUBLIC_RELEASE_WINDOWS_URL: "not-a-valid-url",
+        NEXT_PUBLIC_GITHUB_URL: "not-a-valid-url",
+      });
+      expect(malformedRelease.releases.windows.url).toBe(
+        "https://releases.eyekoa.com/EyeKoa_0.1.0_x64-setup.exe",
+      );
+      expect(malformedRelease.urls.github).toBeNull();
+      expect(readOptionalUrl("ftp://example.com", "TEST_URL")).toBeNull();
+      expect(warnSpy).toHaveBeenCalledTimes(8);
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it("shares validated siteUrl logic with getPublicRuntimeConfig", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "javascript:alert(1)");
+    try {
+      expect(getPublicRuntimeConfig().siteUrl).toBe("https://eyekoa.com");
+      vi.stubEnv("NEXT_PUBLIC_SITE_URL", "not-a-valid-url");
+      expect(getPublicRuntimeConfig().siteUrl).toBe("https://eyekoa.com");
+      vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://custom.eyekoa.com///");
+      expect(getPublicRuntimeConfig().siteUrl).toBe("https://custom.eyekoa.com");
+      expect(warnSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllEnvs();
+      warnSpy.mockRestore();
+    }
   });
 });

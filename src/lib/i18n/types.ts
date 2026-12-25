@@ -63,6 +63,7 @@ export interface Dictionary {
     live: string;
     comingSoon: string;
     skipToContent: string;
+    localLabel: string;
   };
   landing: LandingDictionary;
   pages: PagesDictionary;

@@ -1,4 +1,5 @@
 // Server and public runtime environment accessors with safe non-secret defaults.
+import { DEFAULT_SITE_URL, readOptionalUrl } from "@/lib/siteConfig";
 
 export type PaddleEnvMode = "sandbox" | "production";
 
@@ -26,7 +27,7 @@ function cleanEnv(value: string | undefined): string | null {
 export function getPublicRuntimeConfig(): PublicRuntimeConfig {
   const rawPaddleEnv = cleanEnv(process.env.NEXT_PUBLIC_PADDLE_ENV)?.toLowerCase();
   return {
-    siteUrl: (cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://eyekoa.com").replace(/\/+$/, ""),
+    siteUrl: readOptionalUrl(process.env.NEXT_PUBLIC_SITE_URL, "NEXT_PUBLIC_SITE_URL") ?? DEFAULT_SITE_URL,
     paddleEnv: rawPaddleEnv === "production" ? "production" : "sandbox",
     paddleClientToken: cleanEnv(process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN),
     paddleProPriceId: cleanEnv(process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID),

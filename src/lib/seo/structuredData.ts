@@ -143,5 +143,5 @@ export function buildFaqJsonLd(items: FaqEntryInput[]): FaqPageJsonLd {
 }
 
 export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return (JSON.stringify(data) ?? "null").replace(/</g, "\\u003c");
 }

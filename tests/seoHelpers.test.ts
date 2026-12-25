@@ -141,6 +141,7 @@ describe("structuredData helpers and JsonLd component", () => {
     expect(html).toContain('type="application/ld+json"');
     expect(html).toContain("\\u003c/script>");
     expect(html.toLowerCase().split("</script>").length - 1).toBe(1);
+    expect(serializeJsonLd(undefined)).toBe("null");
   });
 
   it("mirrors localized dictionary FAQ copy verbatim in FAQPage JSON-LD", () => {

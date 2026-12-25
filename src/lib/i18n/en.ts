@@ -2,22 +2,23 @@
 import type { Dictionary } from "@/lib/i18n/types";
 import { landingEn } from "@/lib/i18n/landing.en";
 import { pagesEn } from "@/lib/i18n/pages.en";
+import { pagesTokens as t } from "@/lib/i18n/pagesConfigValues";
 import { waitlistEn } from "@/lib/i18n/waitlist";
 
 export const en: Dictionary = {
   meta: {
-    siteName: "EyeKoa",
-    defaultTitle: "EyeKoa — Rest your eyes. Not just your desktop.",
+    siteName: t.brandName,
+    defaultTitle: `${t.brandName} — Rest your eyes. Not just your desktop.`,
     defaultDescription:
       "A calm 20-20-20 eye-care companion built in Rust with a non-blocking Dynamic Island for coding apps and local Wi-Fi Phone Sync to stop break-time doomscrolling.",
   },
   nav: {
-    homeLabel: "EyeKoa home",
+    homeLabel: `${t.brandName} home`,
     ecosystem: "Ecosystem",
     download: "Download",
     pricing: "Pricing",
     account: "Account",
-    downloadCta: "Download v0.1.0",
+    downloadCta: `Download ${t.winVersion}`,
     themeToLight: "Switch to Soft Light theme",
     themeToDark: "Switch to Eucalyptus Dark theme",
     openMenu: "Open navigation menu",
@@ -35,31 +36,31 @@ export const en: Dictionary = {
     account: "Account Portal",
     privacy: "Privacy Charter",
     terms: "Terms & Refunds",
-    refundSummary: "14-day refund policy for Companion Pro licenses.",
-    operatorLine: "Operated by EyeKoa in Uzbekistan.",
-    rights: "Copyright © 2026 EyeKoa. All rights reserved.",
+    refundSummary: `${t.refundDays}-day refund policy for Companion Pro licenses.`,
+    operatorLine: `Operated by ${t.operatorName} in ${t.operatorCountry}.`,
+    rights: `Copyright © 2026 ${t.brandName}. All rights reserved.`,
     scienceNote: "Grounded in AAO 20-20-20 guidance and published blink-rate research.",
   },
   notFound: {
     eyebrow: "404 · Page not found",
     title: "This path wandered outside the sanctuary",
     description:
-      "The page you requested does not exist or moved. Return to the EyeKoa flagship page or head straight to downloads.",
+      `The page you requested does not exist or moved. Return to the ${t.brandName} flagship page or head straight to downloads.`,
     primaryCta: "Back to Home",
     secondaryCta: "Open Download Hub",
   },
   heroShell: {
-    badge: "EyeKoa v0.1.0 · Windows Live",
+    badge: `${t.brandName} ${t.winVersion} · Windows Live`,
     title: "Rest your eyes. Not just your desktop.",
     subtitle:
       "A calm 20-20-20 eye-care companion built in Rust. Gentle breaks, a non-blocking Dynamic Island for coding apps, and upcoming local Wi-Fi Phone Sync.",
     primaryCta: "Download for Windows",
     secondaryCta: "Explore Ecosystem",
-    meta: "5.2 MB installer · ~15 MB RAM · 100% local · No account",
+    meta: `${t.winSize} installer · ${t.winRam} RAM · 100% local · No account`,
   },
   roadmap: {
     windows: {
-      title: "Windows v0.1.0 Live",
+      title: `Windows ${t.winVersion} Live`,
       summary: "Native Rust/Tauri desktop app with Dynamic Island, Smart Pause, and 6 eye-comfort fonts.",
     },
     macos: {
@@ -79,6 +80,7 @@ export const en: Dictionary = {
     live: "Live",
     comingSoon: "Coming soon",
     skipToContent: "Skip to main content",
+    localLabel: "100% Local",
   },
   landing: landingEn,
   pages: pagesEn,

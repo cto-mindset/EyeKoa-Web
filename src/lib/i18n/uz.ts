@@ -2,22 +2,23 @@
 import type { Dictionary } from "@/lib/i18n/types";
 import { landingUz } from "@/lib/i18n/landing.uz";
 import { pagesUz } from "@/lib/i18n/pages.uz";
+import { pagesTokens as t } from "@/lib/i18n/pagesConfigValues";
 import { waitlistUz } from "@/lib/i18n/waitlist";
 
 export const uz: Dictionary = {
   meta: {
-    siteName: "EyeKoa",
-    defaultTitle: "EyeKoa — Ko'zingizga dam bering. Faqat kompyuterga emas.",
+    siteName: t.brandName,
+    defaultTitle: `${t.brandName} — Ko'zingizga dam bering. Faqat kompyuterga emas.`,
     defaultDescription:
       "Rust'da qurilgan sokin 20-20-20 ko'z himoyachisi: dasturlash muhiti uchun Dynamic Island va tanaffusda doomscrolling'ni to'xtatadigan lokal Wi-Fi Phone Sync.",
   },
   nav: {
-    homeLabel: "EyeKoa bosh sahifa",
+    homeLabel: `${t.brandName} bosh sahifa`,
     ecosystem: "Ekotizim",
     download: "Yuklab olish",
     pricing: "Narxlar",
     account: "Hisob",
-    downloadCta: "Yuklab olish v0.1.0",
+    downloadCta: `Yuklab olish ${t.winVersion}`,
     themeToLight: "Yorug' Soft Light mavzusiga o'tish",
     themeToDark: "Qorong'i Eucalyptus Dark mavzusiga o'tish",
     openMenu: "Menyuni ochish",
@@ -35,31 +36,31 @@ export const uz: Dictionary = {
     account: "Shaxsiy kabinet",
     privacy: "Maxfiylik nizomi",
     terms: "Shartlar va qaytarish",
-    refundSummary: "Companion Pro litsenziyalari uchun 14 kunlik qaytarish kafolati.",
-    operatorLine: "O'zbekistonda EyeKoa tomonidan boshqariladi.",
-    rights: "Copyright © 2026 EyeKoa. Barcha huquqlar himoyalangan.",
+    refundSummary: `Companion Pro litsenziyalari uchun ${t.refundDays} kunlik qaytarish kafolati.`,
+    operatorLine: `${t.operatorName} (${t.operatorCountry}) tomonidan boshqariladi.`,
+    rights: `Copyright © 2026 ${t.brandName}. Barcha huquqlar himoyalangan.`,
     scienceNote: "AAO 20-20-20 tavsiyalari va ilmiy pirpirash tadqiqotlariga asoslangan.",
   },
   notFound: {
     eyebrow: "404 · Sahifa topilmadi",
     title: "Bu yo'l qo'riqxonadan tashqariga chiqib ketdi",
     description:
-      "Siz izlagan sahifa mavjud emas yoki ko'chirilgan. EyeKoa bosh sahifasiga qayting yoki yuklab olish bo'limiga o'ting.",
+      `Siz izlagan sahifa mavjud emas yoki ko'chirilgan. ${t.brandName} bosh sahifasiga qayting yoki yuklab olish bo'limiga o'ting.`,
     primaryCta: "Bosh sahifaga qaytish",
     secondaryCta: "Yuklab olish markazi",
   },
   heroShell: {
-    badge: "EyeKoa v0.1.0 · Windows uchun tayyor",
+    badge: `${t.brandName} ${t.winVersion} · Windows uchun tayyor`,
     title: "Ko'zingizga dam bering. Faqat kompyuterga emas.",
     subtitle:
       "Rust'da qurilgan sokin 20-20-20 ko'z himoyachisi. Yumshoq tanaffuslar, dasturlash muhiti uchun Dynamic Island va yaqinlashayotgan lokal Wi-Fi Phone Sync.",
     primaryCta: "Windows uchun yuklab olish",
     secondaryCta: "Ekotizimni ko'rish",
-    meta: "5.2 MB o'rnatgich · ~15 MB RAM · 100% lokal · Akkauntsiz",
+    meta: `${t.winSize} o'rnatgich · ${t.winRam} RAM · 100% lokal · Akkauntsiz`,
   },
   roadmap: {
     windows: {
-      title: "Windows v0.1.0 tayyor",
+      title: `Windows ${t.winVersion} tayyor`,
       summary: "Dynamic Island, Aqlli pauza va 6 ta ko'zga qulay shriftga ega Rust/Tauri desktop ilovasi.",
     },
     macos: {
@@ -79,6 +80,7 @@ export const uz: Dictionary = {
     live: "Ishlamoqda",
     comingSoon: "Tez kunda",
     skipToContent: "Asosiy kontentga o'tish",
+    localLabel: "100% lokal",
   },
   landing: landingUz,
   pages: pagesUz,

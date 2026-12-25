@@ -74,7 +74,7 @@ export interface SiteConfig {
   roadmap: RoadmapPhase[];
 }
 
-const DEFAULT_SITE_URL = "https://eyekoa.com";
+export const DEFAULT_SITE_URL = "https://eyekoa.com";
 const DEFAULT_ACCOUNT_URL = "https://account.eyekoa.com";
 const DEFAULT_RELEASES_BASE = "https://releases.eyekoa.com";
 const DEFAULT_WINDOWS_URL = `${DEFAULT_RELEASES_BASE}/EyeKoa_0.1.0_x64-setup.exe`;
@@ -86,20 +86,25 @@ function readString(env: EnvMap, key: string): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function readUrl(env: EnvMap, key: string, fallback: string): string {
-  const raw = readString(env, key);
-  if (!raw) return fallback;
+export function readOptionalUrl(raw: string | undefined, name: string): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (trimmed.length === 0) return null;
   try {
-    const parsed = new URL(raw);
+    const parsed = new URL(trimmed);
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-      console.warn(`Invalid URL protocol for ${key}; falling back to default.`);
-      return fallback;
+      console.warn(`Invalid URL protocol for ${name}; ignoring value.`);
+      return null;
     }
-    return raw.replace(/\/+$/, "");
+    return trimmed.replace(/\/+$/, "");
   } catch {
-    console.warn(`Malformed URL for ${key}; falling back to default.`);
-    return fallback;
+    console.warn(`Malformed URL for ${name}; ignoring value.`);
+    return null;
   }
+}
+
+function readUrl(env: EnvMap, key: string, fallback: string): string {
+  return readOptionalUrl(env[key], key) ?? fallback;
 }
 
 function readBoolean(env: EnvMap, key: string, fallback: boolean): boolean {
@@ -134,9 +139,9 @@ export function buildSiteConfig(env: EnvMap = {}): SiteConfig {
       site: readUrl(env, "NEXT_PUBLIC_SITE_URL", DEFAULT_SITE_URL),
       account: readUrl(env, "NEXT_PUBLIC_ACCOUNT_URL", DEFAULT_ACCOUNT_URL),
       releases: DEFAULT_RELEASES_BASE,
-      github: readString(env, "NEXT_PUBLIC_GITHUB_URL"),
-      twitter: readString(env, "NEXT_PUBLIC_TWITTER_URL"),
-      telegram: readString(env, "NEXT_PUBLIC_TELEGRAM_URL"),
+      github: readOptionalUrl(env.NEXT_PUBLIC_GITHUB_URL, "NEXT_PUBLIC_GITHUB_URL"),
+      twitter: readOptionalUrl(env.NEXT_PUBLIC_TWITTER_URL, "NEXT_PUBLIC_TWITTER_URL"),
+      telegram: readOptionalUrl(env.NEXT_PUBLIC_TELEGRAM_URL, "NEXT_PUBLIC_TELEGRAM_URL"),
       aao202020: "https://www.aao.org/eye-health/tips-prevention/computer-usage",
       blinkRateStudy: "https://pubmed.ncbi.nlm.nih.gov/1766652/",
       incompleteBlinksStudy: "https://pubmed.ncbi.nlm.nih.gov/23538437/",
@@ -152,7 +157,7 @@ export function buildSiteConfig(env: EnvMap = {}): SiteConfig {
         status: "live",
         sizeLabel: "5.2 MB",
         ramLabel: "~15 MB",
-        url: readString(env, "NEXT_PUBLIC_RELEASE_WINDOWS_URL") ?? DEFAULT_WINDOWS_URL,
+        url: readUrl(env, "NEXT_PUBLIC_RELEASE_WINDOWS_URL", DEFAULT_WINDOWS_URL),
         sha256: readString(env, "NEXT_PUBLIC_RELEASE_WINDOWS_SHA256"),
         codeSigned: readBoolean(env, "NEXT_PUBLIC_WINDOWS_CODE_SIGNED", false),
         releasedAt: "2026-12-25",

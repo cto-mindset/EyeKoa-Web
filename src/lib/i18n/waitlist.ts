@@ -68,8 +68,8 @@ export const waitlistEn: WaitlistCopy = {
     badge: "Early Bird Preview",
     title: "Reserve Companion Pro Early Bird",
     description:
-      "Companion Pro is planned as a $15 one-time license launching alongside Phone Sync v2. No card is charged today.",
-    priceLabel: "$15 one-time · 14-day refund policy",
+      `Companion Pro is planned as a ${t.proPrice} one-time license launching alongside Phone Sync v2. No card is charged today.`,
+    priceLabel: `${t.proPrice} one-time · ${t.refundDays}-day refund policy`,
     paymentNote:
       "When live billing activates, Paddle Billing Express Checkout will support Google Pay, Apple Pay, and major cards.",
     closeLabel: "Close Early Bird modal",
@@ -110,8 +110,8 @@ export const waitlistUz: WaitlistCopy = {
     badge: "Early Bird oldindan ko'rish",
     title: "Companion Pro Early Bird ni band qilish",
     description:
-      "Companion Pro Phone Sync v2 bilan birga $15 bir martalik litsenziya sifatida rejalashtirilgan. Bugun pul yechilmaydi.",
-    priceLabel: "$15 bir martalik · 14 kunlik qaytarish siyosati",
+      `Companion Pro Phone Sync v2 bilan birga ${t.proPrice} bir martalik litsenziya sifatida rejalashtirilgan. Bugun pul yechilmaydi.`,
+    priceLabel: `${t.proPrice} bir martalik · ${t.refundDays} kunlik qaytarish siyosati`,
     paymentNote:
       "Jonli to'lov yoqilganda Paddle Billing Express Checkout Google Pay, Apple Pay va bank kartalarini qo'llab-quvvatlaydi.",
     closeLabel: "Early Bird oynasini yopish",
@@ -152,8 +152,8 @@ export const waitlistRu: WaitlistCopy = {
     badge: "Early Bird Preview",
     title: "Забронировать Companion Pro Early Bird",
     description:
-      "Companion Pro планируется как разовая лицензия за $15 к выходу Phone Sync v2. Сегодня списаний нет.",
-    priceLabel: "$15 разово · возврат 14 дней",
+      `Companion Pro планируется как разовая лицензия за ${t.proPrice} к выходу Phone Sync v2. Сегодня списаний нет.`,
+    priceLabel: `${t.proPrice} разово · возврат ${t.refundDays} дней`,
     paymentNote:
       "После запуска оплаты Paddle Billing Express Checkout поддержит Google Pay, Apple Pay и банковские карты.",
     closeLabel: "Закрыть окно Early Bird",
