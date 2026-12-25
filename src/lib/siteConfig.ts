@@ -89,7 +89,17 @@ function readString(env: EnvMap, key: string): string | null {
 function readUrl(env: EnvMap, key: string, fallback: string): string {
   const raw = readString(env, key);
   if (!raw) return fallback;
-  return raw.replace(/\/+$/, "");
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      console.warn(`Invalid URL protocol for ${key}; falling back to default.`);
+      return fallback;
+    }
+    return raw.replace(/\/+$/, "");
+  } catch {
+    console.warn(`Malformed URL for ${key}; falling back to default.`);
+    return fallback;
+  }
 }
 
 function readBoolean(env: EnvMap, key: string, fallback: boolean): boolean {

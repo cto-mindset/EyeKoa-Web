@@ -1,7 +1,9 @@
 // Tests for locale negotiation, validation, and proxy redirect loop protection.
 import { describe, expect, it } from "vitest";
+import { NextRequest } from "next/server";
 import { isLocale } from "@/lib/i18n/config";
 import { negotiateLocale, resolveProxyRedirect } from "@/lib/i18n/negotiateLocale";
+import { proxy } from "@/proxy";
 
 describe("isLocale", () => {
   it("accepts supported locales only", () => {
@@ -71,5 +73,27 @@ describe("resolveProxyRedirect", () => {
     expect(resolveProxyRedirect("/sitemap.xml", "en-US")).toBeNull();
     expect(resolveProxyRedirect("/robots.txt", "en-US")).toBeNull();
     expect(resolveProxyRedirect("/_next/static/chunk.js", "en-US")).toBeNull();
+  });
+});
+
+describe("proxy handler", () => {
+  it("returns 307 redirect preserving query string for unlocalized paths", () => {
+    const request = new NextRequest("https://eyekoa.com/pricing?ref=grant&plan=pro", {
+      headers: { "accept-language": "ru-RU,ru;q=0.9" },
+    });
+    const response = proxy(request);
+
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe("https://eyekoa.com/ru/pricing?ref=grant&plan=pro");
+  });
+
+  it("passes localized routes through without redirecting", () => {
+    const request = new NextRequest("https://eyekoa.com/en/pricing", {
+      headers: { "accept-language": "uz-UZ,uz;q=0.9" },
+    });
+    const response = proxy(request);
+
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.headers.get("x-middleware-next")).toBe("1");
   });
 });

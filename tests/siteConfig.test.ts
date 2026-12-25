@@ -3,15 +3,18 @@ import { describe, expect, it } from "vitest";
 import { buildSiteConfig, siteConfig } from "@/lib/siteConfig";
 
 describe("siteConfig", () => {
-  it("exposes verified EyeKoa defaults", () => {
+  it("exposes verified EyeKoa defaults independently of ambient env", () => {
+    const defaults = buildSiteConfig({});
+
+    expect(defaults.contactEmail).toBe("hello@eyekoa.com");
+    expect(defaults.legal.jurisdiction.length).toBeGreaterThan(0);
+    expect(defaults.urls.account).toBe("https://account.eyekoa.com");
+    expect(defaults.features.accountPortalLinkEnabled).toBe(false);
+    expect(defaults.features.liveCheckoutEnabled).toBe(false);
+    expect(defaults.pricing.pro.priceUsd).toBe(15);
+    expect(defaults.pricing.pro.billingCycle).toBe("one_time");
+    expect(defaults.roadmap).toHaveLength(4);
     expect(siteConfig.contactEmail).toBe("hello@eyekoa.com");
-    expect(siteConfig.legal.jurisdiction.length).toBeGreaterThan(0);
-    expect(siteConfig.urls.account).toBe("https://account.eyekoa.com");
-    expect(siteConfig.features.accountPortalLinkEnabled).toBe(false);
-    expect(siteConfig.features.liveCheckoutEnabled).toBe(false);
-    expect(siteConfig.pricing.pro.priceUsd).toBe(15);
-    expect(siteConfig.pricing.pro.billingCycle).toBe("one_time");
-    expect(siteConfig.roadmap).toHaveLength(4);
   });
 
   it("overrides portal, release, and checkout flags from provided env", () => {
@@ -43,5 +46,15 @@ describe("siteConfig", () => {
     expect(fallback.urls.account).toBe("https://account.eyekoa.com");
     expect(fallback.releases.windows.sha256).toBeNull();
     expect(fallback.features.accountPortalLinkEnabled).toBe(false);
+  });
+
+  it("falls back safely on malformed or non-http(s) URL overrides", () => {
+    const safe = buildSiteConfig({
+      NEXT_PUBLIC_SITE_URL: "not-a-valid-url",
+      NEXT_PUBLIC_ACCOUNT_URL: "javascript:alert(1)",
+    });
+
+    expect(safe.urls.site).toBe("https://eyekoa.com");
+    expect(safe.urls.account).toBe("https://account.eyekoa.com");
   });
 });

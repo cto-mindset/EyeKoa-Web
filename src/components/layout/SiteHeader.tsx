@@ -1,7 +1,7 @@
 // Sticky frosted navigation header with locale switcher, theme toggle, and mobile drawer.
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -55,35 +55,48 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
   const showAccount = siteConfig.features.accountPortalLinkEnabled;
   const isLight = theme === "light";
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  const focusRing =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]";
+
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--ek-divider)] bg-[var(--ek-nav-bg)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href={`/${locale}`}
           aria-label={dict.nav.homeLabel}
-          className="flex shrink-0 items-center gap-2.5 text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)] rounded-lg"
+          className={cn("flex shrink-0 items-center gap-2.5 rounded-lg text-[var(--ek-text)]", focusRing)}
         >
           <Image
             src="/images/app-icon.png"
             alt=""
             width={30}
             height={30}
-            priority
+            loading="eager"
             className="h-[30px] w-[30px] rounded-lg border border-[var(--ek-card-border)]"
           />
           <span className="text-base font-semibold tracking-tight">{siteConfig.brand.name}</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-150",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
+                  focusRing,
                   active
                     ? "bg-[var(--ek-forest)] text-[var(--ek-sprout)]"
                     : "text-[var(--ek-text-secondary)] hover:bg-[var(--ek-card)] hover:text-[var(--ek-text)]",
@@ -98,7 +111,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               href={siteConfig.urls.account}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-[var(--ek-text-secondary)] transition-colors hover:bg-[var(--ek-card)] hover:text-[var(--ek-text)]"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-[var(--ek-text-secondary)] transition-colors hover:bg-[var(--ek-card)] hover:text-[var(--ek-text)]",
+                focusRing,
+              )}
             >
               <span>{dict.nav.account}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -106,7 +122,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           ) : null}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <div
             role="group"
             aria-label={dict.nav.languageLabel}
@@ -118,9 +134,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 href={swapLocaleInPath(pathname, loc)}
                 onClick={() => persistLocaleCookie(loc)}
                 hrefLang={loc}
+                aria-current={loc === locale ? "true" : undefined}
                 className={cn(
                   "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
+                  focusRing,
                   loc === locale
                     ? "bg-[var(--ek-mint)] text-[var(--ek-btn-text)]"
                     : "text-[var(--ek-text-secondary)] hover:text-[var(--ek-text)]",
@@ -135,7 +152,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             type="button"
             onClick={() => setTheme(isLight ? "dark" : "light")}
             aria-label={isLight ? dict.nav.themeToDark : dict.nav.themeToLight}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border)] bg-[var(--ek-card)] text-[var(--ek-text-secondary)] transition-colors hover:border-[var(--ek-mint)] hover:text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
+            className={cn(
+              "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border)] bg-[var(--ek-card)] text-[var(--ek-text-secondary)] transition-colors hover:border-[var(--ek-mint)] hover:text-[var(--ek-text)]",
+              focusRing,
+            )}
           >
             {isLight ? (
               <Moon className="h-4 w-4" aria-hidden="true" />
@@ -149,12 +169,15 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={() => setTheme(isLight ? "dark" : "light")}
             aria-label={isLight ? dict.nav.themeToDark : dict.nav.themeToLight}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border)] bg-[var(--ek-card)] text-[var(--ek-text-secondary)]"
+            className={cn(
+              "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border)] bg-[var(--ek-card)] text-[var(--ek-text-secondary)]",
+              focusRing,
+            )}
           >
             {isLight ? (
               <Moon className="h-4 w-4" aria-hidden="true" />
@@ -168,7 +191,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             aria-expanded={menuOpen}
             aria-label={menuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border)] bg-[var(--ek-card)] text-[var(--ek-text)]"
+            className={cn(
+              "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border)] bg-[var(--ek-card)] text-[var(--ek-text)]",
+              focusRing,
+            )}
           >
             {menuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -186,26 +212,37 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-[var(--ek-divider)] bg-[var(--ek-window)] px-4 pb-5 pt-3 md:hidden"
+            className="border-t border-[var(--ek-divider)] bg-[var(--ek-window)] px-4 pb-5 pt-3 lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--ek-text)] hover:bg-[var(--ek-card)]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navLinks.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={cn(
+                      "rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--ek-text)] hover:bg-[var(--ek-card)]",
+                      active && "bg-[var(--ek-forest)] text-[var(--ek-sprout)]",
+                      focusRing,
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
               {showAccount ? (
                 <a
                   href={siteConfig.urls.account}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--ek-text)] hover:bg-[var(--ek-card)]"
+                  className={cn(
+                    "inline-flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-[var(--ek-text)] hover:bg-[var(--ek-card)]",
+                    focusRing,
+                  )}
                 >
                   <span>{dict.nav.account}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -213,7 +250,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               ) : null}
             </nav>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--ek-divider)] pt-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ek-divider)] pt-4">
               <div
                 role="group"
                 aria-label={dict.nav.languageLabel}
@@ -228,8 +265,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                       setMenuOpen(false);
                     }}
                     hrefLang={loc}
+                    aria-current={loc === locale ? "true" : undefined}
                     className={cn(
                       "rounded-full px-3 py-1 text-xs font-semibold",
+                      focusRing,
                       loc === locale
                         ? "bg-[var(--ek-mint)] text-[var(--ek-btn-text)]"
                         : "text-[var(--ek-text-secondary)]",

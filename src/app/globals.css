@@ -7,7 +7,7 @@
 @import "tailwindcss";
 
 :root {
-  --ek-font-sans: "Figtree Variable", "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
+  --ek-font-sans: "Figtree Variable", "IBM Plex Sans Variable", "Atkinson Hyperlegible Next Variable", "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", system-ui, sans-serif;
 
   /* Eucalyptus Dark (primary default) */
   --ek-void: #0a1410;
