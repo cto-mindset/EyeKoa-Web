@@ -53,6 +53,10 @@ export interface SiteConfig {
     accountPortalLinkEnabled: boolean;
     liveCheckoutEnabled: boolean;
   };
+  seo: {
+    googleVerification: string | null;
+    yandexVerification: string | null;
+  };
   releases: {
     windows: ReleaseInfo;
     macos: ReleaseInfo;
@@ -150,6 +154,10 @@ export function buildSiteConfig(env: EnvMap = {}): SiteConfig {
       accountPortalLinkEnabled: readBoolean(env, "NEXT_PUBLIC_ACCOUNT_PORTAL_ENABLED", false),
       liveCheckoutEnabled: Boolean(paddleClientToken && paddleProPriceId),
     },
+    seo: {
+      googleVerification: readString(env, "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"),
+      yandexVerification: readString(env, "NEXT_PUBLIC_YANDEX_VERIFICATION"),
+    },
     releases: {
       windows: {
         version: "0.1.0",
@@ -229,4 +237,6 @@ export const siteConfig: SiteConfig = buildSiteConfig({
   NEXT_PUBLIC_GITHUB_URL: process.env.NEXT_PUBLIC_GITHUB_URL,
   NEXT_PUBLIC_TWITTER_URL: process.env.NEXT_PUBLIC_TWITTER_URL,
   NEXT_PUBLIC_TELEGRAM_URL: process.env.NEXT_PUBLIC_TELEGRAM_URL,
+  NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  NEXT_PUBLIC_YANDEX_VERIFICATION: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
 });

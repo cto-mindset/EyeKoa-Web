@@ -13,6 +13,45 @@ const LOCALE_OG_MAP: Record<Locale, string> = {
   ru: "ru_RU",
 };
 
+const SEO_KEYWORDS: Record<Locale, string[]> = {
+  en: [
+    "EyeKoa",
+    "20-20-20 rule",
+    "eye rest timer",
+    "Windows eye care app",
+    "Dynamic Island break reminder",
+    "digital eye strain",
+    "blink reminder",
+    "Phone Sync local Wi-Fi",
+    "Rust Tauri desktop app",
+    "doomscrolling blocker",
+  ],
+  uz: [
+    "EyeKoa",
+    "20-20-20 qoidasi",
+    "ko'z dam olish taymeri",
+    "Windows ko'z himoyasi",
+    "raqamli ko'z charchog'i",
+    "ko'z pirpiratish eslatmasi",
+    "Dynamic Island tanaffus",
+    "Phone Sync lokal Wi-Fi",
+    "Rust Tauri ilova",
+    "doomscrolling bloklash",
+  ],
+  ru: [
+    "EyeKoa",
+    "правило 20-20-20",
+    "таймер отдыха для глаз",
+    "программа для глаз Windows",
+    "усталость глаз за компьютером",
+    "напоминание моргать",
+    "Dynamic Island перерывы",
+    "Phone Sync локальный Wi-Fi",
+    "приложение на Rust Tauri",
+    "защита от думскроллинга",
+  ],
+};
+
 export function normalizeSiteUrl(url: string = siteConfig.urls.site): string {
   return url.trim().replace(/\/+$/, "");
 }
@@ -52,11 +91,45 @@ export function buildPageMetadata(
   const canonicalUrl = buildLocalizedUrl(locale, routePath, siteUrl);
   const ogImageUrl = buildLocalizedUrl(locale, "/opengraph-image", siteUrl);
   const ogImageAlt = getDictionary(locale).meta.defaultTitle;
+  const alternateLocale = LOCALES.filter((loc) => loc !== locale).map((loc) => LOCALE_OG_MAP[loc]);
+  const { googleVerification, yandexVerification } = siteConfig.seo;
+  const verification: Metadata["verification"] =
+    googleVerification || yandexVerification
+      ? {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(yandexVerification
+            ? { other: { "yandex-verification": yandexVerification } }
+            : {}),
+        }
+      : undefined;
 
   return {
     metadataBase: new URL(siteUrl),
+    applicationName: siteConfig.brand.name,
     title,
     description,
+    keywords: SEO_KEYWORDS[locale],
+    authors: [{ name: siteConfig.operator.name, url: siteUrl }],
+    creator: siteConfig.operator.name,
+    publisher: siteConfig.operator.name,
+    category: "Health & Wellness",
+    formatDetection: {
+      telephone: false,
+      address: false,
+      email: false,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    ...(verification ? { verification } : {}),
     alternates: {
       canonical: canonicalUrl,
       languages: buildLanguageAlternates(routePath, siteUrl),
@@ -67,6 +140,7 @@ export function buildPageMetadata(
       url: canonicalUrl,
       siteName: siteConfig.brand.name,
       locale: LOCALE_OG_MAP[locale],
+      alternateLocale,
       type: "website",
       images: [
         {

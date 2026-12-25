@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/siteConfig";
 import { LegalDocumentView } from "@/components/sections/LegalDocumentView";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
   return LOCALES.map((locale) => ({ locale }));
@@ -32,7 +34,18 @@ export default async function TermsPage({
     notFound();
   }
 
-  const copy = getDictionary(locale).pages.terms;
+  const dict = getDictionary(locale);
+  const copy = dict.pages.terms;
 
-  return <LegalDocumentView copy={copy} jurisdictionValue={siteConfig.legal.jurisdiction} />;
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dict.nav.homeLabel, routePath: "/" },
+          { name: dict.footer.terms, routePath: "/terms" },
+        ])}
+      />
+      <LegalDocumentView copy={copy} jurisdictionValue={siteConfig.legal.jurisdiction} />
+    </>
+  );
 }

@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildFaqJsonLd, buildProductOfferJsonLd } from "@/lib/seo/structuredData";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildProductOfferJsonLd,
+} from "@/lib/seo/structuredData";
 import { PricingCardsClient } from "@/components/interactive/PricingCardsClient";
 import { Accordion } from "@/components/ui/Accordion";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -34,10 +38,17 @@ export default async function PricingPage({
     notFound();
   }
 
-  const copy = getDictionary(locale).pages.pricing;
+  const dict = getDictionary(locale);
+  const copy = dict.pages.pricing;
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dict.nav.homeLabel, routePath: "/" },
+          { name: dict.nav.pricing, routePath: "/pricing" },
+        ])}
+      />
       <JsonLd data={buildProductOfferJsonLd(locale)} />
       <JsonLd data={buildFaqJsonLd(copy.faq)} />
       <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] py-20 lg:py-28">

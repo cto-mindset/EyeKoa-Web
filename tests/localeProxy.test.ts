@@ -72,6 +72,8 @@ describe("resolveProxyRedirect", () => {
     expect(resolveProxyRedirect("/images/koala/PEEK.webp", "en-US")).toBeNull();
     expect(resolveProxyRedirect("/sitemap.xml", "en-US")).toBeNull();
     expect(resolveProxyRedirect("/robots.txt", "en-US")).toBeNull();
+    expect(resolveProxyRedirect("/manifest.webmanifest", "en-US")).toBeNull();
+    expect(resolveProxyRedirect("/llms.txt", "en-US")).toBeNull();
     expect(resolveProxyRedirect("/_next/static/chunk.js", "en-US")).toBeNull();
   });
 });

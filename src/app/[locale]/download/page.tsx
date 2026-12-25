@@ -5,7 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildSoftwareAppJsonLd } from "@/lib/seo/structuredData";
+import { buildBreadcrumbJsonLd, buildSoftwareAppJsonLd } from "@/lib/seo/structuredData";
 import { DownloadHubClient } from "@/components/interactive/DownloadHubClient";
 import { Badge } from "@/components/ui/Badge";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -36,10 +36,17 @@ export default async function DownloadPage({
     notFound();
   }
 
-  const copy = getDictionary(locale).pages.download;
+  const dict = getDictionary(locale);
+  const copy = dict.pages.download;
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dict.nav.homeLabel, routePath: "/" },
+          { name: dict.nav.download, routePath: "/download" },
+        ])}
+      />
       <JsonLd data={buildSoftwareAppJsonLd(locale)} />
       <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] py-20 lg:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">

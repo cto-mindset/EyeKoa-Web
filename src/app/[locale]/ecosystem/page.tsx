@@ -7,10 +7,12 @@ import { ArrowRight, ArrowUpRight, BookOpenCheck, Check, Minus } from "lucide-re
 import { DEFAULT_LOCALE, LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structuredData";
 import { siteConfig } from "@/lib/siteConfig";
 import { SyncArchitectureDiagram } from "@/components/sections/SyncArchitectureDiagram";
 import { buttonClasses } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
   return LOCALES.map((locale) => ({ locale }));
@@ -37,7 +39,8 @@ export default async function EcosystemPage({
     notFound();
   }
 
-  const copy = getDictionary(locale).pages.ecosystem;
+  const dict = getDictionary(locale);
+  const copy = dict.pages.ecosystem;
   const scienceSources = [
     { label: copy.sources.aao, href: siteConfig.urls.aao202020 },
     { label: copy.sources.blinkRate, href: siteConfig.urls.blinkRateStudy },
@@ -46,6 +49,12 @@ export default async function EcosystemPage({
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: dict.nav.homeLabel, routePath: "/" },
+          { name: dict.nav.ecosystem, routePath: "/ecosystem" },
+        ])}
+      />
       <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] pb-20 pt-20 lg:pb-24 lg:pt-28">
         <div className="mx-auto max-w-[1440px] space-y-12 px-5 sm:px-8 lg:px-14">
           <div className="max-w-3xl space-y-5">

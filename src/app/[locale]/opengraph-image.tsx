@@ -8,11 +8,11 @@ export const alt = "EyeKoa — Calm 20-20-20 eye-rest companion across desktop a
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG_VOID = "#0a1410";
-const TEXT_PRIMARY = "#def2e7";
-const TEXT_SECONDARY = "#a2c5b3";
-const MINT = "#74b293";
-const SPROUT = "#a7d5bc";
+const BG_VOID = "#060f0c";
+const TEXT_PRIMARY = "#eef4f0";
+const TEXT_SECONDARY = "#a8c4b6";
+const MINT = "#98e0bc";
+const SPROUT = "#c3f0d9";
 const AMBER = "#d9b574";
 const PUPIL_ABYSS = "#050c09";
 
