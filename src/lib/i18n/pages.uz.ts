@@ -23,6 +23,7 @@ export const pagesUz: PagesDictionary = {
       linkBadge: "Bulutsiz",
       mobileTitle: "Mobil Hamroh",
       mobileSub: "Shield Lock Android va iOS'da tanaffusni sokin saqlaydi",
+      mobileBadge: "Ilova qalqoni",
       mobileApps: "Instagram · Telegram · TikTok · YouTube",
     },
     comparisonHeading: "Oddiy desktop taymerlari va EyeKoa ekotizimi",

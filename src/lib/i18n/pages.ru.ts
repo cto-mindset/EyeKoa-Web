@@ -23,6 +23,7 @@ export const pagesRu: PagesDictionary = {
       linkBadge: "Без облака",
       mobileTitle: "Мобильный компаньон",
       mobileSub: "Shield Lock спокойно держит паузу на Android и iOS",
+      mobileBadge: "Щит приложений",
       mobileApps: "Instagram · Telegram · TikTok · YouTube",
     },
     comparisonHeading: "Обычные таймеры vs. экосистема EyeKoa",

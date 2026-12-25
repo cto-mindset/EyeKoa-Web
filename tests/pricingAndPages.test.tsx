@@ -42,21 +42,19 @@ describe("PricingCardsClient", () => {
     expect(html.toLowerCase()).not.toContain("lemon squeezy");
   });
 
-  it("reveals honest pre-launch Early Bird notice when clicking reserve CTA without fake payment form", () => {
+  it("reveals honest pre-launch Early Bird notice linked via aria-controls without fake payment form", () => {
     const dict = getDictionary("en");
-    render(
-      <PricingCardsClient
-        locale="en"
-        copy={dict.pages.pricing}
-        liveCheckoutEnabled={false}
-      />,
-    );
+    render(<PricingCardsClient locale="en" copy={dict.pages.pricing} />);
 
+    const reserveBtn = screen.getByRole("button", { name: dict.pages.pricing.pro.cta });
+    expect(reserveBtn.className).toContain("whitespace-normal");
+    expect(reserveBtn).toHaveAttribute("aria-controls");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: dict.pages.pricing.pro.cta }));
+    fireEvent.click(reserveBtn);
 
     const notice = screen.getByRole("status");
     expect(notice).toBeInTheDocument();
+    expect(reserveBtn.getAttribute("aria-controls")).toBe(notice.id);
     expect(notice).toHaveTextContent(siteConfig.contactEmail);
     expect(screen.queryByLabelText(/card number/i)).not.toBeInTheDocument();
   });
@@ -123,11 +121,12 @@ describe("Startup hub localized pages", () => {
     expect(termsHtml).toContain(siteConfig.contactEmail);
   });
 
-  it("renders Uzbek and Russian routes cleanly", async () => {
+  it("renders Uzbek and Russian routes cleanly including localized mobile diagram badge", async () => {
     for (const locale of ["uz", "ru"] as const) {
-      expect(renderToString(await EcosystemPage({ params: Promise.resolve({ locale }) }))).toContain(
-        "phone-sync.webp",
-      );
+      const expectedBadge = getDictionary(locale).pages.ecosystem.diagramNodes.mobileBadge;
+      const ecoHtml = renderToString(await EcosystemPage({ params: Promise.resolve({ locale }) }));
+      expect(ecoHtml).toContain("phone-sync.webp");
+      expect(ecoHtml).toContain(expectedBadge);
       expect(renderToString(await DownloadPage({ params: Promise.resolve({ locale }) }))).toContain(
         siteConfig.releases.windows.sizeLabel,
       );

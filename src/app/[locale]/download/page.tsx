@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { siteConfig } from "@/lib/siteConfig";
 import { DownloadHubClient } from "@/components/interactive/DownloadHubClient";
 import { Badge } from "@/components/ui/Badge";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -37,12 +36,7 @@ export default async function DownloadPage({
           </p>
         </header>
 
-        <DownloadHubClient
-          locale={locale}
-          copy={copy}
-          releases={siteConfig.releases}
-          contactEmail={siteConfig.contactEmail}
-        />
+        <DownloadHubClient locale={locale} copy={copy} />
 
         <section aria-labelledby="changelog-heading" className="space-y-6">
           <div className="space-y-2">

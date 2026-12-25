@@ -1,23 +1,15 @@
-// OS-aware Download Hub client panel with SSR-safe OS detection, SHA-256 copy, and SmartScreen note.
+// OS-aware Download Hub client panel with SSR-safe OS detection and waitlist slot.
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import {
-  AlertTriangle,
-  Check,
-  Copy,
-  Download,
-  Laptop,
-  Mail,
-  Monitor,
-  Smartphone,
-} from "lucide-react";
+import { Download, Laptop, Mail, Monitor, Smartphone } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { detectClientOs, type DetectedOs, type PlatformKey } from "@/lib/detectClientOs";
-import { siteConfig, type ReleaseInfo, type SiteConfig } from "@/lib/siteConfig";
+import { siteConfig } from "@/lib/siteConfig";
 import type { Locale } from "@/lib/i18n/config";
 import type { DownloadPageCopy } from "@/lib/i18n/pages.types";
+import { WindowsChecksumNotice } from "@/components/interactive/WindowsChecksumNotice";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -25,8 +17,6 @@ import { GlassCard } from "@/components/ui/GlassCard";
 export interface DownloadHubClientProps {
   locale: Locale;
   copy: DownloadPageCopy;
-  releases?: SiteConfig["releases"];
-  contactEmail?: string;
 }
 
 const PLATFORM_ORDER: PlatformKey[] = ["windows", "macos", "android", "ios"];
@@ -38,15 +28,8 @@ const PLATFORM_ICONS: Record<PlatformKey, typeof Monitor> = {
   ios: Smartphone,
 };
 
-export function DownloadHubClient({
-  locale,
-  copy,
-  releases = siteConfig.releases,
-  contactEmail = siteConfig.contactEmail,
-}: DownloadHubClientProps) {
+export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
   const [detectedOs, setDetectedOs] = useState<DetectedOs | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const os = detectClientOs(
@@ -59,35 +42,11 @@ export function DownloadHubClient({
     });
     return () => {
       window.cancelAnimationFrame(frameId);
-      if (resetTimerRef.current) {
-        clearTimeout(resetTimerRef.current);
-      }
     };
   }, []);
 
-  const windowsRelease: ReleaseInfo = releases.windows;
-  const hasSha256 = Boolean(windowsRelease.sha256 && windowsRelease.sha256.trim().length > 0);
-  const showSmartScreen = windowsRelease.status === "live" && windowsRelease.codeSigned === false;
-
-  async function handleCopySha(): Promise<void> {
-    if (!windowsRelease.sha256) return;
-    if (resetTimerRef.current) {
-      clearTimeout(resetTimerRef.current);
-    }
-
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Clipboard API unavailable");
-      }
-      await navigator.clipboard.writeText(windowsRelease.sha256);
-      setCopyState("copied");
-      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 2500);
-    } catch (error) {
-      console.warn("Unable to copy SHA-256 checksum:", error);
-      setCopyState("error");
-      resetTimerRef.current = setTimeout(() => setCopyState("idle"), 3500);
-    }
-  }
+  const releases = siteConfig.releases;
+  const contactEmail = siteConfig.contactEmail;
 
   return (
     <div className="space-y-10" data-locale={locale}>
@@ -137,7 +96,12 @@ export function DownloadHubClient({
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-4 rounded-xl border border-[var(--ek-divider)] bg-[var(--ek-window)] p-4 text-sm sm:grid-cols-3">
+                <dl
+                  className={cn(
+                    "grid grid-cols-2 gap-4 rounded-xl border border-[var(--ek-divider)] bg-[var(--ek-window)] p-4 text-sm",
+                    release.ramLabel ? "sm:grid-cols-3" : "sm:grid-cols-2",
+                  )}
+                >
                   <div>
                     <dt className="text-xs text-[var(--ek-text-muted)]">{copy.versionLabel}</dt>
                     <dd className="tabular-nums mt-0.5 font-semibold text-[var(--ek-text)]">
@@ -164,12 +128,24 @@ export function DownloadHubClient({
                   <div className="mt-auto space-y-4">
                     <div className="flex flex-wrap items-center gap-3">
                       {release.url ? (
-                        <a href={release.url} className={buttonClasses("primary", "lg")}>
-                          <Download className="h-4 w-4" aria-hidden="true" />
+                        <a
+                          href={release.url}
+                          className={buttonClasses(
+                            "primary",
+                            "lg",
+                            "max-w-full whitespace-normal text-center",
+                          )}
+                        >
+                          <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                           <span>{copy.downloadWindowsBtn}</span>
                         </a>
                       ) : (
-                        <Button variant="secondary" size="lg" disabled>
+                        <Button
+                          variant="secondary"
+                          size="lg"
+                          disabled
+                          className="max-w-full whitespace-normal text-center"
+                        >
                           {copy.unavailableLabel}
                         </Button>
                       )}
@@ -180,62 +156,21 @@ export function DownloadHubClient({
                       ) : null}
                     </div>
 
-                    {platformKey === "windows" && hasSha256 && windowsRelease.sha256 ? (
-                      <div
-                        data-testid="sha256-block"
-                        className="rounded-xl border border-[var(--ek-card-border)] bg-[var(--ek-window)] p-4"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ek-text-muted)]">
-                            {copy.shaLabel}
-                          </span>
-                          <Button variant="ghost" size="sm" onClick={handleCopySha}>
-                            {copyState === "copied" ? (
-                              <Check className="h-3.5 w-3.5 text-[var(--ek-mint)]" aria-hidden="true" />
-                            ) : (
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            )}
-                            <span>
-                              {copyState === "copied" ? copy.copiedSha : copy.copySha}
-                            </span>
-                          </Button>
-                        </div>
-                        <code className="tabular-nums mt-2 block break-all rounded-lg bg-[var(--ek-card)] px-3 py-2 font-mono text-xs text-[var(--ek-text-secondary)]">
-                          {windowsRelease.sha256}
-                        </code>
-                        {copyState === "error" ? (
-                          <p role="alert" className="mt-2 text-xs text-[var(--ek-text-secondary)]">
-                            {copy.copyShaError}
-                          </p>
-                        ) : null}
-                      </div>
-                    ) : null}
-
-                    {platformKey === "windows" && showSmartScreen ? (
-                      <div
-                        data-testid="smartscreen-note"
-                        className="flex items-start gap-3 rounded-xl border border-[rgba(217,181,116,0.45)] bg-[var(--ek-window)] p-4 text-sm"
-                      >
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[rgba(217,181,116,0.42)] bg-[#2a2214] text-[#f0d399]">
-                          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <div className="space-y-1">
-                          <p className="font-semibold text-[var(--ek-text)]">
-                            {copy.smartScreenTitle}
-                          </p>
-                          <p className="leading-relaxed text-[var(--ek-text-secondary)]">
-                            {copy.smartScreenBody}
-                          </p>
-                        </div>
-                      </div>
-                    ) : null}
+                    {platformKey === "windows" ? <WindowsChecksumNotice copy={copy} /> : null}
                   </div>
                 ) : (
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-1">
                     <span className="tabular-nums text-xs text-[var(--ek-text-muted)]">
                       {platformCopy.etaNote}
                     </span>
-                    <a href="#waitlist" className={buttonClasses("secondary", "sm")}>
+                    <a
+                      href="#waitlist"
+                      className={buttonClasses(
+                        "secondary",
+                        "sm",
+                        "max-w-full whitespace-normal text-center",
+                      )}
+                    >
                       {copy.notifyAnchorLabel}
                     </a>
                   </div>
@@ -269,9 +204,13 @@ export function DownloadHubClient({
           </div>
           <a
             href={`mailto:${contactEmail}`}
-            className={buttonClasses("secondary", "md", "shrink-0 self-start md:self-auto")}
+            className={buttonClasses(
+              "secondary",
+              "md",
+              "max-w-full shrink-0 self-start whitespace-normal break-all text-center md:self-auto",
+            )}
           >
-            <Mail className="h-4 w-4" aria-hidden="true" />
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{contactEmail}</span>
           </a>
         </div>

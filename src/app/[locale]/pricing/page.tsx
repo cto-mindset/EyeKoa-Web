@@ -2,7 +2,6 @@
 import { notFound } from "next/navigation";
 import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { siteConfig } from "@/lib/siteConfig";
 import { PricingCardsClient } from "@/components/interactive/PricingCardsClient";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -37,13 +36,7 @@ export default async function PricingPage({
             </p>
           </header>
 
-          <PricingCardsClient
-            locale={locale}
-            copy={copy}
-            pricing={siteConfig.pricing}
-            liveCheckoutEnabled={siteConfig.features.liveCheckoutEnabled}
-            contactEmail={siteConfig.contactEmail}
-          />
+          <PricingCardsClient locale={locale} copy={copy} />
         </div>
 
         <section aria-labelledby="billing-faq-heading" className="mx-auto max-w-3xl space-y-8">

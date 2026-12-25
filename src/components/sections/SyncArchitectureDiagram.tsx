@@ -134,7 +134,7 @@ export function SyncArchitectureDiagram({ copy }: SyncArchitectureDiagramProps) 
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ek-card-border-strong)] bg-[var(--ek-forest)] px-3 py-1 text-xs font-medium text-[var(--ek-sprout)]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Shield Lock</span>
+              <span>{diagramNodes.mobileBadge}</span>
             </span>
           </div>
           <div className="space-y-1.5">

@@ -29,6 +29,7 @@ export interface EcosystemPageCopy {
     linkBadge: string;
     mobileTitle: string;
     mobileSub: string;
+    mobileBadge: string;
     mobileApps: string;
   };
   comparisonHeading: string;

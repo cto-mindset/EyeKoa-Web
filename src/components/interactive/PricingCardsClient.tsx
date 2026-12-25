@@ -1,11 +1,11 @@
 // Transparent pricing cards with Paddle Express Checkout readiness and honest Early Bird preview state.
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, CreditCard, Download, Mail, ShieldCheck, Smartphone } from "lucide-react";
-import { siteConfig, type SiteConfig } from "@/lib/siteConfig";
+import { siteConfig } from "@/lib/siteConfig";
 import type { Locale } from "@/lib/i18n/config";
 import type { PricingPageCopy } from "@/lib/i18n/pages.types";
 import { Badge } from "@/components/ui/Badge";
@@ -15,19 +15,14 @@ import { GlassCard } from "@/components/ui/GlassCard";
 export interface PricingCardsClientProps {
   locale: Locale;
   copy: PricingPageCopy;
-  pricing?: SiteConfig["pricing"];
-  liveCheckoutEnabled?: boolean;
-  contactEmail?: string;
 }
 
-export function PricingCardsClient({
-  locale,
-  copy,
-  pricing = siteConfig.pricing,
-  liveCheckoutEnabled = siteConfig.features.liveCheckoutEnabled,
-  contactEmail = siteConfig.contactEmail,
-}: PricingCardsClientProps) {
+export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
   const [showPreviewNotice, setShowPreviewNotice] = useState(false);
+  const previewNoticeId = useId();
+  const pricing = siteConfig.pricing;
+  const liveCheckoutEnabled = siteConfig.features.liveCheckoutEnabled;
+  const contactEmail = siteConfig.contactEmail;
 
   return (
     <div className="space-y-8">
@@ -65,7 +60,11 @@ export function PricingCardsClient({
           <div className="mt-auto pt-2">
             <Link
               href={`/${locale}/download`}
-              className={buttonClasses("secondary", "lg", "w-full")}
+              className={buttonClasses(
+                "secondary",
+                "lg",
+                "w-full max-w-full whitespace-normal text-center",
+              )}
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>{copy.free.cta}</span>
@@ -133,8 +132,9 @@ export function PricingCardsClient({
             <Button
               variant="primary"
               size="lg"
-              className="w-full"
+              className="w-full max-w-full whitespace-normal text-center"
               aria-expanded={showPreviewNotice}
+              aria-controls={previewNoticeId}
               onClick={() => setShowPreviewNotice((prev) => !prev)}
             >
               <span>{copy.pro.cta}</span>
@@ -143,6 +143,7 @@ export function PricingCardsClient({
             <AnimatePresence initial={false}>
               {showPreviewNotice ? (
                 <motion.div
+                  id={previewNoticeId}
                   role="status"
                   aria-live="polite"
                   initial={{ opacity: 0, y: -6 }}
@@ -158,11 +159,22 @@ export function PricingCardsClient({
                   <div className="flex flex-wrap gap-2.5">
                     <Link
                       href={`/${locale}/download#waitlist`}
-                      className={buttonClasses("secondary", "sm")}
+                      className={buttonClasses(
+                        "secondary",
+                        "sm",
+                        "max-w-full whitespace-normal text-center",
+                      )}
                     >
                       {copy.previewNoticeCta}
                     </Link>
-                    <a href={`mailto:${contactEmail}`} className={buttonClasses("ghost", "sm")}>
+                    <a
+                      href={`mailto:${contactEmail}`}
+                      className={buttonClasses(
+                        "ghost",
+                        "sm",
+                        "max-w-full whitespace-normal break-all text-center",
+                      )}
+                    >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{copy.previewNoticeContactLabel}</span>
                     </a>

@@ -23,6 +23,7 @@ export const pagesEn: PagesDictionary = {
       linkBadge: "Zero Cloud",
       mobileTitle: "Mobile Companion",
       mobileSub: "Shield Lock keeps breaks calm on Android & iOS",
+      mobileBadge: "Shield Lock",
       mobileApps: "Instagram · Telegram · TikTok · YouTube",
     },
     comparisonHeading: "Desktop-Only Timers vs. EyeKoa Ecosystem",
