@@ -38,15 +38,15 @@ export function FinalCtaSection({ locale, copy }: FinalCtaSectionProps) {
             />
           </div>
 
-          <div className="space-y-8 border-t border-[rgba(238,244,240,0.16)] pt-10 lg:border-t-0 lg:pt-0">
+          <div className="space-y-8 border-t border-[var(--ek-divider)] pt-10 lg:border-t-0 lg:pt-0">
             <div className="space-y-4">
               <h2
                 id="final-cta-heading"
-                className="font-display text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#eef4f0] sm:text-5xl lg:text-6xl"
+                className="font-display text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[var(--ek-text)] sm:text-5xl lg:text-6xl"
               >
                 {copy.title}
               </h2>
-              <p className="max-w-[52ch] text-lg leading-relaxed text-[#a8c4b6]">
+              <p className="max-w-[52ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
                 {copy.subtitle}
               </p>
             </div>
@@ -54,14 +54,14 @@ export function FinalCtaSection({ locale, copy }: FinalCtaSectionProps) {
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 href={`/${locale}/download`}
-                className="inline-flex h-12 items-center gap-2 bg-[#98e0bc] px-7 text-[15px] font-semibold text-[#05100c] transition-colors hover:bg-[#c3f0d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ef0c8]"
+                className="inline-flex h-12 items-center gap-2 bg-[var(--ek-mint)] px-7 text-[15px] font-semibold text-[var(--ek-btn-text)] transition-colors hover:bg-[var(--ek-sprout)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
               >
                 <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{copy.primaryCta}</span>
               </Link>
               <Link
                 href={`/${locale}/pricing`}
-                className="inline-flex items-center gap-1.5 border-b border-[rgba(238,244,240,0.42)] pb-1 text-[15px] font-medium text-[#eef4f0] transition-colors hover:border-[#98e0bc] hover:text-[#98e0bc]"
+                className="inline-flex items-center gap-1.5 border-b border-[var(--ek-card-border-strong)] pb-1 text-[15px] font-medium text-[var(--ek-text)] transition-colors hover:border-[var(--ek-mint)] hover:text-[var(--ek-mint)]"
               >
                 <span>{copy.secondaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -71,9 +71,9 @@ export function FinalCtaSection({ locale, copy }: FinalCtaSectionProps) {
             {/* Live Early Bird & release notification form mounted in the #waitlist slot */}
             <div
               data-waitlist-slot="true"
-              className="max-w-xl space-y-3 border-t border-[rgba(238,244,240,0.14)] pt-8"
+              className="max-w-xl space-y-3 border-t border-[var(--ek-divider)] pt-8"
             >
-              <p className="text-xs leading-relaxed text-[#84a495]">{copy.waitlistNote}</p>
+              <p className="text-xs leading-relaxed text-[var(--ek-text-muted)]">{copy.waitlistNote}</p>
               <WaitlistForm
                 locale={locale}
                 source="footer"

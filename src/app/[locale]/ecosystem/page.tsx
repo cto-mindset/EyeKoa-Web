@@ -49,10 +49,10 @@ export default async function EcosystemPage({
       <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] pb-20 pt-20 lg:pb-24 lg:pt-28">
         <div className="mx-auto max-w-[1440px] space-y-12 px-5 sm:px-8 lg:px-14">
           <div className="max-w-3xl space-y-5">
-            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[#eef4f0] sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[var(--ek-text)] sm:text-5xl lg:text-6xl">
               {copy.title}
             </h1>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-[#a8c4b6]">
+            <p className="max-w-[56ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
               {copy.subtitle}
             </p>
           </div>
@@ -119,7 +119,7 @@ export default async function EcosystemPage({
           </div>
 
           {/* Tablet/Desktop structured comparison table */}
-          <div className="hidden overflow-x-auto rounded-2xl border border-[var(--ek-card-border)] bg-[var(--ek-card)] md:block">
+          <div className="hidden overflow-x-auto rounded-sm border border-[var(--ek-card-border)] bg-[var(--ek-card)] md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead className="border-b border-[var(--ek-divider)] bg-[var(--ek-forest)] text-xs uppercase tracking-wider text-[var(--ek-sprout)]">
                 <tr>
@@ -179,7 +179,7 @@ export default async function EcosystemPage({
             </p>
           </div>
 
-          <ul className="divide-y divide-[var(--ek-divider)] rounded-2xl border border-[var(--ek-card-border)] bg-[var(--ek-card)]">
+          <ul className="divide-y divide-[var(--ek-divider)] rounded-sm border border-[var(--ek-card-border)] bg-[var(--ek-card)]">
             {scienceSources.map((source) => (
               <li key={source.href}>
                 <a
@@ -240,7 +240,7 @@ export default async function EcosystemPage({
       </section>
 
       <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-forest)] p-8 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-sm border border-[var(--ek-card-border-strong)] bg-[var(--ek-forest)] p-8 md:flex-row md:items-center">
           <div className="max-w-xl space-y-2">
             <h2 className="text-2xl font-semibold tracking-tight text-[var(--ek-text)] sm:text-3xl">
               {copy.ctaTitle}

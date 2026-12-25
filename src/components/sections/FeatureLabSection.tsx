@@ -110,8 +110,8 @@ export function FeatureLabSection({ copy }: FeatureLabSectionProps) {
           </div>
         </div>
 
-        {/* Clean elevated daylight bench */}
-        <div className="rounded-2xl bg-[#f7faf8] p-6 shadow-[0_24px_64px_rgba(13,31,24,0.1)] ring-1 ring-[rgba(13,31,24,0.08)] sm:p-10">
+        {/* Clean elevated theme-aware bench */}
+        <div className="rounded-sm border border-[var(--ek-card-border)] bg-[var(--ek-card-strong)] p-6 shadow-[var(--ek-card-shadow)] sm:p-10">
           <div
             id="lab-panel-island"
             role="tabpanel"

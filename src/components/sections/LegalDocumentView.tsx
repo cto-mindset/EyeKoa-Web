@@ -16,50 +16,50 @@ export function LegalDocumentView({ copy, jurisdictionValue }: LegalDocumentView
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <header className="max-w-4xl space-y-6">
             {copy.refundBadgeLabel ? (
-              <Badge tone="accent" className="border-[#98e0bc]/40 bg-[#122920] text-[#98e0bc]">
+              <Badge tone="accent" className="border-[var(--ek-mint)]/40 bg-[var(--ek-forest)] text-[var(--ek-mint)]">
                 {copy.refundBadgeLabel}
               </Badge>
             ) : null}
-            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[#eef4f0] sm:text-5xl">
+            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[var(--ek-text)] sm:text-5xl">
               {copy.title}
             </h1>
-            <p className="max-w-[60ch] text-lg leading-relaxed text-[#a8c4b6]">
+            <p className="max-w-[60ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
               {copy.subtitle}
             </p>
 
-            <dl className="grid gap-6 border-t border-[rgba(238,244,240,0.16)] pt-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="grid gap-6 border-t border-[var(--ek-divider)] pt-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div className="space-y-1">
-                <dt className="flex items-center gap-1.5 text-xs text-[#84a495]">
-                  <Shield className="h-3.5 w-3.5 text-[#98e0bc]" aria-hidden="true" />
+                <dt className="flex items-center gap-1.5 text-xs text-[var(--ek-text-muted)]">
+                  <Shield className="h-3.5 w-3.5 text-[var(--ek-mint)]" aria-hidden="true" />
                   <span>{copy.operatorLabel}</span>
                 </dt>
-                <dd className="font-semibold text-[#eef4f0]">{siteConfig.operator.name}</dd>
+                <dd className="font-semibold text-[var(--ek-text)]">{siteConfig.operator.name}</dd>
               </div>
               <div className="space-y-1">
-                <dt className="flex items-center gap-1.5 text-xs text-[#84a495]">
-                  <Globe className="h-3.5 w-3.5 text-[#98e0bc]" aria-hidden="true" />
+                <dt className="flex items-center gap-1.5 text-xs text-[var(--ek-text-muted)]">
+                  <Globe className="h-3.5 w-3.5 text-[var(--ek-mint)]" aria-hidden="true" />
                   <span>{copy.jurisdictionLabel}</span>
                 </dt>
-                <dd className="font-semibold text-[#eef4f0]">{jurisdictionValue}</dd>
+                <dd className="font-semibold text-[var(--ek-text)]">{jurisdictionValue}</dd>
               </div>
               <div className="space-y-1">
-                <dt className="flex items-center gap-1.5 text-xs text-[#84a495]">
-                  <CalendarDays className="h-3.5 w-3.5 text-[#98e0bc]" aria-hidden="true" />
+                <dt className="flex items-center gap-1.5 text-xs text-[var(--ek-text-muted)]">
+                  <CalendarDays className="h-3.5 w-3.5 text-[var(--ek-mint)]" aria-hidden="true" />
                   <span>{copy.effectiveLabel}</span>
                 </dt>
-                <dd className="tabular-nums font-semibold text-[#eef4f0]">
+                <dd className="tabular-nums font-semibold text-[var(--ek-text)]">
                   {siteConfig.legal.effectiveDate}
                 </dd>
               </div>
               <div className="space-y-1">
-                <dt className="flex items-center gap-1.5 text-xs text-[#84a495]">
-                  <Mail className="h-3.5 w-3.5 text-[#98e0bc]" aria-hidden="true" />
+                <dt className="flex items-center gap-1.5 text-xs text-[var(--ek-text-muted)]">
+                  <Mail className="h-3.5 w-3.5 text-[var(--ek-mint)]" aria-hidden="true" />
                   <span>{copy.contactLabel}</span>
                 </dt>
-                <dd className="font-semibold text-[#98e0bc]">
+                <dd className="font-semibold text-[var(--ek-mint)]">
                   <a
                     href={`mailto:${siteConfig.contactEmail}`}
-                    className="break-all underline decoration-[#98e0bc]/40 underline-offset-4 hover:text-[#eef4f0]"
+                    className="break-all underline decoration-[var(--ek-mint)]/40 underline-offset-4 hover:text-[var(--ek-text)]"
                   >
                     {siteConfig.contactEmail}
                   </a>

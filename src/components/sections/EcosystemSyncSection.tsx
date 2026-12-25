@@ -32,7 +32,7 @@ export function EcosystemSyncSection({ locale, copy }: EcosystemSyncSectionProps
           </div>
           <Link
             href={`/${locale}/ecosystem`}
-            className="inline-flex shrink-0 items-center gap-2 self-start border-b border-[#98e0bc] pb-1 text-sm font-semibold text-[#98e0bc] transition-colors hover:border-[#eef4f0] hover:text-[#eef4f0] md:self-auto"
+            className="inline-flex shrink-0 items-center gap-2 self-start border-b border-[var(--ek-mint)] pb-1 text-sm font-semibold text-[var(--ek-mint)] transition-colors hover:border-[var(--ek-text)] hover:text-[var(--ek-text)] md:self-auto"
           >
             <span>{copy.cta}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -40,7 +40,7 @@ export function EcosystemSyncSection({ locale, copy }: EcosystemSyncSectionProps
         </div>
 
         {/* Full-width cinema desktop + phone visual frame */}
-        <div className="overflow-hidden rounded-xl shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+        <div className="overflow-hidden rounded-sm border border-[var(--ek-card-border)] shadow-[var(--ek-card-shadow)]">
           <Image
             src="/images/screens/ui-mockup.webp"
             alt={copy.mockupAlt}

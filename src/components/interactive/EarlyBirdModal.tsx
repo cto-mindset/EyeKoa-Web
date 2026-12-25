@@ -130,7 +130,7 @@ export function EarlyBirdModal({ id, open, locale, onClose, copy }: EarlyBirdMod
                   type="button"
                   onClick={onClose}
                   aria-label={strings.modal.closeLabel}
-                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] text-[var(--ek-text-secondary)] transition-colors hover:border-[var(--ek-mint)] hover:text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] text-[var(--ek-text-secondary)] transition-colors hover:border-[var(--ek-mint)] hover:text-[var(--ek-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]"
                 >
                   <X className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
@@ -143,7 +143,7 @@ export function EarlyBirdModal({ id, open, locale, onClose, copy }: EarlyBirdMod
                 </p>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[var(--ek-divider)] bg-[var(--ek-window)] p-3.5 text-xs leading-relaxed text-[var(--ek-text-muted)]">
+              <div className="flex items-start gap-2.5 rounded-sm border border-[var(--ek-divider)] bg-[var(--ek-window)] p-3.5 text-xs leading-relaxed text-[var(--ek-text-muted)]">
                 <ShieldCheck
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ek-mint)]"
                   aria-hidden="true"

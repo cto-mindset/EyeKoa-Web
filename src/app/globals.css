@@ -31,6 +31,12 @@
   --ek-iris-seafoam: #9ef0c8;
   --ek-iris-amber: #d9b574;
 
+  /* Semantic amber notice tokens */
+  --ek-amber: #d9b574;
+  --ek-amber-bg: rgba(217, 181, 116, 0.12);
+  --ek-amber-text: #f0d399;
+  --ek-amber-border: rgba(217, 181, 116, 0.36);
+
   /* Surface & hairline calibration */
   --ek-card: rgba(17, 36, 29, 0.62);
   --ek-card-strong: rgba(12, 26, 21, 0.9);
@@ -67,10 +73,14 @@
   --ek-nav-bg: rgba(237, 243, 238, 0.86);
   --ek-card-shadow: 0 20px 54px rgba(13, 31, 24, 0.11);
   --ek-ambient-glow: rgba(30, 92, 66, 0.12);
+  --ek-amber: #8a5a10;
+  --ek-amber-bg: #f6ecd9;
+  --ek-amber-text: #684209;
+  --ek-amber-border: rgba(138, 90, 16, 0.34);
   color-scheme: light;
 }
 
-/* Explicit full-bleed alternating plates for crisp architectural rhythm in both themes */
+/* Theme-responsive tonal plates: soothing dark sanctuary in Dark Mode, sunlit mineral paper in Light Mode */
 .ek-plate-obsidian {
   --ek-void: #060f0c;
   --ek-window: #0b1813;
@@ -83,20 +93,114 @@
   --ek-text-secondary: #a8c4b6;
   --ek-text-muted: #84a495;
   --ek-btn-text: #05100c;
-  --ek-card: rgba(16, 34, 27, 0.56);
-  --ek-card-strong: rgba(11, 24, 19, 0.92);
+  --ek-amber: #d9b574;
+  --ek-amber-bg: rgba(217, 181, 116, 0.12);
+  --ek-amber-text: #f0d399;
+  --ek-amber-border: rgba(217, 181, 116, 0.36);
+  --ek-card: rgba(16, 34, 27, 0.62);
+  --ek-card-strong: #0d1c16;
   --ek-card-border: rgba(238, 244, 240, 0.13);
-  --ek-card-border-strong: rgba(238, 244, 240, 0.26);
+  --ek-card-border-strong: rgba(238, 244, 240, 0.25);
   --ek-card-highlight: rgba(238, 244, 240, 0.06);
   --ek-divider: rgba(238, 244, 240, 0.13);
-  --ek-card-shadow: 0 28px 72px rgba(0, 0, 0, 0.5);
+  --ek-card-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
   --ek-ambient-glow: rgba(63, 166, 124, 0.24);
   background-color: #060f0c;
   color: #eef4f0;
   color-scheme: dark;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .ek-plate-paper {
+  --ek-void: #0b1713;
+  --ek-window: #10211b;
+  --ek-forest: #173026;
+  --ek-sage: #234739;
+  --ek-leaf: #3d7d61;
+  --ek-mint: #98e0bc;
+  --ek-sprout: #c3f0d9;
+  --ek-text: #eef4f0;
+  --ek-text-secondary: #aac7b8;
+  --ek-text-muted: #84a495;
+  --ek-btn-text: #05100c;
+  --ek-amber: #d9b574;
+  --ek-amber-bg: rgba(217, 181, 116, 0.12);
+  --ek-amber-text: #f0d399;
+  --ek-amber-border: rgba(217, 181, 116, 0.36);
+  --ek-card: rgba(19, 39, 31, 0.72);
+  --ek-card-strong: #11221b;
+  --ek-card-border: rgba(238, 244, 240, 0.13);
+  --ek-card-border-strong: rgba(238, 244, 240, 0.25);
+  --ek-card-highlight: rgba(238, 244, 240, 0.06);
+  --ek-divider: rgba(238, 244, 240, 0.12);
+  --ek-card-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+  --ek-ambient-glow: rgba(63, 166, 124, 0.18);
+  background-color: #0b1713;
+  color: #eef4f0;
+  color-scheme: dark;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.ek-plate-mist {
+  --ek-void: #0f1f19;
+  --ek-window: #152b22;
+  --ek-forest: #1c3a2e;
+  --ek-sage: #274f3f;
+  --ek-leaf: #3d7d61;
+  --ek-mint: #98e0bc;
+  --ek-sprout: #c3f0d9;
+  --ek-text: #eef4f0;
+  --ek-text-secondary: #b0ccbe;
+  --ek-text-muted: #88a99a;
+  --ek-btn-text: #05100c;
+  --ek-amber: #d9b574;
+  --ek-amber-bg: rgba(217, 181, 116, 0.12);
+  --ek-amber-text: #f0d399;
+  --ek-amber-border: rgba(217, 181, 116, 0.36);
+  --ek-card: rgba(21, 43, 34, 0.75);
+  --ek-card-strong: #152b22;
+  --ek-card-border: rgba(238, 244, 240, 0.13);
+  --ek-card-border-strong: rgba(238, 244, 240, 0.25);
+  --ek-card-highlight: rgba(238, 244, 240, 0.06);
+  --ek-divider: rgba(238, 244, 240, 0.12);
+  --ek-card-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+  --ek-ambient-glow: rgba(63, 166, 124, 0.18);
+  background-color: #0f1f19;
+  color: #eef4f0;
+  color-scheme: dark;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+[data-theme="light"] .ek-plate-obsidian {
+  --ek-void: #dfeae2;
+  --ek-window: #eef5f0;
+  --ek-forest: #d0e1d5;
+  --ek-sage: #bdd2c4;
+  --ek-leaf: #1e5c42;
+  --ek-mint: #1b5a40;
+  --ek-sprout: #13422f;
+  --ek-text: #0d1f18;
+  --ek-text-secondary: #2a473b;
+  --ek-text-muted: #466356;
+  --ek-btn-text: #f4f9f6;
+  --ek-amber: #8a5a10;
+  --ek-amber-bg: #f6ecd9;
+  --ek-amber-text: #684209;
+  --ek-amber-border: rgba(138, 90, 16, 0.34);
+  --ek-card: rgba(255, 255, 255, 0.78);
+  --ek-card-strong: #f8fbf9;
+  --ek-card-border: rgba(13, 31, 24, 0.14);
+  --ek-card-border-strong: rgba(13, 31, 24, 0.25);
+  --ek-card-highlight: rgba(255, 255, 255, 0.9);
+  --ek-divider: rgba(13, 31, 24, 0.14);
+  --ek-card-shadow: 0 20px 52px rgba(13, 31, 24, 0.1);
+  --ek-ambient-glow: rgba(30, 92, 66, 0.1);
+  background-color: #dfeae2;
+  color: #0d1f18;
+  color-scheme: light;
+}
+
+[data-theme="light"] .ek-plate-paper {
   --ek-void: #edf3ee;
   --ek-window: #e4ede6;
   --ek-forest: #d9e6dd;
@@ -108,23 +212,27 @@
   --ek-text-secondary: #2e4b3f;
   --ek-text-muted: #4a6659;
   --ek-btn-text: #f4f9f6;
-  --ek-card: rgba(255, 255, 255, 0.62);
-  --ek-card-strong: rgba(255, 255, 255, 0.92);
+  --ek-amber: #8a5a10;
+  --ek-amber-bg: #f6ecd9;
+  --ek-amber-text: #684209;
+  --ek-amber-border: rgba(138, 90, 16, 0.34);
+  --ek-card: rgba(255, 255, 255, 0.78);
+  --ek-card-strong: #ffffff;
   --ek-card-border: rgba(13, 31, 24, 0.13);
   --ek-card-border-strong: rgba(13, 31, 24, 0.24);
-  --ek-card-highlight: rgba(255, 255, 255, 0.85);
+  --ek-card-highlight: rgba(255, 255, 255, 0.9);
   --ek-divider: rgba(13, 31, 24, 0.13);
-  --ek-card-shadow: 0 22px 58px rgba(13, 31, 24, 0.12);
+  --ek-card-shadow: 0 20px 52px rgba(13, 31, 24, 0.09);
   --ek-ambient-glow: rgba(30, 92, 66, 0.1);
   background-color: #edf3ee;
   color: #0d1f18;
   color-scheme: light;
 }
 
-.ek-plate-mist {
+[data-theme="light"] .ek-plate-mist {
   --ek-void: #f7faf8;
-  --ek-window: #edf3ee;
-  --ek-forest: #e0ebe3;
+  --ek-window: #e9f1eb;
+  --ek-forest: #dce9e0;
   --ek-sage: #c7d9cd;
   --ek-leaf: #1e5c42;
   --ek-mint: #1b5a40;
@@ -133,17 +241,49 @@
   --ek-text-secondary: #2e4b3f;
   --ek-text-muted: #4a6659;
   --ek-btn-text: #f4f9f6;
-  --ek-card: rgba(237, 243, 238, 0.7);
+  --ek-amber: #8a5a10;
+  --ek-amber-bg: #f6ecd9;
+  --ek-amber-text: #684209;
+  --ek-amber-border: rgba(138, 90, 16, 0.34);
+  --ek-card: rgba(237, 243, 238, 0.75);
   --ek-card-strong: #ffffff;
   --ek-card-border: rgba(13, 31, 24, 0.12);
   --ek-card-border-strong: rgba(13, 31, 24, 0.24);
   --ek-card-highlight: rgba(255, 255, 255, 0.9);
   --ek-divider: rgba(13, 31, 24, 0.12);
-  --ek-card-shadow: 0 24px 64px rgba(13, 31, 24, 0.11);
-  --ek-ambient-glow: rgba(30, 92, 66, 0.1);
+  --ek-card-shadow: 0 20px 52px rgba(13, 31, 24, 0.08);
+  --ek-ambient-glow: rgba(30, 92, 66, 0.08);
   background-color: #f7faf8;
   color: #0d1f18;
   color-scheme: light;
+}
+
+/* Keep the optical 3D eye hero chamber dark in both themes so WebGL eyelids blend seamlessly */
+[data-theme="light"] .ek-plate-obsidian.ek-hero-chamber {
+  --ek-void: #060f0c;
+  --ek-window: #0b1813;
+  --ek-forest: #122920;
+  --ek-sage: #214537;
+  --ek-leaf: #3d7d61;
+  --ek-mint: #98e0bc;
+  --ek-sprout: #c3f0d9;
+  --ek-text: #eef4f0;
+  --ek-text-secondary: #a8c4b6;
+  --ek-text-muted: #84a495;
+  --ek-btn-text: #05100c;
+  --ek-amber: #d9b574;
+  --ek-amber-bg: rgba(217, 181, 116, 0.12);
+  --ek-amber-text: #f0d399;
+  --ek-amber-border: rgba(217, 181, 116, 0.36);
+  --ek-card: rgba(16, 34, 27, 0.62);
+  --ek-card-strong: #0d1c16;
+  --ek-card-border: rgba(238, 244, 240, 0.13);
+  --ek-card-border-strong: rgba(238, 244, 240, 0.25);
+  --ek-divider: rgba(238, 244, 240, 0.13);
+  --ek-card-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  background-color: #060f0c;
+  color: #eef4f0;
+  color-scheme: dark;
 }
 
 [data-font="atkinson"] {
@@ -168,7 +308,7 @@
 
 @layer base {
   html {
-    background-color: #060f0c;
+    background-color: var(--ek-void);
     color: var(--ek-text);
     font-family: var(--ek-font-sans);
     scroll-behavior: smooth;
@@ -215,15 +355,17 @@
   font-family: var(--ek-font-display);
 }
 
-.ek-glass {
-  background: var(--ek-card-strong);
-  border: 1px solid var(--ek-card-border);
-  box-shadow: var(--ek-card-shadow);
-}
+@layer components {
+  .ek-glass {
+    background: var(--ek-card-strong);
+    border: 1px solid var(--ek-card-border);
+    box-shadow: var(--ek-card-shadow);
+  }
 
-.ek-glass-soft {
-  background: var(--ek-card);
-  border: 1px solid var(--ek-card-border);
+  .ek-glass-soft {
+    background: var(--ek-card);
+    border: 1px solid var(--ek-card-border);
+  }
 }
 
 .ek-hero-chamber {

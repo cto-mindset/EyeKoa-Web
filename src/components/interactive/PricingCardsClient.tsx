@@ -81,16 +81,18 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
 
   return (
     <div className="space-y-8">
-      <div className="grid divide-y divide-[var(--ek-divider)] border-y border-[var(--ek-divider)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+      <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
         {/* EyeKoa Desktop Free Tier */}
-        <GlassCard variant="soft" className="flex h-full flex-col gap-7 border-0 bg-transparent px-0 py-10 shadow-none lg:pr-14">
+        <GlassCard variant="soft" className="flex h-full flex-col gap-7 bg-[var(--ek-card-strong)] p-7 sm:p-10">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-2xl font-semibold text-[var(--ek-text)]">{copy.free.name}</h2>
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ek-text)]">
+                {copy.free.name}
+              </h2>
               <Badge tone="default">{copy.free.badge}</Badge>
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="tabular-nums text-5xl font-semibold tracking-tight text-[var(--ek-text)]">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="font-display tabular-nums text-5xl font-medium tracking-[-0.04em] text-[var(--ek-text)] sm:text-6xl">
                 {`$${pricing.free.priceUsd}`}
               </span>
               <span className="text-sm text-[var(--ek-text-muted)]">{copy.free.billingLabel}</span>
@@ -112,7 +114,7 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
             ))}
           </ul>
 
-          <div className="mt-auto pt-2">
+          <div className="mt-auto pt-4">
             <Link
               href={`/${locale}/download`}
               className={buttonClasses(
@@ -128,14 +130,16 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
         </GlassCard>
 
         {/* Companion Pro Early Bird Tier */}
-        <GlassCard className="flex h-full flex-col gap-7 border-0 bg-transparent px-0 py-10 shadow-none lg:pl-14">
+        <GlassCard className="flex h-full flex-col gap-7 border-[var(--ek-mint)]/55 border-t-2 border-t-[var(--ek-mint)] p-7 sm:p-10">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-2xl font-semibold text-[var(--ek-text)]">{copy.pro.name}</h2>
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ek-text)]">
+                {copy.pro.name}
+              </h2>
               <Badge tone="accent">{copy.pro.badge}</Badge>
             </div>
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="tabular-nums text-5xl font-semibold tracking-tight text-[var(--ek-text)]">
+              <span className="font-display tabular-nums text-5xl font-medium tracking-[-0.04em] text-[var(--ek-text)] sm:text-6xl">
                 {`$${pricing.pro.priceUsd}`}
               </span>
               <span className="text-sm text-[var(--ek-text-muted)]">{copy.pro.billingLabel}</span>
@@ -158,7 +162,7 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
           </ul>
 
           {/* Paddle Billing Express Checkout readiness strip */}
-          <div className="rounded-2xl border border-[var(--ek-card-border)] bg-[var(--ek-window)] p-4">
+          <div className="rounded-sm border border-[var(--ek-divider)] bg-[var(--ek-window)] p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--ek-text)]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--ek-mint)]" aria-hidden="true" />
               <span>{copy.expressBadgeTitle}</span>
@@ -183,7 +187,7 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
             </p>
           </div>
 
-          <div className="mt-auto space-y-3 pt-2">
+          <div className="mt-auto space-y-3 pt-4">
             <Button
               variant="primary"
               size="lg"
@@ -203,10 +207,10 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
             {checkoutError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--ek-text)]"
+                className="flex items-start gap-2 rounded-sm border border-[var(--ek-amber-border)] bg-[var(--ek-amber-bg)] p-3 text-xs leading-relaxed text-[var(--ek-text)]"
               >
                 <AlertCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ek-amber-text)]"
                   aria-hidden="true"
                 />
                 <span>{checkoutError}</span>

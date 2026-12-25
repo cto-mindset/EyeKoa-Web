@@ -10,7 +10,7 @@ const TONE_STYLES: Record<BadgeTone, string> = {
   accent:
     "bg-[var(--ek-mint)] text-[var(--ek-btn-text)] border border-transparent",
   amber:
-    "bg-[#2a2214] text-[#f0d399] border border-[rgba(217,181,116,0.42)]",
+    "bg-[var(--ek-amber-bg)] text-[var(--ek-amber-text)] border border-[var(--ek-amber-border)]",
   muted:
     "bg-[var(--ek-card)] text-[var(--ek-text-secondary)] border border-[var(--ek-card-border)]",
 };

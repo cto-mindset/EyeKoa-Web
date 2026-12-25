@@ -44,10 +44,10 @@ export default async function DownloadPage({
       <section className="ek-plate-obsidian border-b border-[var(--ek-divider)] py-20 lg:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <header className="max-w-3xl space-y-5">
-            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[#eef4f0] sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-[var(--ek-text)] sm:text-5xl lg:text-6xl">
               {copy.title}
             </h1>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-[#a8c4b6]">
+            <p className="max-w-[56ch] text-lg leading-relaxed text-[var(--ek-text-secondary)]">
               {copy.subtitle}
             </p>
           </header>
@@ -73,7 +73,7 @@ export default async function DownloadPage({
 
           <div className="space-y-4">
             {copy.changelog.map((entry) => (
-              <GlassCard key={entry.version} variant="soft" className="space-y-4 p-6 sm:p-8">
+              <GlassCard key={entry.version} className="space-y-4 p-7 sm:p-9">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ek-divider)] pb-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="tabular-nums text-xl font-semibold text-[var(--ek-text)]">

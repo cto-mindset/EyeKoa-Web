@@ -85,7 +85,7 @@ export function EyeKoaBridgeSection({ copy }: EyeKoaBridgeSectionProps) {
               const pose = copy.poses[id];
               return (
                 <article key={id} className="flex flex-col">
-                  <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-[#e7efe9] p-6">
+                  <div className="flex aspect-[4/3] items-center justify-center rounded-sm border border-[var(--ek-card-border)] bg-[var(--ek-window)] p-6">
                     <Image
                       src={`/images/koala/${id}.webp`}
                       alt={pose.alt}

@@ -65,7 +65,7 @@ export function WindowsChecksumNotice({ copy }: WindowsChecksumNoticeProps) {
       {hasSha256 && windowsRelease.sha256 ? (
         <div
           data-testid="sha256-block"
-          className="border-t border-[var(--ek-divider)] pt-4"
+          className="rounded-sm border border-[var(--ek-divider)] bg-[var(--ek-window)] p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-[var(--ek-text-muted)]">
@@ -80,7 +80,7 @@ export function WindowsChecksumNotice({ copy }: WindowsChecksumNoticeProps) {
               <span>{copyState === "copied" ? copy.copiedSha : copy.copySha}</span>
             </Button>
           </div>
-          <code className="tabular-nums mt-2 block break-all bg-[var(--ek-window)] px-3 py-2 font-mono text-xs text-[var(--ek-text-secondary)]">
+          <code className="tabular-nums mt-2 block break-all rounded-sm border border-[var(--ek-divider)] bg-[var(--ek-void)] px-3 py-2 font-mono text-xs text-[var(--ek-text-secondary)]">
             {windowsRelease.sha256}
           </code>
           {copyState === "error" ? (
@@ -94,9 +94,9 @@ export function WindowsChecksumNotice({ copy }: WindowsChecksumNoticeProps) {
       {showSmartScreen ? (
         <div
           data-testid="smartscreen-note"
-          className="flex items-start gap-3 border-t border-[rgba(185,127,52,0.35)] pt-4 text-sm"
+          className="flex items-start gap-3.5 rounded-sm border border-[var(--ek-amber-border)] bg-[var(--ek-amber-bg)] p-4 text-sm"
         >
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[#2a2214] text-[#f0d399]">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[var(--ek-amber-border)] bg-[var(--ek-window)] text-[var(--ek-amber-text)]">
             <AlertTriangle className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="space-y-1">

@@ -53,7 +53,7 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
 
   return (
     <div className="space-y-10" data-locale={locale}>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {PLATFORM_ORDER.map((platformKey) => {
           const release = releases[platformKey];
           const platformCopy = copy.platforms[platformKey];
@@ -73,54 +73,83 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
                 data-testid={`platform-card-${platformKey}`}
                 data-detected-os={isDetected ? "true" : "false"}
                 className={cn(
-                  "flex h-full flex-col gap-6 border-0 border-t border-[var(--ek-divider)] bg-transparent p-0 pt-7 shadow-none",
-                  isDetected && "border-t-2 border-t-[var(--ek-mint)]",
+                  "flex h-full flex-col transition-colors duration-200",
+                  isLive
+                    ? "gap-6 border-[var(--ek-card-border-strong)] p-6 sm:p-9"
+                    : "gap-5 p-6 hover:border-[var(--ek-card-border-strong)] sm:p-7",
+                  (isDetected || isLive) && "border-t-2 border-t-[var(--ek-mint)]",
                 )}
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[var(--ek-forest)] text-[var(--ek-sprout)]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2 className="text-xl font-semibold text-[var(--ek-text)]">
-                        {platformCopy.name}
-                      </h2>
-                      <p className="text-sm text-[var(--ek-text-secondary)]">
-                        {platformCopy.tagline}
-                      </p>
+                {isLive ? (
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[var(--ek-card-border)] bg-[var(--ek-forest)] text-[var(--ek-sprout)]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--ek-text)]">
+                          {platformCopy.name}
+                        </h2>
+                        <p className="text-sm leading-relaxed text-[var(--ek-text-secondary)]">
+                          {platformCopy.tagline}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {isDetected ? <Badge tone="accent">{copy.detectedBadge}</Badge> : null}
+                      <Badge tone="default">{copy.liveBadge}</Badge>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {isDetected ? <Badge tone="accent">{copy.detectedBadge}</Badge> : null}
-                    <Badge tone={isLive ? "default" : "muted"}>
-                      {isLive ? copy.liveBadge : copy.upcomingBadge}
-                    </Badge>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-[var(--ek-card-border)] bg-[var(--ek-forest)] text-[var(--ek-sprout)]">
+                          <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                        </span>
+                        <h2 className="font-display truncate text-xl font-medium tracking-[-0.02em] text-[var(--ek-text)]">
+                          {platformCopy.name}
+                        </h2>
+                      </div>
+                      <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                        {isDetected ? <Badge tone="accent">{copy.detectedBadge}</Badge> : null}
+                        <Badge tone="muted">{copy.upcomingBadge}</Badge>
+                      </div>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[var(--ek-text-secondary)]">
+                      {platformCopy.tagline}
+                    </p>
                   </div>
-                </div>
+                )}
 
                 <dl
                   className={cn(
-                    "grid grid-cols-2 gap-6 border-y border-[var(--ek-divider)] py-4 text-sm",
+                    "grid grid-cols-2 gap-6 border-y border-[var(--ek-divider)] py-5 text-sm",
                     release.ramLabel ? "sm:grid-cols-3" : "sm:grid-cols-2",
                   )}
                 >
                   <div>
-                    <dt className="text-xs text-[var(--ek-text-muted)]">{copy.versionLabel}</dt>
-                    <dd className="tabular-nums mt-0.5 font-semibold text-[var(--ek-text)]">
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ek-text-muted)]">
+                      {copy.versionLabel}
+                    </dt>
+                    <dd className="font-display tabular-nums mt-1 text-lg font-medium text-[var(--ek-text)]">
                       {`v${release.version}`}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[var(--ek-text-muted)]">{copy.sizeLabel}</dt>
-                    <dd className="tabular-nums mt-0.5 font-semibold text-[var(--ek-text)]">
+                    <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ek-text-muted)]">
+                      {copy.sizeLabel}
+                    </dt>
+                    <dd className="font-display tabular-nums mt-1 text-lg font-medium text-[var(--ek-text)]">
                       {release.sizeLabel}
                     </dd>
                   </div>
                   {release.ramLabel ? (
                     <div>
-                      <dt className="text-xs text-[var(--ek-text-muted)]">{copy.ramLabel}</dt>
-                      <dd className="tabular-nums mt-0.5 font-semibold text-[var(--ek-text)]">
+                      <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ek-text-muted)]">
+                        {copy.ramLabel}
+                      </dt>
+                      <dd className="font-display tabular-nums mt-1 text-lg font-medium text-[var(--ek-text)]">
                         {release.ramLabel}
                       </dd>
                     </div>
@@ -128,8 +157,8 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
                 </dl>
 
                 {isLive ? (
-                  <div className="mt-auto space-y-4">
-                    <div className="flex flex-wrap items-center gap-3">
+                  <div className="mt-auto space-y-5">
+                    <div className="flex flex-wrap items-center gap-4">
                       {release.url ? (
                         <a
                           href={release.url}
@@ -162,7 +191,7 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
                     {platformKey === "windows" ? <WindowsChecksumNotice copy={copy} /> : null}
                   </div>
                 ) : (
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="mt-auto flex flex-col gap-3 pt-1">
                     <span className="tabular-nums text-xs text-[var(--ek-text-muted)]">
                       {platformCopy.etaNote}
                     </span>
@@ -172,7 +201,7 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
                       className={buttonClasses(
                         "secondary",
                         "sm",
-                        "max-w-full whitespace-normal text-center",
+                        "w-full max-w-full whitespace-normal text-center",
                       )}
                     >
                       {copy.notifyAnchorLabel}
@@ -189,7 +218,7 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
       <section
         id="waitlist"
         aria-labelledby="waitlist-heading"
-        className="scroll-mt-24 space-y-6 rounded-3xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] p-6 sm:p-8"
+        className="scroll-mt-24 space-y-6 rounded-sm border border-[var(--ek-card-border-strong)] bg-[var(--ek-card-strong)] p-6 shadow-[var(--ek-card-shadow)] sm:p-10"
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl space-y-2">
