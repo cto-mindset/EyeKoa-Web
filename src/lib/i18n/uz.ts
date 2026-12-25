@@ -1,5 +1,6 @@
 // Uzbek UI dictionary for EyeKoa-Web shared layout, metadata, and bootstrap shell.
 import type { Dictionary } from "@/lib/i18n/types";
+import { landingUz } from "@/lib/i18n/landing.uz";
 
 export const uz: Dictionary = {
   meta: {
@@ -77,4 +78,5 @@ export const uz: Dictionary = {
     comingSoon: "Tez kunda",
     skipToContent: "Asosiy kontentga o'tish",
   },
+  landing: landingUz,
 };

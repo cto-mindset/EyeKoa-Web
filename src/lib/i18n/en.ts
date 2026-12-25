@@ -1,5 +1,6 @@
 // English UI dictionary for EyeKoa-Web shared layout, metadata, and bootstrap shell.
 import type { Dictionary } from "@/lib/i18n/types";
+import { landingEn } from "@/lib/i18n/landing.en";
 
 export const en: Dictionary = {
   meta: {
@@ -77,4 +78,5 @@ export const en: Dictionary = {
     comingSoon: "Coming soon",
     skipToContent: "Skip to main content",
   },
+  landing: landingEn,
 };
