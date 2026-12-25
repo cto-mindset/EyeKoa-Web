@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Koa silhouette with round glasses">
+  <!-- Minimal Koa koala silhouette with round glasses for subtle iris State 2 reflection -->
+  <g stroke="#9ef0c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72">
+    <circle cx="30" cy="46" r="19" fill="#9ef0c8" fill-opacity="0.14" />
+    <circle cx="98" cy="46" r="19" fill="#9ef0c8" fill-opacity="0.14" />
+    <circle cx="30" cy="46" r="10" fill="#050c09" fill-opacity="0.18" stroke-opacity="0.35" />
+    <circle cx="98" cy="46" r="10" fill="#050c09" fill-opacity="0.18" stroke-opacity="0.35" />
+    <path d="M64 32c-22 0-36 16-36 37 0 21 15 35 36 35s36-14 36-35c0-21-14-37-36-37Z" fill="#9ef0c8" fill-opacity="0.16" />
+    <circle cx="48" cy="64" r="12" fill="#050c09" fill-opacity="0.22" />
+    <circle cx="80" cy="64" r="12" fill="#050c09" fill-opacity="0.22" />
+    <path d="M60 64c2-2 6-2 8 0" />
+    <path d="M36 62l-8-3" />
+    <path d="M92 62l8-3" />
+    <ellipse cx="64" cy="76" rx="7" ry="10" fill="#9ef0c8" fill-opacity="0.45" stroke="none" />
+    <path d="M57 90c4 3 10 3 14 0" stroke-opacity="0.55" />
+  </g>
+</svg>
