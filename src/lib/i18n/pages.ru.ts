@@ -129,7 +129,7 @@ export const pagesRu: PagesDictionary = {
     waitlistSubtitle:
       "Без аккаунтов и спама — одно короткое письмо, когда выйдет нотаризованная сборка macOS или Phone Sync v2.",
     waitlistSlotNote:
-      `Интерактивная форма листа ожидания подключится здесь на следующем этапе. Пока вы можете написать напрямую на ${t.contactEmail}.`,
+      `Выберите платформу ниже, чтобы узнать о релизе первыми, или напишите напрямую на ${t.contactEmail}.`,
     waitlistEmailLabel: "Прямой контакт",
     platforms: {
       windows: {

@@ -1,6 +1,7 @@
 // Strongly typed dictionary contract shared by en, uz, and ru localization modules.
 import type { LandingDictionary } from "@/lib/i18n/landingTypes";
 import type { PagesDictionary } from "@/lib/i18n/pages.types";
+import type { WaitlistCopy } from "@/lib/i18n/waitlist";
 
 export interface Dictionary {
   meta: {
@@ -65,4 +66,5 @@ export interface Dictionary {
   };
   landing: LandingDictionary;
   pages: PagesDictionary;
+  waitlist: WaitlistCopy;
 }

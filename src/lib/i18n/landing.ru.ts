@@ -283,7 +283,7 @@ export const landingRu: LandingDictionary = {
       "Начните бесплатно на Windows меньше чем за минуту или посмотрите предложение Companion Pro Early Bird до выхода Phone Sync v2.",
     primaryCta: `Скачать Windows ${t.winVersion}`,
     secondaryCta: "Цены и Early Bird",
-    waitlistNote: "Форма Early Bird листа ожидания откроется здесь после запуска приёма заявок — без спама.",
+    waitlistNote: "Оформите подписку на новости Early Bird ниже — без спама, отписка в любой момент.",
     koaAlt: "Koa спокойно выглядывает над карточкой загрузки EyeKoa",
   },
 };

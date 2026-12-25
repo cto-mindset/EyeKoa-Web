@@ -1,7 +1,7 @@
 // TDD tests for PricingCardsClient and all 5 localized startup hub route pages.
 import "@testing-library/jest-dom/vitest";
 import { renderToString } from "react-dom/server";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { PricingCardsClient } from "@/components/interactive/PricingCardsClient";
 import EcosystemPage, {
@@ -42,21 +42,30 @@ describe("PricingCardsClient", () => {
     expect(html.toLowerCase()).not.toContain("lemon squeezy");
   });
 
-  it("reveals honest pre-launch Early Bird notice linked via aria-controls without fake payment form", () => {
+  it("opens accessible EarlyBirdModal dialog via payment adapter without fake card fields and closes on Escape", async () => {
     const dict = getDictionary("en");
     render(<PricingCardsClient locale="en" copy={dict.pages.pricing} />);
 
     const reserveBtn = screen.getByRole("button", { name: dict.pages.pricing.pro.cta });
     expect(reserveBtn.className).toContain("whitespace-normal");
     expect(reserveBtn).toHaveAttribute("aria-controls");
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(reserveBtn).toHaveAttribute("aria-haspopup", "dialog");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
     fireEvent.click(reserveBtn);
 
-    const notice = screen.getByRole("status");
-    expect(notice).toBeInTheDocument();
-    expect(reserveBtn.getAttribute("aria-controls")).toBe(notice.id);
-    expect(notice).toHaveTextContent(siteConfig.contactEmail);
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(reserveBtn.getAttribute("aria-controls")).toBe(dialog.id);
+    expect(dialog).toHaveTextContent(siteConfig.contactEmail);
+    expect(dialog).toHaveTextContent(`$${siteConfig.pricing.pro.priceUsd}`);
     expect(screen.queryByLabelText(/card number/i)).not.toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
   });
 });
 

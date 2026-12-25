@@ -9,6 +9,8 @@ import { detectClientOs, type DetectedOs, type PlatformKey } from "@/lib/detectC
 import { siteConfig } from "@/lib/siteConfig";
 import type { Locale } from "@/lib/i18n/config";
 import type { DownloadPageCopy } from "@/lib/i18n/pages.types";
+import type { WaitlistPlatform } from "@/lib/i18n/waitlist";
+import { WaitlistForm } from "@/components/interactive/WaitlistForm";
 import { WindowsChecksumNotice } from "@/components/interactive/WindowsChecksumNotice";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonClasses } from "@/components/ui/Button";
@@ -30,6 +32,7 @@ const PLATFORM_ICONS: Record<PlatformKey, typeof Monitor> = {
 
 export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
   const [detectedOs, setDetectedOs] = useState<DetectedOs | null>(null);
+  const [selectedPlatform, setSelectedPlatform] = useState<WaitlistPlatform>("macos");
 
   useEffect(() => {
     const os = detectClientOs(
@@ -165,6 +168,7 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
                     </span>
                     <a
                       href="#waitlist"
+                      onClick={() => setSelectedPlatform(platformKey)}
                       className={buttonClasses(
                         "secondary",
                         "sm",
@@ -181,13 +185,13 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
         })}
       </div>
 
-      {/* Dedicated #waitlist anchor slot ready for Task 5's WaitlistForm */}
+      {/* Dedicated #waitlist section hosting live platform notification WaitlistForm */}
       <section
         id="waitlist"
         aria-labelledby="waitlist-heading"
-        className="scroll-mt-24 rounded-3xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] p-6 sm:p-8"
+        className="scroll-mt-24 space-y-6 rounded-3xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] p-6 sm:p-8"
       >
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-2xl space-y-2">
             <h2
               id="waitlist-heading"
@@ -213,6 +217,16 @@ export function DownloadHubClient({ locale, copy }: DownloadHubClientProps) {
             <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{contactEmail}</span>
           </a>
+        </div>
+
+        <div className="border-t border-[var(--ek-divider)] pt-6">
+          <WaitlistForm
+            locale={locale}
+            source="download"
+            platform={selectedPlatform}
+            onPlatformChange={setSelectedPlatform}
+            showPlatformSelect={true}
+          />
         </div>
       </section>
     </div>

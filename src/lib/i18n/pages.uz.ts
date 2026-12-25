@@ -129,7 +129,7 @@ export const pagesUz: PagesDictionary = {
     waitlistSubtitle:
       "Akkauntsiz va spamsiz — platformangiz uchun imzolangan macOS yoki Phone Sync v2 tayyor bo'lganda bitta xat yuboramiz.",
     waitlistSlotNote:
-      `Interaktiv kutish ro'yxati formasi keyingi yangilanishda shu yerda ishga tushadi. Hozircha ${t.contactEmail} manziliga yozishingiz mumkin.`,
+      `Birinchi bo'lib xabar olish uchun quyida platformani tanlang yoki ${t.contactEmail} manziliga yozing.`,
     waitlistEmailLabel: "Bevosita aloqa",
     platforms: {
       windows: {

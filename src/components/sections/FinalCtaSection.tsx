@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { LandingFinalCtaCopy } from "@/lib/i18n/landingTypes";
+import { WaitlistForm } from "@/components/interactive/WaitlistForm";
 import { buttonClasses } from "@/components/ui/Button";
 
 export interface FinalCtaSectionProps {
@@ -61,11 +62,18 @@ export function FinalCtaSection({ locale, copy }: FinalCtaSectionProps) {
               </Link>
             </div>
 
-            {/* Clean #waitlist mount boundary reserved for Task 5's live WaitlistForm */}
-            <div data-waitlist-slot="true" className="pt-4">
+            {/* Live Early Bird & release notification form mounted in the #waitlist slot */}
+            <div data-waitlist-slot="true" className="mx-auto max-w-xl space-y-3 pt-4">
               <p className="text-xs leading-relaxed text-[var(--ek-text-muted)]">
                 {copy.waitlistNote}
               </p>
+              <WaitlistForm
+                locale={locale}
+                source="footer"
+                defaultPlatform="all"
+                earlyBird={true}
+                showPlatformSelect={true}
+              />
             </div>
           </div>
         </div>

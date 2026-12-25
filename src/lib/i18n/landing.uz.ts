@@ -283,7 +283,7 @@ export const landingUz: LandingDictionary = {
       "Windows uchun bir daqiqadan kam vaqtda bepul boshlang yoki Phone Sync v2 chiqishidan oldin Early Bird taklifini ko'ring.",
     primaryCta: `Windows ${t.winVersion} yuklab olish`,
     secondaryCta: "Narxlar va Early Bird",
-    waitlistNote: "Early Bird kutish ro'yxati forma jonli yoqilganda shu yerda ochiladi — spamsiz.",
+    waitlistNote: "Quyida Early Bird xabarnomalariga yoziling — spamsiz, istalgan vaqtda bekor qilish mumkin.",
     koaAlt: "Yuklab olish kartasi ustidan sokin mo'ralayotgan Koa",
   },
 };

@@ -1,13 +1,22 @@
-// Transparent pricing cards with Paddle Express Checkout readiness and honest Early Bird preview state.
+// Transparent pricing cards wired to Paddle Express Checkout adapter and Early Bird modal.
 "use client";
 
-import { useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { Check, CreditCard, Download, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  CreditCard,
+  Download,
+  Loader2,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
+import { getPaymentAdapter } from "@/lib/payments/getPaymentAdapter";
 import type { Locale } from "@/lib/i18n/config";
 import type { PricingPageCopy } from "@/lib/i18n/pages.types";
+import { EarlyBirdModal } from "@/components/interactive/EarlyBirdModal";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -18,11 +27,57 @@ export interface PricingCardsClientProps {
 }
 
 export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
-  const [showPreviewNotice, setShowPreviewNotice] = useState(false);
-  const previewNoticeId = useId();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLaunchingCheckout, setIsLaunchingCheckout] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const earlyBirdModalId = useId();
+  const isMountedRef = useRef(true);
+
   const pricing = siteConfig.pricing;
   const liveCheckoutEnabled = siteConfig.features.liveCheckoutEnabled;
-  const contactEmail = siteConfig.contactEmail;
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setIsModalOpen(false);
+  }, []);
+
+  async function handleProAction(): Promise<void> {
+    if (isLaunchingCheckout) return;
+    setCheckoutError(null);
+    setIsLaunchingCheckout(true);
+
+    try {
+      const adapter = getPaymentAdapter();
+      const result = await adapter.openCheckout({
+        planId: pricing.pro.id,
+        locale,
+      });
+
+      if (!isMountedRef.current) return;
+
+      if (result.status === "preview_modal") {
+        setIsModalOpen(true);
+        return;
+      }
+
+      if (result.status === "error") {
+        setCheckoutError(result.message ?? copy.previewNoticeBody);
+      }
+    } catch {
+      if (!isMountedRef.current) return;
+      setCheckoutError(copy.previewNoticeBody);
+    } finally {
+      if (isMountedRef.current) {
+        setIsLaunchingCheckout(false);
+      }
+    }
+  }
 
   return (
     <div className="space-y-8">
@@ -66,7 +121,7 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
                 "w-full max-w-full whitespace-normal text-center",
               )}
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{copy.free.cta}</span>
             </Link>
           </div>
@@ -102,23 +157,23 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
             ))}
           </ul>
 
-          {/* Paddle Billing Express Checkout readiness strip (Task 5 wires getPaymentAdapter + EarlyBirdModal) */}
+          {/* Paddle Billing Express Checkout readiness strip */}
           <div className="rounded-2xl border border-[var(--ek-card-border)] bg-[var(--ek-window)] p-4">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--ek-text)]">
-              <ShieldCheck className="h-4 w-4 text-[var(--ek-mint)]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--ek-mint)]" aria-hidden="true" />
               <span>{copy.expressBadgeTitle}</span>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge tone="muted">
-                <Smartphone className="h-3 w-3" aria-hidden="true" />
+                <Smartphone className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>{copy.paymentMethods.googlePay}</span>
               </Badge>
               <Badge tone="muted">
-                <Smartphone className="h-3 w-3" aria-hidden="true" />
+                <Smartphone className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>{copy.paymentMethods.applePay}</span>
               </Badge>
               <Badge tone="muted">
-                <CreditCard className="h-3 w-3" aria-hidden="true" />
+                <CreditCard className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>{copy.paymentMethods.cards}</span>
               </Badge>
               <Badge tone="default">{copy.paymentMethods.mor}</Badge>
@@ -132,59 +187,41 @@ export function PricingCardsClient({ locale, copy }: PricingCardsClientProps) {
             <Button
               variant="primary"
               size="lg"
+              disabled={isLaunchingCheckout}
               className="w-full max-w-full whitespace-normal text-center"
-              aria-expanded={showPreviewNotice}
-              aria-controls={previewNoticeId}
-              onClick={() => setShowPreviewNotice((prev) => !prev)}
+              aria-haspopup="dialog"
+              aria-expanded={isModalOpen}
+              aria-controls={earlyBirdModalId}
+              onClick={handleProAction}
             >
+              {isLaunchingCheckout ? (
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+              ) : null}
               <span>{copy.pro.cta}</span>
             </Button>
 
-            <AnimatePresence initial={false}>
-              {showPreviewNotice ? (
-                <motion.div
-                  id={previewNoticeId}
-                  role="status"
-                  aria-live="polite"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-3 rounded-2xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-window)] p-4 text-sm"
-                >
-                  <p className="font-semibold text-[var(--ek-text)]">{copy.previewNoticeTitle}</p>
-                  <p className="leading-relaxed text-[var(--ek-text-secondary)]">
-                    {copy.previewNoticeBody}
-                  </p>
-                  <div className="flex flex-wrap gap-2.5">
-                    <Link
-                      href={`/${locale}/download#waitlist`}
-                      className={buttonClasses(
-                        "secondary",
-                        "sm",
-                        "max-w-full whitespace-normal text-center",
-                      )}
-                    >
-                      {copy.previewNoticeCta}
-                    </Link>
-                    <a
-                      href={`mailto:${contactEmail}`}
-                      className={buttonClasses(
-                        "ghost",
-                        "sm",
-                        "max-w-full whitespace-normal break-all text-center",
-                      )}
-                    >
-                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{copy.previewNoticeContactLabel}</span>
-                    </a>
-                  </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {checkoutError ? (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-[var(--ek-text)]"
+              >
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+                  aria-hidden="true"
+                />
+                <span>{checkoutError}</span>
+              </div>
+            ) : null}
           </div>
         </GlassCard>
       </div>
+
+      <EarlyBirdModal
+        id={earlyBirdModalId}
+        open={isModalOpen}
+        locale={locale}
+        onClose={handleCloseModal}
+      />
     </div>
   );
 }

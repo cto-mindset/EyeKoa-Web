@@ -129,7 +129,7 @@ export const pagesEn: PagesDictionary = {
     waitlistSubtitle:
       "No accounts or spam — just one concise email when notarized macOS builds or Phone Sync v2 open for your platform.",
     waitlistSlotNote:
-      `Interactive waitlist sign-up connects here in the next release wave. Until then, reach us anytime at ${t.contactEmail}.`,
+      `Select your platform below to get notified first, or reach us directly at ${t.contactEmail}.`,
     waitlistEmailLabel: "Direct contact",
     platforms: {
       windows: {

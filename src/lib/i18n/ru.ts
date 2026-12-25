@@ -2,6 +2,7 @@
 import type { Dictionary } from "@/lib/i18n/types";
 import { landingRu } from "@/lib/i18n/landing.ru";
 import { pagesRu } from "@/lib/i18n/pages.ru";
+import { waitlistRu } from "@/lib/i18n/waitlist";
 
 export const ru: Dictionary = {
   meta: {
@@ -81,4 +82,5 @@ export const ru: Dictionary = {
   },
   landing: landingRu,
   pages: pagesRu,
+  waitlist: waitlistRu,
 };
