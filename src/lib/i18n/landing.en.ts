@@ -15,6 +15,7 @@ export const landingEn: LandingDictionary = {
     autoBlinkOn: "Auto-blink on",
     autoBlinkOff: "Auto-blink paused",
     blinksLabel: "Blinks",
+    trackersLabel: "trackers",
     eyeAriaLabel: "Interactive optical eye — click, tap, or press Enter to blink",
     statesAriaLabel: "Optical blink narrative states",
     meta: `${t.winSize} installer · ${t.winRam} RAM · 100% local · No account`,

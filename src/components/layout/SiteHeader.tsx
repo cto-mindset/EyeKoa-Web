@@ -9,34 +9,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/siteConfig";
-import {
-  LOCALE_COOKIE_NAME,
-  LOCALE_LABELS,
-  LOCALES,
-  isLocale,
-  type Locale,
-} from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
+import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { usePreferencesStore } from "@/store/usePreferencesStore";
 
 export interface SiteHeaderProps {
   locale: Locale;
   dict: Dictionary;
-}
-
-function swapLocaleInPath(pathname: string | null, nextLocale: Locale): string {
-  if (!pathname) return `/${nextLocale}`;
-  const segments = pathname.split("/");
-  if (segments[1] && isLocale(segments[1])) {
-    segments[1] = nextLocale;
-    return segments.join("/") || `/${nextLocale}`;
-  }
-  return `/${nextLocale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
-}
-
-function persistLocaleCookie(nextLocale: Locale): void {
-  if (typeof document === "undefined") return;
-  document.cookie = `${LOCALE_COOKIE_NAME}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
 }
 
 export function SiteHeader({ locale, dict }: SiteHeaderProps) {
@@ -123,31 +103,12 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
           ) : null}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
-          <div
-            role="group"
-            aria-label={dict.nav.languageLabel}
-            className="flex items-center gap-2.5 text-xs font-medium tracking-wide"
-          >
-            {LOCALES.map((loc) => (
-              <Link
-                key={loc}
-                href={swapLocaleInPath(pathname, loc)}
-                onClick={() => persistLocaleCookie(loc)}
-                hrefLang={loc}
-                aria-current={loc === locale ? "true" : undefined}
-                className={cn(
-                  "rounded-sm px-1 py-0.5 transition-colors",
-                  focusRing,
-                  loc === locale
-                    ? "font-semibold text-[var(--ek-text)] underline decoration-[var(--ek-mint)] underline-offset-4"
-                    : "text-[var(--ek-text-muted)] hover:text-[var(--ek-text)]",
-                )}
-              >
-                {LOCALE_LABELS[loc]}
-              </Link>
-            ))}
-          </div>
+        <div className="hidden items-center gap-3.5 lg:flex">
+          <LocaleSwitcher
+            locale={locale}
+            languageLabel={dict.nav.languageLabel}
+            variant="desktop"
+          />
 
           <button
             type="button"
@@ -257,39 +218,18 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               ) : null}
             </nav>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ek-divider)] pt-5">
-              <div
-                role="group"
-                aria-label={dict.nav.languageLabel}
-                className="flex items-center gap-4 text-xs font-semibold"
-              >
-                {LOCALES.map((loc) => (
-                  <Link
-                    key={loc}
-                    href={swapLocaleInPath(pathname, loc)}
-                    onClick={() => {
-                      persistLocaleCookie(loc);
-                      setMenuOpen(false);
-                    }}
-                    hrefLang={loc}
-                    aria-current={loc === locale ? "true" : undefined}
-                    className={cn(
-                      "py-1",
-                      focusRing,
-                      loc === locale
-                        ? "text-[var(--ek-mint)] underline decoration-[var(--ek-mint)] underline-offset-4"
-                        : "text-[var(--ek-text-muted)]",
-                    )}
-                  >
-                    {LOCALE_LABELS[loc]}
-                  </Link>
-                ))}
-              </div>
+            <div className="mt-5 flex flex-col gap-3 border-t border-[var(--ek-divider)] pt-5">
+              <LocaleSwitcher
+                locale={locale}
+                languageLabel={dict.nav.languageLabel}
+                variant="mobile"
+                onSelect={() => setMenuOpen(false)}
+              />
               <Link
                 href={`/${locale}/download`}
                 onClick={() => setMenuOpen(false)}
                 className={cn(
-                  "inline-flex h-10 items-center bg-[var(--ek-mint)] px-5 text-sm font-semibold text-[var(--ek-btn-text)]",
+                  "inline-flex h-10 w-full items-center justify-center bg-[var(--ek-mint)] px-5 text-sm font-semibold text-[var(--ek-btn-text)]",
                   focusRing,
                 )}
               >

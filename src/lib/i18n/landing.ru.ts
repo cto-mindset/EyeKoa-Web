@@ -15,6 +15,7 @@ export const landingRu: LandingDictionary = {
     autoBlinkOn: "Авто-моргание вкл",
     autoBlinkOff: "Авто-моргание пауза",
     blinksLabel: "Морганий",
+    trackersLabel: "трекеров",
     eyeAriaLabel: "Интерактивный оптический глаз — нажмите или клавишей Enter, чтобы моргнуть",
     statesAriaLabel: "Состояния оптического моргания",
     meta: `${t.winSize} установщик · ${t.winRam} RAM · 100% локально · Без аккаунта`,

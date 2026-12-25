@@ -118,35 +118,35 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
 
       {/* Full-width ruled baseline bar locking actions, blink trigger, and verified specs */}
       <div className="relative z-20 border-t border-[rgba(238,244,240,0.14)] bg-[rgba(5,12,9,0.72)] backdrop-blur-md">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-[rgba(238,244,240,0.12)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[1.55fr_0.95fr_0.55fr_0.55fr_0.45fr] lg:divide-x">
-          <div className="flex flex-wrap items-center gap-4 px-5 py-3.5 sm:gap-5 sm:px-8 sm:py-5 lg:px-14">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-[rgba(238,244,240,0.12)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] lg:divide-x">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 px-5 py-3.5 sm:px-8 sm:py-5 lg:flex-nowrap lg:pl-14 lg:pr-6">
             <Link
               href={`/${locale}/download`}
-              className="inline-flex h-12 items-center gap-2 bg-[#98e0bc] px-7 text-[15px] font-semibold tracking-[-0.01em] text-[#05100c] transition-colors hover:bg-[#c3f0d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ef0c8]"
+              className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap bg-[#98e0bc] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#05100c] transition-colors hover:bg-[#c3f0d9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ef0c8] xl:h-12 xl:px-6 xl:text-[15px]"
             >
               <span>{copy.primaryCta}</span>
             </Link>
             <Link
               href={`/${locale}/ecosystem`}
-              className="inline-flex items-center gap-1.5 border-b border-[rgba(238,244,240,0.42)] pb-1 text-[14px] font-medium text-[#eef4f0] transition-colors hover:border-[#98e0bc] hover:text-[#98e0bc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ef0c8]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b border-[rgba(238,244,240,0.42)] pb-1 text-[14px] font-medium text-[#eef4f0] transition-colors hover:border-[#98e0bc] hover:text-[#98e0bc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ef0c8]"
             >
               <span>{copy.secondaryCta}</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-[rgba(238,244,240,0.12)] px-5 py-4 sm:border-l sm:border-t-0 sm:px-8 lg:border-l-0 lg:px-7">
+          <div className="flex items-center justify-between gap-4 border-t border-[rgba(238,244,240,0.12)] px-5 py-4 sm:border-l sm:border-t-0 sm:px-8 lg:gap-5 lg:border-l-0 lg:px-5 xl:px-7">
             <button
               type="button"
               onClick={handleManualBlink}
               aria-label={copy.blinkAria}
-              className="inline-flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-[#d9b574] transition-colors hover:text-[#f0d399] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9b574]"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap text-[14px] font-semibold text-[#d9b574] transition-colors hover:text-[#f0d399] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9b574]"
             >
               <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{copy.blinkButton}</span>
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               <span
                 className="tabular-nums text-xs text-[#84a495]"
                 aria-label={`${copy.blinksLabel}: ${blinkCount}`}
@@ -169,7 +169,7 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-[rgba(238,244,240,0.12)] px-5 py-3 text-xs text-[#84a495] sm:px-8 lg:hidden">
+          <div className="flex items-center justify-between gap-4 border-t border-[rgba(238,244,240,0.12)] px-5 py-3 text-xs text-[#84a495] sm:col-span-2 sm:px-8 lg:hidden">
             <span className="font-display tabular-nums text-sm font-medium text-[#eef4f0]">
               {siteConfig.releases.windows.sizeLabel} <span className="font-sans text-xs font-normal text-[#84a495]">Rust</span>
             </span>
@@ -177,29 +177,35 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
               {siteConfig.releases.windows.ramLabel} <span className="font-sans text-xs font-normal text-[#84a495]">RAM</span>
             </span>
             <span className="font-display tabular-nums text-sm font-medium text-[#eef4f0]">
-              0 <span className="font-sans text-xs font-normal text-[#84a495]">trackers</span>
+              0 <span className="font-sans text-xs font-normal text-[#84a495]">{copy.trackersLabel}</span>
             </span>
           </div>
 
-          <div className="hidden items-baseline gap-2.5 px-6 py-5 lg:flex">
-            <span className="font-display tabular-nums text-2xl font-medium text-[#eef4f0]">
-              {siteConfig.releases.windows.sizeLabel}
-            </span>
-            <span className="text-xs text-[#84a495]">Rust</span>
+          <div className="hidden items-center px-5 py-5 lg:flex xl:px-6">
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
+              <span className="font-display tabular-nums text-xl font-medium text-[#eef4f0] xl:text-2xl">
+                {siteConfig.releases.windows.sizeLabel}
+              </span>
+              <span className="text-xs text-[#84a495]">Rust</span>
+            </div>
           </div>
 
-          <div className="hidden items-baseline gap-2.5 px-6 py-5 lg:flex">
-            <span className="font-display tabular-nums text-2xl font-medium text-[#eef4f0]">
-              {siteConfig.releases.windows.ramLabel}
-            </span>
-            <span className="text-xs text-[#84a495]">RAM</span>
+          <div className="hidden items-center px-5 py-5 lg:flex xl:px-6">
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
+              <span className="font-display tabular-nums text-xl font-medium text-[#eef4f0] xl:text-2xl">
+                {siteConfig.releases.windows.ramLabel}
+              </span>
+              <span className="text-xs text-[#84a495]">RAM</span>
+            </div>
           </div>
 
-          <div className="hidden items-baseline gap-2.5 px-6 py-5 lg:flex">
-            <span className="font-display tabular-nums text-2xl font-medium text-[#eef4f0]">
-              0
-            </span>
-            <span className="text-xs text-[#84a495]">trackers</span>
+          <div className="hidden items-center py-5 pl-5 pr-8 lg:flex xl:pl-6 xl:pr-14">
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
+              <span className="font-display tabular-nums text-xl font-medium text-[#eef4f0] xl:text-2xl">
+                0
+              </span>
+              <span className="text-xs text-[#84a495]">{copy.trackersLabel}</span>
+            </div>
           </div>
         </div>
       </div>

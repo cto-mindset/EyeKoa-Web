@@ -33,6 +33,7 @@ export interface LandingHeroCopy {
   autoBlinkOn: string;
   autoBlinkOff: string;
   blinksLabel: string;
+  trackersLabel: string;
   eyeAriaLabel: string;
   statesAriaLabel: string;
   meta: string;

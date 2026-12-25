@@ -15,6 +15,7 @@ export const landingUz: LandingDictionary = {
     autoBlinkOn: "Avto-pirpirash yoqilgan",
     autoBlinkOff: "Avto-pirpirash pauzada",
     blinksLabel: "Pirpirashlar",
+    trackersLabel: "trekerlar",
     eyeAriaLabel: "Interaktiv optik ko'z — pirpiratish uchun bosing yoki Enter tugmasini bosing",
     statesAriaLabel: "Optik pirpirash holatlari",
     meta: `${t.winSize} o'rnatgich · ${t.winRam} RAM · 100% lokal · Akkauntsiz`,
