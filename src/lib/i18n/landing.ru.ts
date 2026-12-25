@@ -1,9 +1,10 @@
 // Russian copy for EyeKoa-Web's 8-section flagship landing page and interactive feature labs.
 import type { LandingDictionary } from "@/lib/i18n/landingTypes";
+import { landingTokens as t } from "@/lib/i18n/landingConfigValues";
 
 export const landingRu: LandingDictionary = {
   hero: {
-    badge: "EyeKoa v0.1.0 · Windows доступна",
+    badge: `EyeKoa ${t.winVersion} · Windows доступна`,
     title: "Отдых для глаз. Не только для экрана.",
     subtitle:
       "Спокойный 20-20-20 помощник на Rust. Неблокирующий Dynamic Island для редакторов кода и локальная синхронизация Phone Sync по Wi-Fi против думскроллинга в перерывы.",
@@ -15,7 +16,8 @@ export const landingRu: LandingDictionary = {
     autoBlinkOff: "Авто-моргание пауза",
     blinksLabel: "Морганий",
     eyeAriaLabel: "Интерактивный оптический глаз — нажмите или клавишей Enter, чтобы моргнуть",
-    meta: "5.2 MB установщик · ~15 MB RAM · 100% локально · Без аккаунта",
+    statesAriaLabel: "Состояния оптического моргания",
+    meta: `${t.winSize} установщик · ${t.winRam} RAM · 100% локально · Без аккаунта`,
     states: {
       strain: {
         label: "Цифровая усталость",
@@ -165,7 +167,7 @@ export const landingRu: LandingDictionary = {
         "Переключайте режимы и проверьте удержание 5 секунд для пропуска. Раннее отпускание сбрасывает кольцо на ноль.",
       modeSelectorLabel: "Режим строгости перерыва",
       activeStateLabel: "Перерыв активен — посмотрите вдаль",
-      skippedStateLabel: "Перерыв намеренно пропущен (skipped)",
+      skippedStateLabel: "Перерыв намеренно пропущен",
       lockedNotice: "В режиме Uncompromising пропуск недоступен до окончания таймера.",
       mildSkipBtn: "Пропустить сразу",
       strictHoldBtn: "Удерживайте 5с для пропуска",
@@ -216,8 +218,8 @@ export const landingRu: LandingDictionary = {
     subtitle:
       "Без выдуманных отзывов, накрученных счётчиков и медицинских обещаний — только измеренный вес, исследования и прозрачный план.",
     metrics: [
-      { value: "5.2 MB", label: "Установщик", detail: "Нативный Rust/Tauri v0.1.0" },
-      { value: "~15 MB", label: "Память в простое", detail: "Тихо работает рядом с IDE" },
+      { value: t.winSize, label: "Установщик", detail: `Нативный Rust/Tauri ${t.winVersion}` },
+      { value: t.winRam, label: "Память в простое", detail: "Тихо работает рядом с IDE" },
       { value: "0", label: "Облачных трекеров", detail: "100% локальные настройки" },
       { value: "3", label: "Языка", detail: "Английский, узбекский и русский" },
       { value: "6", label: "Офлайн-шрифтов", detail: "Встроены без CDN-запросов" },
@@ -259,19 +261,19 @@ export const landingRu: LandingDictionary = {
         id: "phone-sync-timeline",
         question: "Когда выйдет Phone Sync v2 для Android и iOS?",
         answer:
-          "Windows v0.1.0 уже доступна. Сборки macOS запланированы на 2027 Q1, а Android и iOS Phone Sync v2 — на 2027 Q2.",
+          `Windows ${t.winVersion} уже доступна. Сборки macOS запланированы на ${t.macosTarget}, а Android и iOS Phone Sync v2 — на ${t.mobileTarget}.`,
       },
       {
         id: "pricing-google-pay",
         question: "Сколько стоит EyeKoa и будут ли работать Google Pay / Apple Pay?",
         answer:
-          "EyeKoa Desktop бесплатна навсегда. Companion Pro (с Phone Sync v2) планируется как разовая Early Bird лицензия за $15. После включения оплаты Paddle Express Checkout обеспечит Google Pay, Apple Pay и карты.",
+          `EyeKoa Desktop бесплатна навсегда. Companion Pro (с Phone Sync v2) планируется как разовая Early Bird лицензия за ${t.proPrice}. После включения оплаты Paddle Express Checkout обеспечит Google Pay, Apple Pay и карты.`,
       },
       {
         id: "refund-policy",
         question: "Какая политика возврата для Companion Pro?",
         answer:
-          "Для покупок Companion Pro действует 14-дневная гарантия возврата. Напишите на hello@eyekoa.com с чеком, и мы быстро оформим возврат.",
+          `Для покупок Companion Pro действует ${t.refundDays}-дневная гарантия возврата. Напишите на ${t.contactEmail} с чеком, и мы быстро оформим возврат.`,
       },
     ],
   },
@@ -279,7 +281,7 @@ export const landingRu: LandingDictionary = {
     title: "Подарите глазам более спокойный ритм уже сегодня",
     subtitle:
       "Начните бесплатно на Windows меньше чем за минуту или посмотрите предложение Companion Pro Early Bird до выхода Phone Sync v2.",
-    primaryCta: "Скачать Windows v0.1.0",
+    primaryCta: `Скачать Windows ${t.winVersion}`,
     secondaryCta: "Цены и Early Bird",
     waitlistNote: "Форма Early Bird листа ожидания откроется здесь после запуска приёма заявок — без спама.",
     koaAlt: "Koa спокойно выглядывает над карточкой загрузки EyeKoa",

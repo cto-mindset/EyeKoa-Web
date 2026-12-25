@@ -34,6 +34,7 @@ export interface LandingHeroCopy {
   autoBlinkOff: string;
   blinksLabel: string;
   eyeAriaLabel: string;
+  statesAriaLabel: string;
   meta: string;
   states: Record<
     EyeAtmosphereMode,

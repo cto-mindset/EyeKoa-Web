@@ -1,9 +1,10 @@
 // Uzbek copy for EyeKoa-Web's 8-section flagship landing page and interactive feature labs.
 import type { LandingDictionary } from "@/lib/i18n/landingTypes";
+import { landingTokens as t } from "@/lib/i18n/landingConfigValues";
 
 export const landingUz: LandingDictionary = {
   hero: {
-    badge: "EyeKoa v0.1.0 · Windows tayyor",
+    badge: `EyeKoa ${t.winVersion} · Windows tayyor`,
     title: "Ko'zingizga dam bering. Faqat kompyuterga emas.",
     subtitle:
       "Rust'da qurilgan sokin 20-20-20 ko'z hamrohi. Dasturlash muhiti uchun fokusni buzmaydigan Dynamic Island va tanaffusda doomscrolling'ni to'xtatadigan lokal Wi-Fi Phone Sync.",
@@ -15,7 +16,8 @@ export const landingUz: LandingDictionary = {
     autoBlinkOff: "Avto-pirpirash pauzada",
     blinksLabel: "Pirpirashlar",
     eyeAriaLabel: "Interaktiv optik ko'z — pirpiratish uchun bosing yoki Enter tugmasini bosing",
-    meta: "5.2 MB o'rnatgich · ~15 MB RAM · 100% lokal · Akkauntsiz",
+    statesAriaLabel: "Optik pirpirash holatlari",
+    meta: `${t.winSize} o'rnatgich · ${t.winRam} RAM · 100% lokal · Akkauntsiz`,
     states: {
       strain: {
         label: "Raqamli zo'riqish",
@@ -165,7 +167,7 @@ export const landingUz: LandingDictionary = {
         "Rejimlarni almashtiring va haqiqiy 5 soniyalik bosib turib o'tkazishni sinang. Erta qo'yib yuborish halqani nolga qaytaradi.",
       modeSelectorLabel: "Tanaffus qat'iyligi rejimi",
       activeStateLabel: "Tanaffus faol — 6 m uzoqqa qarang",
-      skippedStateLabel: "Tanaffus ongli ravishda o'tkazildi (skipped)",
+      skippedStateLabel: "Tanaffus ongli ravishda o'tkazib yuborildi",
       lockedNotice: "Uncompromising rejimida taymer tugaguncha o'tkazish yopiq.",
       mildSkipBtn: "Darhol o'tkazish",
       strictHoldBtn: "O'tkazish uchun 5s bosing",
@@ -216,8 +218,8 @@ export const landingUz: LandingDictionary = {
     subtitle:
       "O'ylab topilgan izohlar, shishirilgan raqamlar yoki bo'rttirilgan tibbiy va'dalar yo'q — faqat o'lchangan hajm, tadqiqotlar va halol yo'l xaritasi.",
     metrics: [
-      { value: "5.2 MB", label: "O'rnatgich hajmi", detail: "Native Rust/Tauri v0.1.0" },
-      { value: "~15 MB", label: "Bo'sh RAM", detail: "Og'ir IDE yonida yengil ishlaydi" },
+      { value: t.winSize, label: "O'rnatgich hajmi", detail: `Native Rust/Tauri ${t.winVersion}` },
+      { value: t.winRam, label: "Bo'sh RAM", detail: "Og'ir IDE yonida yengil ishlaydi" },
       { value: "0", label: "Bulut trekerlari", detail: "100% lokal sozlamalar" },
       { value: "3", label: "Tillar", detail: "Ingliz, O'zbek va Rus" },
       { value: "6", label: "Oflayn shriftlar", detail: "CDN'siz ichki paket" },
@@ -259,19 +261,19 @@ export const landingUz: LandingDictionary = {
         id: "phone-sync-timeline",
         question: "Android va iOS Phone Sync v2 qachon chiqadi?",
         answer:
-          "Windows v0.1.0 bugun mavjud. macOS imzolangan versiyasi 2027 Q1 ga, Android va iOS Phone Sync v2 esa 2027 Q2 ga rejalashtirilgan.",
+          `Windows ${t.winVersion} bugun mavjud. macOS imzolangan versiyasi ${t.macosTarget} ga, Android va iOS Phone Sync v2 esa ${t.mobileTarget} ga rejalashtirilgan.`,
       },
       {
         id: "pricing-google-pay",
         question: "EyeKoa narxi qancha va Google Pay / Apple Pay ishlaydimi?",
         answer:
-          "EyeKoa Desktop abadiy bepul. Companion Pro (Phone Sync v2 va qo'shimchalar) bir martalik $15 Early Bird litsenziya sifatida rejalashtirilgan. To'lovlar yoqilgach Paddle Express Checkout orqali Google Pay, Apple Pay va kartalar qabul qilinadi.",
+          `EyeKoa Desktop abadiy bepul. Companion Pro (Phone Sync v2 va qo'shimchalar) bir martalik ${t.proPrice} Early Bird litsenziya sifatida rejalashtirilgan. To'lovlar yoqilgach Paddle Express Checkout orqali Google Pay, Apple Pay va kartalar qabul qilinadi.`,
       },
       {
         id: "refund-policy",
         question: "Companion Pro uchun pulni qaytarish siyosati qanday?",
         answer:
-          "Barcha Companion Pro xaridlari 14 kunlik qaytarish siyosati bilan himoyalangan. Chekingiz bilan hello@eyekoa.com manziliga yozsangiz, tezda hal qilib beramiz.",
+          `Barcha Companion Pro xaridlari ${t.refundDays} kunlik qaytarish siyosati bilan himoyalangan. Chekingiz bilan ${t.contactEmail} manziliga yozsangiz, tezda hal qilib beramiz.`,
       },
     ],
   },
@@ -279,7 +281,7 @@ export const landingUz: LandingDictionary = {
     title: "Ko'zingizga bugunoq sokin ritm bering",
     subtitle:
       "Windows uchun bir daqiqadan kam vaqtda bepul boshlang yoki Phone Sync v2 chiqishidan oldin Early Bird taklifini ko'ring.",
-    primaryCta: "Windows v0.1.0 yuklab olish",
+    primaryCta: `Windows ${t.winVersion} yuklab olish`,
     secondaryCta: "Narxlar va Early Bird",
     waitlistNote: "Early Bird kutish ro'yxati forma jonli yoqilganda shu yerda ochiladi — spamsiz.",
     koaAlt: "Yuklab olish kartasi ustidan sokin mo'ralayotgan Koa",

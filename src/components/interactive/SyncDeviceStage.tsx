@@ -49,22 +49,26 @@ export interface SyncDeviceStageProps {
 }
 
 export function SyncDeviceStage({ copy = landingEn.sync, className }: SyncDeviceStageProps) {
-  const [secondsLeft, setSecondsLeft] = useState(BREAK_DURATION_SECONDS);
-  const [isRunning, setIsRunning] = useState(false);
+  const [timer, setTimer] = useState({
+    secondsLeft: BREAK_DURATION_SECONDS,
+    isRunning: false,
+  });
   const [shielded, setShielded] = useState<Record<SyncAppId, boolean>>({ ...INITIAL_SHIELDED });
+
+  const { secondsLeft, isRunning } = timer;
 
   useEffect(() => {
     if (!isRunning) return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setIsRunning(false);
-          return 0;
+    const interval = window.setInterval(() => {
+      setTimer((prev) => {
+        if (!prev.isRunning) return prev;
+        if (prev.secondsLeft <= 1) {
+          return { secondsLeft: 0, isRunning: false };
         }
-        return prev - 1;
+        return { secondsLeft: prev.secondsLeft - 1, isRunning: true };
       });
     }, TICK_INTERVAL_MS);
-    return () => window.clearInterval(timer);
+    return () => window.clearInterval(interval);
   }, [isRunning]);
 
   const formatted = formatTimer(secondsLeft);
@@ -82,17 +86,16 @@ export function SyncDeviceStage({ copy = landingEn.sync, className }: SyncDevice
   };
 
   const handleToggleRun = () => {
-    if (isComplete) {
-      setSecondsLeft(BREAK_DURATION_SECONDS);
-      setIsRunning(true);
-      return;
-    }
-    setIsRunning((prev) => !prev);
+    setTimer((prev) => {
+      if (prev.secondsLeft === 0) {
+        return { secondsLeft: BREAK_DURATION_SECONDS, isRunning: true };
+      }
+      return { ...prev, isRunning: !prev.isRunning };
+    });
   };
 
   const handleReset = () => {
-    setIsRunning(false);
-    setSecondsLeft(BREAK_DURATION_SECONDS);
+    setTimer({ secondsLeft: BREAK_DURATION_SECONDS, isRunning: false });
   };
 
   return (

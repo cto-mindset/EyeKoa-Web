@@ -67,7 +67,7 @@ export function FeatureLabSection({ copy }: FeatureLabSectionProps) {
         <div
           role="tablist"
           aria-label={copy.title}
-          className="inline-flex max-w-full flex-wrap gap-1.5 rounded-full border border-[var(--ek-card-border-strong)] bg-[var(--ek-card)] p-1.5"
+          className="inline-flex max-w-full flex-wrap gap-1.5 rounded-3xl border border-[var(--ek-card-border-strong)] bg-[var(--ek-card)] p-1.5 sm:rounded-full"
         >
           {LAB_TABS.map(({ id, icon: Icon }, index) => {
             const selected = activeTab === id;

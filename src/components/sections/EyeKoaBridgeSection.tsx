@@ -14,13 +14,13 @@ interface GallerySlot {
 
 // Balanced 12-column asymmetric gallery showcasing all 7 story poses without orphan slots.
 const GALLERY_SLOTS: readonly GallerySlot[] = [
-  { id: "REST", span: "md:col-span-7", horizontal: true },
-  { id: "PEEK", span: "md:col-span-5" },
+  { id: "REST", span: "sm:col-span-12 md:col-span-7", horizontal: true },
+  { id: "PEEK", span: "sm:col-span-12 md:col-span-5" },
   { id: "LOOK_FAR", span: "sm:col-span-6 lg:col-span-4" },
   { id: "PAUSE", span: "sm:col-span-6 lg:col-span-4" },
   { id: "PHONE_REST", span: "sm:col-span-12 lg:col-span-4" },
-  { id: "STRICT_BLOCK", span: "md:col-span-6", horizontal: true },
-  { id: "REWARD", span: "md:col-span-6", horizontal: true },
+  { id: "STRICT_BLOCK", span: "sm:col-span-12 md:col-span-6", horizontal: true },
+  { id: "REWARD", span: "sm:col-span-12 md:col-span-6", horizontal: true },
 ];
 
 export interface EyeKoaBridgeSectionProps {
@@ -113,7 +113,9 @@ export function EyeKoaBridgeSection({ copy }: EyeKoaBridgeSectionProps) {
                   <div
                     className={cn(
                       "shrink-0 overflow-hidden rounded-2xl border border-[var(--ek-card-border)] bg-[#0c1914]",
-                      horizontal ? "w-full sm:h-40 sm:w-40" : "aspect-square w-full max-w-[240px] self-center sm:max-w-none",
+                      horizontal
+                        ? "aspect-square w-full sm:h-40 sm:w-40"
+                        : "aspect-square w-full max-w-[240px] self-center sm:max-w-none",
                     )}
                   >
                     <Image

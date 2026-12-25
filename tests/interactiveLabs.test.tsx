@@ -91,6 +91,8 @@ describe("StrictModeHoldLab", () => {
     expect(progressMeter).toHaveAttribute("data-progress", "0");
 
     fireEvent.pointerDown(holdButton);
+    expect(holdButton.className).toContain("bg-[var(--ek-mint)]");
+    expect(holdButton.className).not.toContain("hover:bg-[var(--ek-sage)]");
     act(() => {
       vi.advanceTimersByTime(2000);
     });
@@ -147,16 +149,24 @@ describe("SyncDeviceStage", () => {
     vi.useRealTimers();
   });
 
-  it("toggles aria-pressed on app shield chips", () => {
-    render(<SyncDeviceStage />);
+  it("toggles aria-pressed on app shield chips and updates smartphone preview rows", () => {
+    const { container } = render(<SyncDeviceStage />);
 
     for (const appName of ["Instagram", "Telegram", "TikTok", "YouTube"]) {
+      const appId = appName.toLowerCase();
       const chip = screen.getByRole("button", { name: appName });
+      const phoneRow = container.querySelector(`[data-phone-app="${appId}"]`);
+
       expect(chip).toHaveAttribute("aria-pressed", "true");
+      expect(phoneRow).toHaveAttribute("data-shielded", "true");
+
       fireEvent.click(chip);
       expect(chip).toHaveAttribute("aria-pressed", "false");
+      expect(phoneRow).toHaveAttribute("data-shielded", "false");
+
       fireEvent.click(chip);
       expect(chip).toHaveAttribute("aria-pressed", "true");
+      expect(phoneRow).toHaveAttribute("data-shielded", "true");
     }
   });
 

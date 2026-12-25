@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
 import { usePreferencesStore } from "@/store/usePreferencesStore";
 
 interface ThemeProviderProps {
@@ -34,5 +35,5 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     }
   }, [theme, font, hydrated]);
 
-  return <>{children}</>;
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

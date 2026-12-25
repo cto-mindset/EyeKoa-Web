@@ -56,7 +56,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html data-scroll-behavior="smooth" lang={LOCALE_HTML_LANG[locale]} suppressHydrationWarning >
+    <html data-scroll-behavior="smooth" lang={LOCALE_HTML_LANG[locale]} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-[var(--ek-void)] text-[var(--ek-text)]">
         <ThemeProvider>
           <a

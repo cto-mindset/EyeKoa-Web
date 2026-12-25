@@ -1,6 +1,7 @@
 // Flagship Hero section inside the permanent Obsidian Optical Chamber with blink-reactive aura.
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Eye, Pause, Play, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -8,7 +9,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { LandingHeroCopy } from "@/lib/i18n/landingTypes";
 import { useEyeBlinkStore } from "@/store/useEyeBlinkStore";
 import { EyeSceneCanvas } from "@/components/three/EyeSceneCanvas";
-import type { EyeAtmosphereMode } from "@/components/three/blinkMath";
+import { nextAtmosphereMode, type EyeAtmosphereMode } from "@/components/three/blinkMath";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 
@@ -25,10 +26,17 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
   const autoBlinkEnabled = useEyeBlinkStore((state) => state.autoBlinkEnabled);
   const triggerBlink = useEyeBlinkStore((state) => state.triggerBlink);
   const setAutoBlinkEnabled = useEyeBlinkStore((state) => state.setAutoBlinkEnabled);
+  const [manualAnnouncement, setManualAnnouncement] = useState("");
 
   const activeState = copy.states[mode];
   const isSanctuary = mode === "sanctuary";
   const isReset = mode === "reset";
+
+  const handleManualBlink = () => {
+    const nextState = copy.states[nextAtmosphereMode(mode)];
+    setManualAnnouncement(`${nextState.label}: ${nextState.caption}`);
+    triggerBlink("button");
+  };
 
   return (
     <section
@@ -74,7 +82,7 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
           <div
             className="flex flex-wrap items-center justify-center gap-2"
             role="list"
-            aria-label="Optical blink narrative states"
+            aria-label={copy.statesAriaLabel}
           >
             {STATE_ORDER.map((stateKey) => {
               const isCurrent = mode === stateKey;
@@ -109,13 +117,13 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
             })}
           </div>
 
-          <p
-            role="status"
-            aria-live="polite"
-            className="min-h-[1.5rem] max-w-xl text-sm text-[#a2c5b3]"
-          >
+          <p className="min-h-[1.5rem] max-w-xl text-sm text-[#a2c5b3]">
             {activeState.caption}
           </p>
+          {/* Announces only explicit manual blinks so auto-rotation never interrupts screen readers */}
+          <span role="status" aria-live="polite" className="sr-only">
+            {manualAnnouncement}
+          </span>
         </div>
 
         {/* Crisp SSR H1 headline + subtitle */}
@@ -131,7 +139,14 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
 
         {/* Primary & Secondary CTAs + Blink Controls */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link href={`/${locale}/download`} className={buttonClasses("primary", "lg")}>
+          <Link
+            href={`/${locale}/download`}
+            className={buttonClasses(
+              "primary",
+              "lg",
+              "bg-[#74b293] text-[#08120e] hover:bg-[#a7d5bc] focus-visible:ring-[#9ef0c8] focus-visible:ring-offset-[#0a1410]",
+            )}
+          >
             {copy.primaryCta}
           </Link>
           <Link
@@ -139,7 +154,7 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
             className={buttonClasses(
               "secondary",
               "lg",
-              "border-[rgba(164,210,183,0.34)] bg-[rgba(25,52,41,0.56)] text-[#def2e7] hover:bg-[#1d3a2e]",
+              "border-[rgba(164,210,183,0.34)] bg-[rgba(25,52,41,0.56)] text-[#def2e7] hover:bg-[#1d3a2e] focus-visible:ring-[#9ef0c8] focus-visible:ring-offset-[#0a1410]",
             )}
           >
             {copy.secondaryCta}
@@ -149,7 +164,7 @@ export function HeroSection({ locale, copy }: HeroSectionProps) {
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs">
           <button
             type="button"
-            onClick={() => triggerBlink("button")}
+            onClick={handleManualBlink}
             aria-label={copy.blinkAria}
             className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[rgba(158,240,200,0.38)] bg-[rgba(29,58,46,0.72)] px-4 py-1.5 font-medium text-[#def2e7] transition-colors hover:border-[#9ef0c8] hover:bg-[#2d5846] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ef0c8]"
           >

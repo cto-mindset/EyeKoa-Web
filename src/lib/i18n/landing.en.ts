@@ -1,9 +1,10 @@
 // English copy for EyeKoa-Web's 8-section flagship landing page and interactive feature labs.
 import type { LandingDictionary } from "@/lib/i18n/landingTypes";
+import { landingTokens as t } from "@/lib/i18n/landingConfigValues";
 
 export const landingEn: LandingDictionary = {
   hero: {
-    badge: "EyeKoa v0.1.0 · Windows Live",
+    badge: `EyeKoa ${t.winVersion} · Windows Live`,
     title: "Rest your eyes. Not just your desktop.",
     subtitle:
       "A calm 20-20-20 eye-care companion built in Rust. Non-blocking Dynamic Island reminders for coding apps, and upcoming local Wi-Fi Phone Sync that keeps breaks free of doomscrolling.",
@@ -15,7 +16,8 @@ export const landingEn: LandingDictionary = {
     autoBlinkOff: "Auto-blink paused",
     blinksLabel: "Blinks",
     eyeAriaLabel: "Interactive optical eye — click, tap, or press Enter to blink",
-    meta: "5.2 MB installer · ~15 MB RAM · 100% local · No account",
+    statesAriaLabel: "Optical blink narrative states",
+    meta: `${t.winSize} installer · ${t.winRam} RAM · 100% local · No account`,
     states: {
       strain: {
         label: "Digital Strain",
@@ -216,8 +218,8 @@ export const landingEn: LandingDictionary = {
     subtitle:
       "No invented testimonials, no inflated user counters, and no medical hype — only measured footprint, published research, and an honest roadmap.",
     metrics: [
-      { value: "5.2 MB", label: "Installer size", detail: "Native Rust/Tauri v0.1.0 build" },
-      { value: "~15 MB", label: "Idle RAM", detail: "Runs quietly beside heavy IDEs" },
+      { value: t.winSize, label: "Installer size", detail: `Native Rust/Tauri ${t.winVersion} build` },
+      { value: t.winRam, label: "Idle RAM", detail: "Runs quietly beside heavy IDEs" },
       { value: "0", label: "Cloud trackers", detail: "100% local analytics & prefs" },
       { value: "3", label: "Languages", detail: "English, Uzbek, and Russian" },
       { value: "6", label: "Offline fonts", detail: "Bundled locally, zero CDN calls" },
@@ -259,19 +261,19 @@ export const landingEn: LandingDictionary = {
         id: "phone-sync-timeline",
         question: "When does Android and iOS Phone Sync v2 launch?",
         answer:
-          "Windows v0.1.0 is live today. macOS notarized builds are planned for 2027 Q1, followed by Android and iOS Phone Sync v2 in 2027 Q2. Join the Early Bird waitlist to be notified first.",
+          `Windows ${t.winVersion} is live today. macOS notarized builds are planned for ${t.macosTarget}, followed by Android and iOS Phone Sync v2 in ${t.mobileTarget}. Join the Early Bird waitlist to be notified first.`,
       },
       {
         id: "pricing-google-pay",
         question: "How much does EyeKoa cost and will Google Pay / Apple Pay work?",
         answer:
-          "EyeKoa Desktop is free forever. Companion Pro (unlocking Phone Sync v2 and multi-device extras) is planned as a $15 Early Bird one-time license. Checkout runs through Paddle Billing Express Checkout supporting Google Pay, Apple Pay, and major cards once live billing is enabled.",
+          `EyeKoa Desktop is free forever. Companion Pro (unlocking Phone Sync v2 and multi-device extras) is planned as a ${t.proPrice} Early Bird one-time license. Checkout runs through Paddle Billing Express Checkout supporting Google Pay, Apple Pay, and major cards once live billing is enabled.`,
       },
       {
         id: "refund-policy",
         question: "What is your refund policy for Companion Pro?",
         answer:
-          "Companion Pro purchases are covered by a straightforward 14-day refund policy. Email hello@eyekoa.com with your receipt and we will take care of it promptly.",
+          `Companion Pro purchases are covered by a straightforward ${t.refundDays}-day refund policy. Email ${t.contactEmail} with your receipt and we will take care of it promptly.`,
       },
     ],
   },
@@ -279,7 +281,7 @@ export const landingEn: LandingDictionary = {
     title: "Give your eyes a calmer rhythm today",
     subtitle:
       "Start free on Windows in under a minute, or explore the Companion Pro Early Bird offer before Phone Sync v2 arrives.",
-    primaryCta: "Download Windows v0.1.0",
+    primaryCta: `Download Windows ${t.winVersion}`,
     secondaryCta: "View Pricing & Early Bird",
     waitlistNote: "Early Bird waitlist notifications open here once live sign-up launches — zero spam, unsubscribe anytime.",
     koaAlt: "Koa peeking peacefully above the EyeKoa download invitation card",

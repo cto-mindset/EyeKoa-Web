@@ -191,10 +191,11 @@ export function StrictModeHoldLab({ copy = landingEn.featureLab.strict }: Strict
                 onKeyUp={handleKeyUp}
                 onBlur={cancelHold}
                 className={cn(
-                  "inline-flex min-h-12 cursor-pointer touch-none select-none items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors",
-                  "border border-[var(--ek-mint)] bg-[var(--ek-forest)] text-[var(--ek-sprout)] hover:bg-[var(--ek-sage)]",
+                  "inline-flex min-h-12 cursor-pointer touch-none select-none items-center gap-2 rounded-full border border-[var(--ek-mint)] px-6 py-3 text-sm font-semibold transition-colors",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
-                  isHolding && "bg-[var(--ek-mint)] text-[var(--ek-btn-text)]",
+                  isHolding
+                    ? "bg-[var(--ek-mint)] text-[var(--ek-btn-text)] hover:bg-[var(--ek-mint)]"
+                    : "bg-[var(--ek-forest)] text-[var(--ek-sprout)] hover:bg-[var(--ek-sage)]",
                 )}
               >
                 <ShieldAlert className="h-4 w-4" aria-hidden="true" />
