@@ -19,24 +19,27 @@ async function getInitializedPaddle(config: PaddleAdapterConfig): Promise<Paddle
   }
 
   cachedInitKey = initKey;
-  cachedPaddlePromise = (async () => {
+  const pendingPromise = (async () => {
     const { initializePaddle } = await import("@paddle/paddle-js");
     return initializePaddle({
       environment: config.environment,
       token: config.clientToken,
     });
   })();
+  cachedPaddlePromise = pendingPromise;
 
   try {
-    const instance = await cachedPaddlePromise;
-    if (!instance) {
+    const instance = await pendingPromise;
+    if (!instance && cachedInitKey === initKey && cachedPaddlePromise === pendingPromise) {
       cachedPaddlePromise = null;
       cachedInitKey = null;
     }
     return instance;
   } catch (error) {
-    cachedPaddlePromise = null;
-    cachedInitKey = null;
+    if (cachedInitKey === initKey && cachedPaddlePromise === pendingPromise) {
+      cachedPaddlePromise = null;
+      cachedInitKey = null;
+    }
     throw error;
   }
 }
@@ -80,12 +83,15 @@ export class PaddleExpressAdapter implements PaymentAdapter {
         };
       }
 
+      // Paddle Checkout supports "en" and "ru" (not "uz"); fall back to "en" for Uzbek.
+      const paddleLocale = request.locale === "ru" ? "ru" : "en";
+
       paddle.Checkout.open({
         items: [{ priceId: this.config.priceId, quantity: 1 }],
         ...(request.customerEmail ? { customer: { email: request.customerEmail } } : {}),
         settings: {
           variant: "express",
-          locale: request.locale,
+          locale: paddleLocale,
         },
       });
 

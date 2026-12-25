@@ -35,6 +35,11 @@ export function EarlyBirdModal({ id, open, locale, onClose, copy }: EarlyBirdMod
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +56,7 @@ export function EarlyBirdModal({ id, open, locale, onClose, copy }: EarlyBirdMod
     function handleKeyDown(event: KeyboardEvent): void {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -81,7 +86,7 @@ export function EarlyBirdModal({ id, open, locale, onClose, copy }: EarlyBirdMod
       document.body.style.overflow = previousOverflow;
       previousFocusRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>

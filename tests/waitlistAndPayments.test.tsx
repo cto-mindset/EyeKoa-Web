@@ -81,7 +81,16 @@ describe("GET /api/health and payment adapters", () => {
     expect(mockCheckoutOpen).toHaveBeenCalledWith({
       items: [{ priceId: "pri_pro_15", quantity: 1 }],
       customer: { email: "dev@eyekoa.example" },
-      settings: { variant: "express", locale: "uz" },
+      settings: { variant: "express", locale: "en" },
+    });
+
+    await paddle.openCheckout({
+      planId: "companion_pro",
+      locale: "ru",
+    });
+    expect(mockCheckoutOpen).toHaveBeenLastCalledWith({
+      items: [{ priceId: "pri_pro_15", quantity: 1 }],
+      settings: { variant: "express", locale: "ru" },
     });
   });
 
@@ -120,6 +129,7 @@ describe("GET /api/health and payment adapters", () => {
 
     fireEvent.click(submitBtn);
     expect(await screen.findByRole("alert")).toHaveTextContent(/42s/);
+    expect(emailInput).toHaveAttribute("aria-invalid", "false");
 
     fireEvent.click(submitBtn);
     expect(await screen.findByRole("alert")).toHaveTextContent(/unreachable/i);

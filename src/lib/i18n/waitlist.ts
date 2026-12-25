@@ -1,5 +1,6 @@
 // Localized waitlist form, error feedback, and Early Bird reservation modal copy (en, uz, ru).
 import type { Locale } from "@/lib/i18n/config";
+import { pagesTokens as t } from "@/lib/i18n/pagesConfigValues";
 
 export type WaitlistPlatform = "windows" | "macos" | "android" | "ios" | "all";
 
@@ -62,7 +63,7 @@ export const waitlistEn: WaitlistCopy = {
     networkError:
       "Connection interrupted before saving. Check your connection and try again, or email us directly.",
   },
-  contactLinkLabel: "Email hello@eyekoa.com",
+  contactLinkLabel: `Email ${t.contactEmail}`,
   modal: {
     badge: "Early Bird Preview",
     title: "Reserve Companion Pro Early Bird",
@@ -72,7 +73,7 @@ export const waitlistEn: WaitlistCopy = {
     paymentNote:
       "When live billing activates, Paddle Billing Express Checkout will support Google Pay, Apple Pay, and major cards.",
     closeLabel: "Close Early Bird modal",
-    directContactLabel: "Questions? Email hello@eyekoa.com",
+    directContactLabel: `Questions? Email ${t.contactEmail}`,
   },
 };
 
@@ -104,7 +105,7 @@ export const waitlistUz: WaitlistCopy = {
     networkError:
       "Ulanish uzilib qoldi. Internetni tekshirib qayta urining yoki bevosita email yozing.",
   },
-  contactLinkLabel: "hello@eyekoa.com ga yozish",
+  contactLinkLabel: `${t.contactEmail} ga yozish`,
   modal: {
     badge: "Early Bird oldindan ko'rish",
     title: "Companion Pro Early Bird ni band qilish",
@@ -114,7 +115,7 @@ export const waitlistUz: WaitlistCopy = {
     paymentNote:
       "Jonli to'lov yoqilganda Paddle Billing Express Checkout Google Pay, Apple Pay va bank kartalarini qo'llab-quvvatlaydi.",
     closeLabel: "Early Bird oynasini yopish",
-    directContactLabel: "Savol bormi? hello@eyekoa.com",
+    directContactLabel: `Savol bormi? ${t.contactEmail}`,
   },
 };
 
@@ -146,7 +147,7 @@ export const waitlistRu: WaitlistCopy = {
     networkError:
       "Соединение прервалось. Проверьте сеть и попробуйте снова или напишите нам напрямую.",
   },
-  contactLinkLabel: "Написать на hello@eyekoa.com",
+  contactLinkLabel: `Написать на ${t.contactEmail}`,
   modal: {
     badge: "Early Bird Preview",
     title: "Забронировать Companion Pro Early Bird",
@@ -156,7 +157,7 @@ export const waitlistRu: WaitlistCopy = {
     paymentNote:
       "После запуска оплаты Paddle Billing Express Checkout поддержит Google Pay, Apple Pay и банковские карты.",
     closeLabel: "Закрыть окно Early Bird",
-    directContactLabel: "Вопросы? hello@eyekoa.com",
+    directContactLabel: `Вопросы? ${t.contactEmail}`,
   },
 };
 

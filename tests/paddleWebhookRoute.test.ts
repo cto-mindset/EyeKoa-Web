@@ -89,6 +89,28 @@ describe("POST /api/webhooks/paddle", () => {
     });
   });
 
+  it("deduplicates concurrent webhook deliveries atomically via claim()", async () => {
+    const rawBody = JSON.stringify({
+      event_id: "evt_concurrent_01",
+      event_type: "transaction.completed",
+    });
+
+    const [resA, resB] = await Promise.all([
+      POST(buildSignedWebhookRequest(rawBody)),
+      POST(buildSignedWebhookRequest(rawBody)),
+    ]);
+
+    expect(resA.status).toBe(200);
+    expect(resB.status).toBe(200);
+
+    const bodies = [
+      (await resA.json()) as { received: boolean; eventId: string; duplicate?: boolean },
+      (await resB.json()) as { received: boolean; eventId: string; duplicate?: boolean },
+    ];
+    expect(bodies.filter((b) => b.duplicate === undefined)).toHaveLength(1);
+    expect(bodies.filter((b) => b.duplicate === true)).toHaveLength(1);
+  });
+
   it("handles subscription.activated and subscription.canceled hooks cleanly", async () => {
     for (const eventType of ["subscription.activated", "subscription.canceled"] as const) {
       const eventId = `evt_${eventType}`;

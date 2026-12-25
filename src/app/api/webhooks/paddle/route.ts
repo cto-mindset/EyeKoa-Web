@@ -70,15 +70,24 @@ export async function POST(request: Request): Promise<NextResponse> {
   const { event_id: eventId, event_type: eventType } = parsedPayload.data;
   const idempotencyStore = getDefaultIdempotencyStore();
 
-  if (await idempotencyStore.has(eventId)) {
+  const claimed = await idempotencyStore.claim(eventId);
+  if (!claimed) {
     return NextResponse.json(
       { received: true, eventId, duplicate: true },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
 
-  await idempotencyStore.record(eventId);
-  handleVerifiedEvent(eventType, eventId);
+  try {
+    handleVerifiedEvent(eventType, eventId);
+  } catch {
+    await idempotencyStore.release(eventId);
+    console.error(`Paddle webhook handler error: event_type=${eventType} event_id=${eventId}`);
+    return NextResponse.json(
+      { error: "webhook_processing_error" },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   return NextResponse.json(
     { received: true, eventId },

@@ -26,7 +26,7 @@ const PLATFORM_OPTIONS: WaitlistPlatform[] = ["all", "macos", "android", "ios", 
 const BASIC_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface FormFeedback {
-  kind: "error" | "unavailable";
+  kind: "validation" | "rate_limit" | "unavailable";
   message: string;
 }
 
@@ -38,14 +38,14 @@ function resolveWaitlistError(
 ): FormFeedback {
   if (status === 400) {
     return {
-      kind: "error",
+      kind: errorCode === "invalid_json" ? "unavailable" : "validation",
       message: errorCode === "invalid_json" ? strings.errors.invalidJson : strings.errors.invalidEmail,
     };
   }
   if (status === 429) {
     const retrySec = Number.parseInt(retryAfterHeader ?? "", 10);
     return {
-      kind: "error",
+      kind: "rate_limit",
       message:
         Number.isFinite(retrySec) && retrySec > 0
           ? strings.errors.rateLimitedWait.replace("{seconds}", String(retrySec))
@@ -107,7 +107,7 @@ export function WaitlistForm({
     const trimmedEmail = email.trim();
     if (!trimmedEmail || trimmedEmail.length > 254 || !BASIC_EMAIL_REGEX.test(trimmedEmail)) {
       setSubmitted(false);
-      setFeedback({ kind: "error", message: strings.errors.invalidEmail });
+      setFeedback({ kind: "validation", message: strings.errors.invalidEmail });
       return;
     }
 
@@ -196,11 +196,11 @@ export function WaitlistForm({
               setEmail(event.target.value);
               if (feedback) setFeedback(null);
             }}
-            aria-invalid={feedback?.kind === "error"}
+            aria-invalid={feedback?.kind === "validation"}
             aria-describedby={feedback ? errorId : undefined}
             className={cn(
               "min-h-11 w-full rounded-xl border bg-[var(--ek-window)] px-3.5 text-sm text-[var(--ek-text)] placeholder:text-[var(--ek-text-muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ek-mint)]",
-              feedback?.kind === "error" ? "border-amber-400/70" : "border-[var(--ek-card-border-strong)]",
+              feedback?.kind === "validation" ? "border-amber-400/70" : "border-[var(--ek-card-border-strong)]",
             )}
           />
         </div>
