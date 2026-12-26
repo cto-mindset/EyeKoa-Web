@@ -1,14 +1,27 @@
 // Browser capability probes and external store subscriptions for WebGL, reduced motion, and page visibility.
 
+const WEBGL_CONTEXT_NAMES = ["webgl2", "webgl", "experimental-webgl"] as const;
+const WEBGL_PROBE_OPTIONS: WebGLContextAttributes = {
+  failIfMajorPerformanceCaveat: false,
+  powerPreference: "default",
+};
+
 export function detectWebGLSupport(): boolean {
   if (typeof window === "undefined" || typeof document === "undefined") return false;
   try {
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
-    if (!gl) return false;
-    const loseExt = gl.getExtension?.("WEBGL_lose_context");
-    loseExt?.loseContext?.();
-    return true;
+    canvas.width = 1;
+    canvas.height = 1;
+    for (const contextName of WEBGL_CONTEXT_NAMES) {
+      const gl = canvas.getContext(contextName, WEBGL_PROBE_OPTIONS) as
+        | WebGLRenderingContext
+        | WebGL2RenderingContext
+        | null;
+      if (gl && (typeof gl.isContextLost !== "function" || !gl.isContextLost())) {
+        return true;
+      }
+    }
+    return false;
   } catch (error) {
     console.warn("WebGL capability probe failed; using SVG fallback:", error);
     return false;

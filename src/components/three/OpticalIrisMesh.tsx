@@ -22,6 +22,7 @@ export interface EyeFrameState {
 
 interface OpticalIrisMeshProps {
   mode: EyeAtmosphereMode;
+  reducedMotion?: boolean;
   frameStateRef: RefObject<EyeFrameState>;
 }
 
@@ -48,7 +49,11 @@ function targetPupilDilation(mode: EyeAtmosphereMode): number {
   return 0.255;
 }
 
-export function OpticalIrisMesh({ mode, frameStateRef }: OpticalIrisMeshProps) {
+export function OpticalIrisMesh({
+  mode,
+  reducedMotion = false,
+  frameStateRef,
+}: OpticalIrisMeshProps) {
   const groupRef = useRef<THREE.Group | null>(null);
   const smoothedMixRef = useRef(atmosphereModeToMix(mode));
   const smoothedPupilRef = useRef(targetPupilDilation(mode));
@@ -152,19 +157,15 @@ export function OpticalIrisMesh({ mode, frameStateRef }: OpticalIrisMeshProps) {
       targetPupilDilation(mode),
       lerpFactor,
     );
-    smoothedPointerRef.current.x = THREE.MathUtils.lerp(
-      smoothedPointerRef.current.x,
-      frame.pointerX,
-      lerpFactor * 1.4,
-    );
-    smoothedPointerRef.current.y = THREE.MathUtils.lerp(
-      smoothedPointerRef.current.y,
-      frame.pointerY,
-      lerpFactor * 1.4,
-    );
+    smoothedPointerRef.current.x = reducedMotion
+      ? 0
+      : THREE.MathUtils.lerp(smoothedPointerRef.current.x, frame.pointerX, lerpFactor * 1.4);
+    smoothedPointerRef.current.y = reducedMotion
+      ? 0
+      : THREE.MathUtils.lerp(smoothedPointerRef.current.y, frame.pointerY, lerpFactor * 1.4);
 
     const uniforms = uniformsRef.current;
-    uniforms.uTime.value = state.clock.elapsedTime;
+    uniforms.uTime.value = reducedMotion ? 0 : state.clock.elapsedTime;
     uniforms.uBlinkProgress.value = frame.blinkAmount;
     uniforms.uRipplePhase.value = frame.ripplePhase;
     uniforms.uAtmosphereMix.value = smoothedMixRef.current;
@@ -172,8 +173,8 @@ export function OpticalIrisMesh({ mode, frameStateRef }: OpticalIrisMeshProps) {
     uniforms.uPointer.value.copy(smoothedPointerRef.current);
 
     if (groupRef.current) {
-      groupRef.current.rotation.y = smoothedPointerRef.current.x * 0.095;
-      groupRef.current.rotation.x = -smoothedPointerRef.current.y * 0.075;
+      groupRef.current.rotation.y = reducedMotion ? 0 : smoothedPointerRef.current.x * 0.095;
+      groupRef.current.rotation.x = reducedMotion ? 0 : -smoothedPointerRef.current.y * 0.075;
     }
   });
 
