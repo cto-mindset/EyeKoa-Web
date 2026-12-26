@@ -1,4 +1,4 @@
-// Public client eye stage wrapper with resilient WebGL probe, recovery grace period, and SVG fallback.
+// Public eye stage with 3-tier fallback: Hardware WebGL -> 60fps Canvas 2D -> accessible SVG.
 "use client";
 
 import dynamic from "next/dynamic";
@@ -10,13 +10,14 @@ import { cn } from "@/lib/cn";
 import { useEyeBlinkStore, type BlinkTriggerSource } from "@/store/useEyeBlinkStore";
 import { AUTO_BLINK_INTERVAL_MS, normalizePointerNdc } from "./blinkMath";
 import {
-  detectWebGLSupport, getPageVisibilitySnapshot, getReducedMotionSnapshot,
-  subscribePageVisibility, subscribeReducedMotion,
+  detectCanvas2DSupport, detectWebGLTier, getPageVisibilitySnapshot, getReducedMotionSnapshot,
+  subscribePageVisibility, subscribeReducedMotion, type WebGLTier,
 } from "./eyeCapabilities";
 import { HeroEyeFallback } from "./HeroEyeFallback";
 
 const CONTEXT_RECOVERY_TIMEOUT_MS = 4000;
 const EyeSceneInner = dynamic(() => import("./EyeSceneInner"), { ssr: false, loading: () => null });
+const HeroEyeCanvas2D = dynamic(() => import("./HeroEyeCanvas2D"), { ssr: false, loading: () => null });
 
 export interface EyeSceneCanvasProps {
   className?: string;
@@ -31,7 +32,7 @@ class SceneErrorBoundary extends Component<
   state = { hasError: false };
   static getDerivedStateFromError() { return { hasError: true }; }
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.warn("EyeSceneCanvas switched to SVG fallback after WebGL error:", error, info.componentStack);
+    console.warn("EyeSceneCanvas switched renderer after WebGL error:", error, info.componentStack);
     this.props.onError?.();
   }
   render(): ReactNode { return this.state.hasError ? this.props.fallback : this.props.children; }
@@ -56,7 +57,8 @@ export function EyeSceneCanvas({
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);
   const pageVisible = useSyncExternalStore(subscribePageVisibility, getPageVisibilitySnapshot, () => true);
 
-  const [webglStatus, setWebglStatus] = useState<"unknown" | "available" | "unavailable">("unknown");
+  const [webglTier, setWebglTier] = useState<"unknown" | WebGLTier>("unknown");
+  const [canvas2dSupported, setCanvas2dSupported] = useState(false);
   const [contextLostPermanent, setContextLostPermanent] = useState(false);
   const [renderError, setRenderError] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
@@ -72,13 +74,15 @@ export function EyeSceneCanvas({
   }, []);
 
   useEffect(() => {
-    const supported = detectWebGLSupport();
+    const tier = detectWebGLTier();
+    const has2d = detectCanvas2DSupport();
     const width = window.innerWidth || 1280;
     const cores = typeof navigator !== "undefined" ? navigator.hardwareConcurrency || 8 : 8;
     const frameId = window.requestAnimationFrame(() => {
       setViewportWidth(width);
       setLowPower(cores <= 4);
-      setWebglStatus(supported ? "available" : "unavailable");
+      setCanvas2dSupported(has2d);
+      setWebglTier(tier);
     });
     const handleResize = () => setViewportWidth(window.innerWidth || 1280);
     window.addEventListener("resize", handleResize, { passive: true });
@@ -99,38 +103,46 @@ export function EyeSceneCanvas({
     return () => observer.disconnect();
   }, []);
 
-  const canRender3D = webglStatus === "available" && !contextLostPermanent && !renderError;
+  const canUseWebGL = webglTier === "hardware" && !contextLostPermanent && !renderError;
+  const rendererTier = canUseWebGL
+    ? "webgl"
+    : webglTier !== "unknown" && canvas2dSupported
+      ? "canvas2d"
+      : "svg-fallback";
+  const isAnimatedCanvas = rendererTier === "webgl" || rendererTier === "canvas2d";
   const fallbackReason = renderError
     ? "render-error"
     : contextLostPermanent
       ? "context-lost"
-      : webglStatus === "unavailable"
-        ? "webgl-unavailable"
-        : webglStatus === "unknown" ? "probing" : "ready";
+      : webglTier === "software"
+        ? "software-webgl"
+        : webglTier === "unavailable"
+          ? "webgl-unavailable"
+          : webglTier === "unknown" ? "probing" : "ready";
 
   useEffect(() => {
-    if (canRender3D && fallbackBlinkTimerRef.current !== null) {
+    if (isAnimatedCanvas && fallbackBlinkTimerRef.current !== null) {
       window.clearTimeout(fallbackBlinkTimerRef.current);
       fallbackBlinkTimerRef.current = null;
     }
-  }, [canRender3D]);
+  }, [isAnimatedCanvas]);
 
   const fireBlink = useCallback(
     (source: BlinkTriggerSource) => {
       if (useEyeBlinkStore.getState().isBlinking) return;
       triggerBlink(source);
       onBlink?.();
-      if (!canRender3D && !reducedMotion) {
+      if (!isAnimatedCanvas && !reducedMotion) {
         if (fallbackBlinkTimerRef.current !== null) window.clearTimeout(fallbackBlinkTimerRef.current);
         fallbackBlinkTimerRef.current = window.setTimeout(() => {
           fallbackBlinkTimerRef.current = null;
           completeBlink();
         }, 310);
-      } else if (!canRender3D && reducedMotion) {
+      } else if (!isAnimatedCanvas && reducedMotion) {
         completeBlink();
       }
     },
-    [canRender3D, completeBlink, onBlink, reducedMotion, triggerBlink],
+    [completeBlink, isAnimatedCanvas, onBlink, reducedMotion, triggerBlink],
   );
 
   useEffect(() => {
@@ -141,12 +153,12 @@ export function EyeSceneCanvas({
     };
   }, [clearRecoveryTimer]);
 
-  // Auto-blink stays disabled whenever prefers-reduced-motion is active or tab is hidden.
+  // Auto-blink stays active for both WebGL and Canvas 2D unless reduced-motion or tab hidden.
   useEffect(() => {
-    if (!canRender3D || !autoBlinkEnabled || !isVisible || !pageVisible || reducedMotion) return;
+    if (!isAnimatedCanvas || !autoBlinkEnabled || !isVisible || !pageVisible || reducedMotion) return;
     const timer = window.setInterval(() => fireBlink("auto"), AUTO_BLINK_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [autoBlinkEnabled, canRender3D, fireBlink, isVisible, pageVisible, reducedMotion]);
+  }, [autoBlinkEnabled, fireBlink, isAnimatedCanvas, isVisible, pageVisible, reducedMotion]);
 
   const handleWaveChange = useCallback((intensity: number) => {
     const formatted = intensity.toFixed(3);
@@ -207,7 +219,7 @@ export function EyeSceneCanvas({
     />
   );
 
-  if (!canRender3D) {
+  if (rendererTier === "svg-fallback") {
     return (
       <div
         ref={containerRef}
@@ -228,7 +240,7 @@ export function EyeSceneCanvas({
       tabIndex={0}
       aria-label={ariaLabel}
       aria-pressed={isBlinking}
-      data-eye-renderer="webgl"
+      data-eye-renderer={rendererTier}
       data-eye-fallback-reason={fallbackReason}
       data-reduced-motion={reducedMotion ? "true" : "false"}
       data-eye-mode={mode}
@@ -251,22 +263,35 @@ export function EyeSceneCanvas({
         <HeroEyeFallback mode={mode} isBlinking={isBlinking} reducedMotion={reducedMotion} decorative />
       </div>
 
-      <SceneErrorBoundary fallback={fallbackNode} onError={handleRenderError}>
-        <EyeSceneInner
+      {rendererTier === "webgl" ? (
+        <SceneErrorBoundary fallback={fallbackNode} onError={handleRenderError}>
+          <EyeSceneInner
+            mode={mode}
+            isBlinking={isBlinking}
+            isVisible={isVisible && pageVisible}
+            reducedMotion={reducedMotion}
+            viewportWidth={viewportWidth}
+            lowPower={lowPower}
+            pointerRef={pointerRef}
+            onBlinkComplete={completeBlink}
+            onWaveChange={handleWaveChange}
+            onContextLost={handleContextLost}
+            onContextRestored={handleContextRestored}
+            onReady={() => setSceneReady(true)}
+          />
+        </SceneErrorBoundary>
+      ) : (
+        <HeroEyeCanvas2D
           mode={mode}
           isBlinking={isBlinking}
           isVisible={isVisible && pageVisible}
           reducedMotion={reducedMotion}
-          viewportWidth={viewportWidth}
-          lowPower={lowPower}
           pointerRef={pointerRef}
           onBlinkComplete={completeBlink}
           onWaveChange={handleWaveChange}
-          onContextLost={handleContextLost}
-          onContextRestored={handleContextRestored}
           onReady={() => setSceneReady(true)}
         />
-      </SceneErrorBoundary>
+      )}
     </div>
   );
 }

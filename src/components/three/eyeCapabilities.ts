@@ -1,13 +1,33 @@
-// Browser capability probes and external store subscriptions for WebGL, reduced motion, and page visibility.
+// Browser capability probes for hardware/software WebGL, Canvas 2D, reduced motion, and visibility.
+
+export type WebGLTier = "hardware" | "software" | "unavailable";
 
 const WEBGL_CONTEXT_NAMES = ["webgl2", "webgl", "experimental-webgl"] as const;
 const WEBGL_PROBE_OPTIONS: WebGLContextAttributes = {
   failIfMajorPerformanceCaveat: false,
   powerPreference: "default",
 };
+const SOFTWARE_RENDERER_RE =
+  /swiftshader|llvmpipe|softpipe|software|basic render driver|microsoft basic|\bwarp\b/i;
 
-export function detectWebGLSupport(): boolean {
-  if (typeof window === "undefined" || typeof document === "undefined") return false;
+function readRendererString(gl: WebGLRenderingContext | WebGL2RenderingContext): string {
+  try {
+    const debugInfo = gl.getExtension?.("WEBGL_debug_renderer_info") as
+      | { UNMASKED_RENDERER_WEBGL: number }
+      | null;
+    if (debugInfo && typeof debugInfo.UNMASKED_RENDERER_WEBGL === "number") {
+      const unmasked = gl.getParameter?.(debugInfo.UNMASKED_RENDERER_WEBGL);
+      if (typeof unmasked === "string" && unmasked.trim().length > 0) return unmasked;
+    }
+    const fallback = gl.getParameter?.(gl.RENDERER);
+    return typeof fallback === "string" ? fallback : "";
+  } catch {
+    return "";
+  }
+}
+
+export function detectWebGLTier(): WebGLTier {
+  if (typeof window === "undefined" || typeof document === "undefined") return "unavailable";
   try {
     const canvas = document.createElement("canvas");
     canvas.width = 1;
@@ -18,12 +38,29 @@ export function detectWebGLSupport(): boolean {
         | WebGL2RenderingContext
         | null;
       if (gl && (typeof gl.isContextLost !== "function" || !gl.isContextLost())) {
-        return true;
+        const renderer = readRendererString(gl);
+        return SOFTWARE_RENDERER_RE.test(renderer) ? "software" : "hardware";
       }
     }
-    return false;
+    return "unavailable";
   } catch (error) {
-    console.warn("WebGL capability probe failed; using SVG fallback:", error);
+    console.warn("WebGL capability probe failed; using fallback renderer:", error);
+    return "unavailable";
+  }
+}
+
+export function detectWebGLSupport(): boolean {
+  return detectWebGLTier() !== "unavailable";
+}
+
+export function detectCanvas2DSupport(): boolean {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    return Boolean(canvas.getContext("2d"));
+  } catch {
     return false;
   }
 }

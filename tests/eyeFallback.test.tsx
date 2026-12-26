@@ -1,13 +1,13 @@
-// Component tests for HeroEyeFallback, resilient WebGL probe, and calm reduced-motion 3D mode.
+// Unit tests for 3-tier optical eye routing (hardware WebGL, software/non-GPU Canvas 2D, SVG).
 import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { detectWebGLSupport } from "@/components/three/eyeCapabilities";
+import { detectWebGLSupport, detectWebGLTier } from "@/components/three/eyeCapabilities";
 import { HeroEyeFallback } from "@/components/three/HeroEyeFallback";
 import { EyeSceneCanvas } from "@/components/three/EyeSceneCanvas";
 
 vi.mock("@/components/three/EyeSceneInner", () => ({
-  default: (props: { reducedMotion?: boolean; onReady?: () => void }) => (
+  default: (props: { reducedMotion?: boolean }) => (
     <div
       data-testid="mock-eye-scene-inner"
       data-reduced-motion={props.reducedMotion ? "true" : "false"}
@@ -15,7 +15,46 @@ vi.mock("@/components/three/EyeSceneInner", () => ({
   ),
 }));
 
+vi.mock("@/components/three/HeroEyeCanvas2D", () => ({
+  default: (props: { reducedMotion?: boolean }) => (
+    <canvas
+      data-testid="mock-eye-canvas2d"
+      data-reduced-motion={props.reducedMotion ? "true" : "false"}
+    />
+  ),
+}));
+
 const originalMatchMedia = window.matchMedia;
+
+function mockCanvasContexts(handlers: {
+  webgl?: unknown;
+  canvas2d?: boolean;
+}) {
+  return vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((id: string) => {
+    if (id === "2d") return handlers.canvas2d ? ({} as CanvasRenderingContext2D) : null;
+    if (id === "webgl2" || id === "webgl" || id === "experimental-webgl") {
+      return (handlers.webgl ?? null) as unknown as WebGL2RenderingContext;
+    }
+    return null;
+  }) as typeof HTMLCanvasElement.prototype.getContext);
+}
+
+function makeFakeGl(rendererName: string, lost = false) {
+  const loseContext = vi.fn();
+  const gl = {
+    RENDERER: 0x1f01,
+    isContextLost: () => lost,
+    getExtension: (name: string) =>
+      name === "WEBGL_debug_renderer_info"
+        ? { UNMASKED_RENDERER_WEBGL: 0x9246 }
+        : name === "WEBGL_lose_context"
+          ? { loseContext }
+          : null,
+    getParameter: (param: number) =>
+      param === 0x9246 || param === 0x1f01 ? rendererName : "",
+  };
+  return { gl, loseContext };
+}
 
 afterEach(() => {
   cleanup();
@@ -24,26 +63,32 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("detectWebGLSupport", () => {
-  it("succeeds without calling WEBGL_lose_context.loseContext()", () => {
-    const loseContext = vi.fn();
-    const getExtension = vi.fn(() => ({ loseContext }));
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
-      getExtension,
-      isContextLost: () => false,
-    } as unknown as WebGL2RenderingContext);
+describe("detectWebGLTier & detectWebGLSupport", () => {
+  it("detects hardware GPU without calling loseContext()", () => {
+    const { gl, loseContext } = makeFakeGl("NVIDIA GeForce RTX 4070");
+    mockCanvasContexts({ webgl: gl });
 
+    expect(detectWebGLTier()).toBe("hardware");
     expect(detectWebGLSupport()).toBe(true);
     expect(loseContext).not.toHaveBeenCalled();
-    expect(getExtension).not.toHaveBeenCalled();
   });
 
-  it("returns false when WebGL context reports isContextLost() === true", () => {
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
-      isContextLost: () => true,
-    } as unknown as WebGL2RenderingContext);
+  it("classifies SwiftShader and software renderers as software tier", () => {
+    const { gl } = makeFakeGl("ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))");
+    mockCanvasContexts({ webgl: gl });
 
+    expect(detectWebGLTier()).toBe("software");
+    expect(detectWebGLSupport()).toBe(true);
+  });
+
+  it("returns unavailable when context is missing or already lost", () => {
+    const { gl } = makeFakeGl("NVIDIA GeForce RTX 4070", true);
+    mockCanvasContexts({ webgl: gl });
+    expect(detectWebGLTier()).toBe("unavailable");
     expect(detectWebGLSupport()).toBe(false);
+
+    mockCanvasContexts({ webgl: null });
+    expect(detectWebGLTier()).toBe("unavailable");
   });
 });
 
@@ -83,27 +128,48 @@ describe("HeroEyeFallback", () => {
   });
 });
 
-describe("EyeSceneCanvas", () => {
-  it("falls back cleanly to HeroEyeFallback with reason webgl-unavailable when WebGL is absent", async () => {
+describe("EyeSceneCanvas 3-tier routing", () => {
+  it("falls back to HeroEyeFallback when neither WebGL nor Canvas 2D is available", async () => {
     vi.useFakeTimers();
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockCanvasContexts({ webgl: null, canvas2d: false });
 
     const { container } = render(<EyeSceneCanvas ariaLabel="EyeKoa hero eye" />);
-
-    await act(async () => {
-      vi.advanceTimersByTime(32);
-    });
+    await act(async () => { vi.advanceTimersByTime(32); });
 
     const stage = container.querySelector('[data-eye-renderer="svg-fallback"]');
     expect(stage).not.toBeNull();
     expect(stage).toHaveAttribute("data-eye-fallback-reason", "webgl-unavailable");
-    const trigger = screen.getByRole("button", { name: "EyeKoa hero eye" });
-    expect(trigger).toBeInTheDocument();
-    expect(trigger.querySelector("svg")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "EyeKoa hero eye" })).toBeInTheDocument();
     expect(consoleErrorSpy).not.toHaveBeenCalled();
   });
 
-  it("mounts calm 3D WebGL stage without auto-blink timers when prefers-reduced-motion is active", async () => {
+  it("upgrades to 60fps Canvas 2D when WebGL is disabled (Hardware Acceleration OFF)", async () => {
+    vi.useFakeTimers();
+    mockCanvasContexts({ webgl: null, canvas2d: true });
+
+    const { container } = render(<EyeSceneCanvas ariaLabel="EyeKoa canvas2d eye" />);
+    await act(async () => { vi.advanceTimersByTime(32); });
+
+    const stage = container.querySelector('[data-eye-renderer="canvas2d"]');
+    expect(stage).not.toBeNull();
+    expect(stage).toHaveAttribute("data-eye-fallback-reason", "webgl-unavailable");
+  });
+
+  it("upgrades to 60fps Canvas 2D when WebGL reports software SwiftShader renderer", async () => {
+    vi.useFakeTimers();
+    const { gl } = makeFakeGl("Google SwiftShader");
+    mockCanvasContexts({ webgl: gl, canvas2d: true });
+
+    const { container } = render(<EyeSceneCanvas ariaLabel="EyeKoa software eye" />);
+    await act(async () => { vi.advanceTimersByTime(32); });
+
+    const stage = container.querySelector('[data-eye-renderer="canvas2d"]');
+    expect(stage).not.toBeNull();
+    expect(stage).toHaveAttribute("data-eye-fallback-reason", "software-webgl");
+  });
+
+  it("mounts calm WebGL stage without auto-blink timers on hardware GPU with reduced motion", async () => {
     vi.useFakeTimers();
     const setIntervalSpy = vi.spyOn(globalThis, "setInterval");
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
@@ -116,18 +182,11 @@ describe("EyeSceneCanvas", () => {
       removeListener: vi.fn(),
       dispatchEvent: vi.fn(),
     }));
-
-    const loseContext = vi.fn();
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
-      isContextLost: () => false,
-      getExtension: () => ({ loseContext }),
-    } as unknown as WebGL2RenderingContext);
+    const { gl, loseContext } = makeFakeGl("NVIDIA GeForce RTX 4070");
+    mockCanvasContexts({ webgl: gl, canvas2d: true });
 
     const { container } = render(<EyeSceneCanvas ariaLabel="Reduced motion hero eye" />);
-
-    await act(async () => {
-      vi.advanceTimersByTime(32);
-    });
+    await act(async () => { vi.advanceTimersByTime(32); });
 
     const stage = container.querySelector('[data-eye-renderer="webgl"]');
     expect(stage).not.toBeNull();
